@@ -1,0 +1,151 @@
+{
+  "manifestVersion": "1.0.0",
+  "skillsetVersion": "1.0.0",
+  "generatedAtUtc": "2026-12-04T10:45:00Z",
+  "owner": "Tray 3 (Parent Storage Architect / Release Gatekeeper)",
+  "repository": {
+    "url": "https://github.com/bitfarmnetwork/fariztiger",
+    "branch": "arena/51f3bc00-fariztiger",
+    "skillsPath": "skills/"
+  },
+  "digestAlgorithm": "sha256",
+  "verify": "sha256sum skills/SKILL_*.md  (Drive copies are byte-identical uploads of these repo files)",
+  "skills": [
+    {
+      "file": "SKILL_PROTOCOL_SOLANA.md",
+      "tray": 1,
+      "audience": "Tray 1 — Protocol",
+      "status": "MANDATORY",
+      "version": "1.0.0",
+      "sha256": "2cf62b701dbfcf9326d5f16ca17a8081dda81cd7aecdeaddb9c2fb9911648bfe",
+      "bytes": 16778,
+      "driveFileId": "1gH8MwK7gOzbc15N-Ai7M8l_126M_f5eZ",
+      "repoPath": "skills/SKILL_PROTOCOL_SOLANA.md"
+    },
+    {
+      "file": "SKILL_TERMINAL_UX.md",
+      "tray": 2,
+      "audience": "Tray 2 — Frontend terminal",
+      "status": "MANDATORY",
+      "version": "1.0.0",
+      "sha256": "d9be0fd36dd8b4367f94a2393058b3986333027cf95ef58e4df98d0555cde07a",
+      "bytes": 10905,
+      "driveFileId": "1bwBDss2OsGDuqno2ZRoyp_T0fXluI3M_",
+      "repoPath": "skills/SKILL_TERMINAL_UX.md"
+    },
+    {
+      "file": "SKILL_RELEASE_QA_GATE.md",
+      "tray": 3,
+      "audience": "Tray 3 — Release / QA / Vercel gate",
+      "status": "MANDATORY",
+      "version": "1.0.0",
+      "sha256": "10093d5917547737c09522b4d77e758409c162d2a9f84a3be286f817ebe025d4",
+      "bytes": 10306,
+      "driveFileId": "1cEA2zVUJaiDA2WwUIqg9jV4mLCBXN73H",
+      "repoPath": "skills/SKILL_RELEASE_QA_GATE.md"
+    }
+  ],
+  "governance": [
+    {
+      "file": "SKILL_AUDIT_REPORT.md",
+      "sha256": "637f2314a15bfb33e860ebb69a4e5bf126dc13d2289d8e4f73c255b78f5e9042",
+      "bytes": 9116,
+      "driveFileId": "11c0sVYfYDLZV1TZUdNytefva3-bCYUJk",
+      "repoPath": "governance/SKILL_AUDIT_REPORT.md"
+    }
+  ],
+  "repoGuards": [
+    {
+      "path": "vercel.json",
+      "sha256": "b2ca3677c797f6006864cf604eee0ad15713d2d2b5f8b8b8b6f74a683095f428",
+      "purpose": "git.deploymentEnabled=false — no auto-deploys"
+    },
+    {
+      "path": "scripts/vercel-gate.mjs",
+      "sha256": "de59b8904ce24d9837fddcf8600f927aeef3c86e4e0f73d55d7cbba3eea90ffe",
+      "purpose": "Gates 0-4 (integrity, tsc, vitest+anchor/cargo, next build, human approval)"
+    }
+  ],
+  "folders": {
+    "parent": {
+      "name": "Hackathon",
+      "id": "1VSFFHps9puzegjZTmrKNzWaQYaKNN_HF"
+    },
+    "review": {
+      "name": "Review",
+      "id": "1u7rNTNuG3U9HB5cLVOM_LR4f8T3ORS_D",
+      "access": "read-only source; do not modify"
+    },
+    "00_EXTRACTED_SKILLS": {
+      "id": "1QS-dvL-EXKgC-mJmciBQUbs3kX0TRX0m",
+      "writer": "Tray 3",
+      "readers": [
+        "Tray 1",
+        "Tray 2",
+        "Tray 3"
+      ]
+    },
+    "00_GOVERNANCE": {
+      "id": "1HOdj73gkm5AbEN-wrHzfaIoUFP_6A7Wo",
+      "writer": "Tray 3 (+ human approvals)"
+    },
+    "01_TRAY1_PROTOCOL": {
+      "id": "1So_YKhreG4MW834OaSSjS2wDjMt386vQ",
+      "writer": "Tray 1"
+    },
+    "02_TRAY2_FRONTEND": {
+      "id": "1J3CUhs4dD9liCMqG1QB9dLySR660vK91",
+      "writer": "Tray 2"
+    },
+    "03_TRAY3_RELEASE_OUTBOX": {
+      "id": "1f-Wmtcxkyxnyg1Iu1-YHA_qjB37YxUB5",
+      "writer": "Tray 3"
+    }
+  },
+  "upstream": {
+    "solana-dev-skill": {
+      "repo": "solana-foundation/solana-dev-skill",
+      "version": "2.9.0",
+      "commit": "a21c280e4e4175a496169fd8c63660da1ccf724d",
+      "date": "2026-12-03"
+    }
+  },
+  "pins": {
+    "anchor": "1.2.x (latest 1.2.2; matrix-tested 1.2.1)",
+    "pinocchio": "0.11+ (latest 0.12.0)",
+    "@solana/kit": "8.x (8.6.0)",
+    "@solana/kit-plugin-wallet": ">=0.20 (0.23.0)",
+    "@solana/react": "8.x (8.6.0)",
+    "codama": "1.11.x",
+    "@codama/renderers-js": "2.9.x",
+    "litesvm (rust)": "0.18.x",
+    "litesvm (npm)": "1.6.x",
+    "mollusk-svm": "0.16.2 (matrix) — 0.18.1 latest",
+    "surfpool": ">=1.5 (1.9.0 latest)",
+    "pyth-solana-receiver-sdk": "2.0.0",
+    "@pythnetwork/hermes-client": "3.x",
+    "vitest": "5.x",
+    "next": "16.x",
+    "node": ">=20.18",
+    "packageManager": "npm"
+  },
+  "sources": {
+    "Review/to audit.txt": "1erOQFUgyMJ4yz26FffgPwZR6QlHFhI6r",
+    "Review/skills/orchestrate/SKILL.md": "1zin64nWBF5DqsmMz7jBwuxOyERd0vEuR",
+    "Review/skills/judge-skill/SKILL.md": "1PdMU5B3ntkRaAUf9pa0tcATWDxA9g8hX",
+    "Review/skills/idea-judge/SKILL.md": "1yWurnoy0yiW9K9C7OTSedwg3DE7n_ggf",
+    "Review/skills/grok-ideation/SKILL.md": "1qeIxUfFIsE7BZDphEPBdIJTWX9XdhGnk",
+    "Review/skills/gemini-video/SKILL.md": "1t9pm6L8qJfcBqN8MTWSJl0KF0aMWEyx-",
+    "Review/skills/dribbble-frontend/SKILL.md": "1lCo5JVra_Kl5NHahHqBxq0UavYkqLdjp",
+    "Review/skills/chatgpt-assets/SKILL.md": "1Jweo5GiOwcNCUZmRhQmL5gct9mFyi_yR",
+    "Review/skills/3d-illustrations/SKILL.md": "1qBNknz0a_DFpUPVZavzFkLcH7LRy9UgO",
+    "Review/scripts/publish-skill.sh": "1LkKuLxfZRuQjRj-pBLKq2cdwk7nqGLXH"
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "dateUtc": "2026-12-04",
+      "summary": "Initial distillation of Review/ cross-referenced with solana-dev-skill v2.9.0; conflicts C-01..C-12 resolved (see SKILL_AUDIT_REPORT.md)."
+    }
+  ]
+}

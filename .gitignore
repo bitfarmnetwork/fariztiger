@@ -1,0 +1,20 @@
+# Gate run artifacts (scripts/vercel-gate.mjs) — must stay ignored so Gate 4's clean-worktree check works
+.gate/
+
+# Dependencies / builds
+node_modules/
+.next/
+out/
+dist/
+coverage/
+target/
+.anchor/
+test-ledger/
+.vercel/
+
+# Secrets — never commit keys, seeds or env files
+.env
+.env.*
+!.env.example
+*.keypair.json
+id.json

@@ -1,0 +1,7 @@
+{
+  "milestone": "M1-devnet-demo",
+  "commit": "<full 40-char sha of the reviewed commit>",
+  "scope": "vercel-prod",
+  "approved_by": "<human name or GitHub handle>",
+  "approved_at_utc": "2026-12-31T00:00:00Z"
+}
