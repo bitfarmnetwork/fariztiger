@@ -44,18 +44,37 @@ pub fn read_price_fail_closed(
     mandate: &GuardMandate,
     clock: &Clock,
 ) -> Result<OraclePrice> {
+    read_price_with_bounds(
+        price_update,
+        &mandate.pyth_feed_id,
+        mandate.max_price_age_seconds,
+        mandate.max_confidence_bps,
+        clock,
+    )
+}
+
+/// Fail-closed read with explicit bounds — used by the mandate path above and
+/// by the standalone binary settle path (which has no mandate account and
+/// therefore pins the mission's hard limits: 3600 s age, 100 bps confidence).
+pub fn read_price_with_bounds(
+    price_update: &Account<PriceUpdateV2>,
+    pyth_feed_id: &[u8; 32],
+    max_price_age_seconds: u64,
+    max_confidence_bps: u16,
+    clock: &Clock,
+) -> Result<OraclePrice> {
     // Full Wormhole verification + freshness + feed pinning are enforced by
     // the SDK here. There is no unchecked path in this program.
     let price = price_update
-        .get_price_no_older_than(clock, mandate.max_price_age_seconds, &mandate.pyth_feed_id)
+        .get_price_no_older_than(clock, max_price_age_seconds, pyth_feed_id)
         .map_err(|price_error| match price_error {
-            // Feed pinned in the mandate does not match the account's feed.
+            // Feed pinned by the caller does not match the account's feed.
             GetPriceError::MismatchedFeedId => error!(ErrorCode::OracleFeedMismatch),
             // Stale, or verification level below Full — fail closed.
             GetPriceError::PriceTooOld | GetPriceError::InsufficientVerificationLevel => {
                 error!(ErrorCode::StaleOracleRefused)
             }
-            // Remaining variants are unreachable with a constant pinned feed;
+            // Remaining variants are unreachable with a pinned constant feed;
             // still fail closed rather than guess.
             _ => error!(ErrorCode::StaleOracleRefused),
         })?;
@@ -72,7 +91,7 @@ pub fn read_price_fail_closed(
         .checked_div(u128::from(price_magnitude))
         .ok_or_else(|| error!(ErrorCode::MathOverflow))?;
     require!(
-        confidence_bps <= u128::from(mandate.max_confidence_bps),
+        confidence_bps <= u128::from(max_confidence_bps),
         ErrorCode::WideConfidenceRefused
     );
 

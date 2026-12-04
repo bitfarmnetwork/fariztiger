@@ -43,9 +43,18 @@ export const AEGIS_GUARD_ERROR__CAST_OVERFLOW = 0x177b; // 6011
 export const AEGIS_GUARD_ERROR__ALREADY_REVOKED = 0x177c; // 6012
 /** Unauthorized: Signer is not authorized for this account */
 export const AEGIS_GUARD_ERROR__UNAUTHORIZED = 0x177d; // 6013
+/** BinaryNotExpired: Binary hedge cannot settle before its expiry timestamp */
+export const AEGIS_GUARD_ERROR__BINARY_NOT_EXPIRED = 0x177e; // 6014
+/** BinaryAlreadySettled: Binary hedge is already settled */
+export const AEGIS_GUARD_ERROR__BINARY_ALREADY_SETTLED = 0x177f; // 6015
+/** BinaryExpired: Binary hedge expiry must be in the future when opened */
+export const AEGIS_GUARD_ERROR__BINARY_EXPIRED = 0x1780; // 6016
 
 export type AegisGuardError =
   | typeof AEGIS_GUARD_ERROR__ALREADY_REVOKED
+  | typeof AEGIS_GUARD_ERROR__BINARY_ALREADY_SETTLED
+  | typeof AEGIS_GUARD_ERROR__BINARY_EXPIRED
+  | typeof AEGIS_GUARD_ERROR__BINARY_NOT_EXPIRED
   | typeof AEGIS_GUARD_ERROR__CAST_OVERFLOW
   | typeof AEGIS_GUARD_ERROR__DAILY_LOSS_LIMIT_EXCEEDED
   | typeof AEGIS_GUARD_ERROR__INVALID_ORACLE_PRICE
@@ -64,6 +73,9 @@ let aegisGuardErrorMessages: Record<AegisGuardError, string> | undefined;
 if (process.env["NODE_ENV"] !== "production") {
   aegisGuardErrorMessages = {
     [AEGIS_GUARD_ERROR__ALREADY_REVOKED]: `Mandate already revoked by the kill switch`,
+    [AEGIS_GUARD_ERROR__BINARY_ALREADY_SETTLED]: `Binary hedge is already settled`,
+    [AEGIS_GUARD_ERROR__BINARY_EXPIRED]: `Binary hedge expiry must be in the future when opened`,
+    [AEGIS_GUARD_ERROR__BINARY_NOT_EXPIRED]: `Binary hedge cannot settle before its expiry timestamp`,
     [AEGIS_GUARD_ERROR__CAST_OVERFLOW]: `Narrowing cast refused`,
     [AEGIS_GUARD_ERROR__DAILY_LOSS_LIMIT_EXCEEDED]: `Daily loss budget exhausted for the current day`,
     [AEGIS_GUARD_ERROR__INVALID_ORACLE_PRICE]: `Oracle reported a non-positive price`,

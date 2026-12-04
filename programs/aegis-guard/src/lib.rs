@@ -77,6 +77,47 @@ pub mod aegis_guard {
         instructions::set_pause::handle_set_pause(context, paused)
     }
 
+    /// Owner emergency exit (v1.0.1): close the position and reclaim its
+    /// lamports with NO oracle account in the instruction layout — never
+    /// trapped by `StaleOracleRefused`, pause, or the kill switch.
+    pub fn emergency_close_position(
+        context: Context<EmergencyClosePositionAccountConstraints>,
+        position_id: u64,
+    ) -> Result<()> {
+        instructions::emergency_close_position::handle_emergency_close_position(context, position_id)
+    }
+
+    /// Open a standalone binary `Yes`/`No` event hedge staked against the
+    /// pinned Pyth feed with a price target and expiry (v1.0.1). User-scoped:
+    /// no mandate gate, so it stays available when the mandate is halted.
+    pub fn open_binary_hedge(
+        context: Context<OpenBinaryHedgeAccountConstraints>,
+        binary_id: u64,
+        side: HedgeOutcome,
+        target_price: u64,
+        expiry_timestamp: i64,
+        collateral_lamports: u64,
+    ) -> Result<()> {
+        instructions::open_binary_hedge::handle_open_binary_hedge(
+            context,
+            binary_id,
+            side,
+            target_price,
+            expiry_timestamp,
+            collateral_lamports,
+        )
+    }
+
+    /// Settle an expired binary hedge deterministically against the live Pyth
+    /// price — fail-closed (stale >3600 s, confidence >100 bps, wrong feed or
+    /// non-positive price refuse and keep the stake locked for retry).
+    pub fn settle_binary_hedge(
+        context: Context<SettleBinaryHedgeAccountConstraints>,
+        binary_id: u64,
+    ) -> Result<()> {
+        instructions::settle_binary_hedge::handle_settle_binary_hedge(context, binary_id)
+    }
+
     /// Reversible admin update of the oracle freshness/confidence bounds,
     /// clamped to hard min/max constants so an admin cannot disable them.
     pub fn update_oracle_bounds(

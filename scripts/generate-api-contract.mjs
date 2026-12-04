@@ -24,7 +24,7 @@ const discriminator = (name) =>
 const programId = "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E";
 
 const contract = {
-  contractVersion: "1.0.0",
+  contractVersion: "1.0.1",
   project: "AEGIS-PERP (aegis-protocol)",
   tray: 1,
   purpose:
@@ -106,6 +106,23 @@ const contract = {
       notes:
         "positionId is consumed from mandate.position_count at init, so every position address is unique and deterministic; a refused open does not advance the counter.",
     },
+    binaryHedge: {
+      role: "Standalone binary Yes/No event hedge — user-scoped (v1.0.1)",
+      seeds: [
+        'b\"binary\"',
+        "owner (base58 address, 32 bytes)",
+        "binaryId (u64 little-endian, 8 bytes), caller-chosen per owner",
+      ],
+      seedBytesHex: ["62696e617279"],
+      example: {
+        owner: "Cxo3Yf63KTEY15cpxvu5t2P94HxtsqJ2FXViz1HAKbGL",
+        binaryId: 0,
+        address: "GVke4xkjS95zFsxmcprHKLncFw87ZXHmbgao16UnLG6T",
+        canonicalBump: 255,
+      },
+      notes:
+        "No mandate in the derivation: the account holds only the staker's rent + stake, so it opens and settles even while the global mandate is paused or revoked.",
+    },
   },
   typeScript: {
     sourceFile: "packages/sdk/src/types.ts",
@@ -149,6 +166,24 @@ const contract = {
         { field: "stoppedAtPrice", type: "bigint | null", wire: "Option<u64>", notes: "set on protective stop" },
         { field: "hedgeNotional", type: "bigint | null", wire: "Option<u64>", notes: "margin x maxLeverage on hedge" },
         { field: "hedgeOutcome", type: '"yes" | "no" | null', wire: "Option<enum u8>", notes: "long→no, short→yes" },
+        { field: "bump", type: "number", wire: "u8" },
+      ],
+    },
+    BinaryHedge: {
+      account: "BinaryHedge",
+      pda: "binaryHedge",
+      fields: [
+        { field: "owner", type: "address(base58)", wire: "32 bytes" },
+        { field: "binaryId", type: "bigint", wire: "u64", notes: "caller-chosen; last PDA seed" },
+        { field: "side", type: '"yes" | "no"', wire: "enum u8", values: ["yes", "no"] },
+        { field: "pythFeedIdHex", type: "hex(64)", wire: "[u8;32]", notes: "pinned constant at open, never instruction data" },
+        { field: "targetPrice", type: "bigint", wire: "u64", notes: "PRICE_SCALE; yes wins when settle >= target" },
+        { field: "expiryTimestamp", type: "bigint", wire: "i64", notes: "settlement allowed at/after this" },
+        { field: "collateralLamports", type: "bigint", wire: "u64", notes: "stake; account holds rent + stake" },
+        { field: "openedAtTimestamp", type: "bigint", wire: "i64" },
+        { field: "status", type: '"open" | "settled_won" | "settled_lost"', wire: "enum u8", values: ["open", "settled_won", "settled_lost"] },
+        { field: "settledPrice", type: "bigint | null", wire: "Option<u64>", notes: "recorded at settlement" },
+        { field: "settledAtTimestamp", type: "bigint | null", wire: "Option<i64>" },
         { field: "bump", type: "number", wire: "u8" },
       ],
     },
@@ -226,6 +261,9 @@ const contract = {
       { number: 6011, name: "CastOverflow", message: "Narrowing cast refused" },
       { number: 6012, name: "AlreadyRevoked", message: "Mandate already revoked by the kill switch" },
       { number: 6013, name: "Unauthorized", message: "Signer is not authorized for this account" },
+      { number: 6014, name: "BinaryNotExpired", message: "Binary hedge cannot settle before its expiry timestamp" },
+      { number: 6015, name: "BinaryAlreadySettled", message: "Binary hedge is already settled" },
+      { number: 6016, name: "BinaryExpired", message: "Binary hedge expiry must be in the future when opened" },
     ],
     anchorConstraint: [
       { number: 2001, name: "ConstraintHasOne" },
@@ -329,6 +367,64 @@ const contract = {
       ],
       invariants: ["reversible; refused after revocation (AlreadyRevoked)", "never blocks protective instructions"],
       riskClass: "admin",
+    },
+    {
+      name: "emergency_close_position",
+      discriminatorHex: discriminator("emergency_close_position"),
+      args: [{ name: "position_id", type: "u64" }],
+      accounts: [
+        { name: "owner", writable: true, signer: true, notes: "receives the reclaimed lamports" },
+        { name: "mandate", writable: false, signer: false, notes: "seed source only — paused/revoked NOT checked" },
+        { name: "position", writable: true, signer: false, notes: "PDA [position, owner, mandate, position_id]; close = owner" },
+      ],
+      invariants: [
+        "NO PriceUpdateV2 account in the layout — no oracle dependency by construction",
+        "allowed while paused and after the kill switch — an owner's exit is never gated",
+        "has_one owner (Unauthorized 6013) + seeds (ConstraintSeeds 2006) bind the caller to the position",
+        "close = owner reclaims every lamport (rent) on the account in the same transaction",
+      ],
+      riskClass: "risk-reducing",
+    },
+    {
+      name: "open_binary_hedge",
+      discriminatorHex: discriminator("open_binary_hedge"),
+      args: [
+        { name: "binary_id", type: "u64" },
+        { name: "side", type: "HedgeOutcome" },
+        { name: "target_price", type: "u64" },
+        { name: "expiry_timestamp", type: "i64" },
+        { name: "collateral_lamports", type: "u64" },
+      ],
+      accounts: [
+        { name: "owner", writable: true, signer: true, notes: "pays stake + rent" },
+        { name: "binary", writable: true, signer: false, notes: "init PDA [binary, owner, binary_id]; holds rent + stake" },
+        { name: "systemProgram", writable: false, signer: false },
+      ],
+      invariants: [
+        "user-scoped: no mandate account — openable while paused/revoked (users never trapped)",
+        "pyth_feed_id copied from program constant PYTH_SOL_USD_FEED_ID_HEX — never from args",
+        "expiry must be in (now + 30 s, now + 30 d] (BinaryExpired / InvalidParameter)",
+        "collateral_lamports > 0 (ZeroAmount); stake transferred owner -> binary PDA",
+      ],
+      riskClass: "risk-increasing",
+    },
+    {
+      name: "settle_binary_hedge",
+      discriminatorHex: discriminator("settle_binary_hedge"),
+      args: [{ name: "binary_id", type: "u64" }],
+      accounts: [
+        { name: "owner", writable: true, signer: true, notes: "settles own hedge; receives refund on a win" },
+        { name: "binary", writable: true, signer: false, notes: "PDA [binary, owner, binary_id]; stays Open when the oracle read refuses" },
+        { name: "mandate", writable: true, signer: false, notes: "forfeit escrow for a losing stake" },
+        { name: "priceUpdate", writable: false, signer: false, notes: "Pyth PriceUpdateV2" },
+      ],
+      invariants: [
+        "fail-closed: stale > 3600 s or non-Full -> StaleOracleRefused; conf > 100 bps -> WideConfidenceRefused; wrong feed -> OracleFeedMismatch; price <= 0 -> InvalidOraclePrice — stake stays locked for retry",
+        "settle only at/after expiry (BinaryNotExpired 6014); once only (BinaryAlreadySettled 6015)",
+        "Yes wins when the settle price >= target; No wins when it is below — deterministic",
+        "won -> stake refunded to owner; lost -> stake credited to the mandate escrow",
+      ],
+      riskClass: "risk-reducing",
     },
     {
       name: "update_oracle_bounds",

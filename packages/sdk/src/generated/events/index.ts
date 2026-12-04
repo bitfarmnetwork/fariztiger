@@ -7,7 +7,10 @@
  */
 
 export * from "./binaryHedgeExecuted.js";
+export * from "./binaryHedgeOpened.js";
+export * from "./binaryHedgeSettled.js";
 export * from "./emberGuardObserved.js";
+export * from "./emergencyPositionClosed.js";
 export * from "./killSwitchActivated.js";
 export * from "./mandateInitialized.js";
 export * from "./oracleBoundsUpdated.js";

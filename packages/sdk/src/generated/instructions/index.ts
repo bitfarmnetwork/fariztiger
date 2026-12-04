@@ -6,9 +6,12 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./emergencyClosePosition.js";
 export * from "./initializeMandate.js";
 export * from "./killSwitchRevoke.js";
+export * from "./openBinaryHedge.js";
 export * from "./openGuardedPosition.js";
 export * from "./setPause.js";
+export * from "./settleBinaryHedge.js";
 export * from "./triggerEmberGuardOrHedge.js";
 export * from "./updateOracleBounds.js";

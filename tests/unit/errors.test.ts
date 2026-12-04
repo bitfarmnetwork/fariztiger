@@ -61,3 +61,15 @@ describe("ensureError", () => {
     expect(wrapped.message).toBe("string thrown");
   });
 });
+
+describe("v1.0.1 binary error codes", () => {
+  test("map to their exact anchor numbers", () => {
+    expect(AEGIS_ERROR_CODES.BinaryNotExpired).toBe(6014);
+    expect(AEGIS_ERROR_CODES.BinaryAlreadySettled).toBe(6015);
+    expect(AEGIS_ERROR_CODES.BinaryExpired).toBe(6016);
+    // Reverse lookup by number works through the shared map.
+    expect(
+      Object.entries(AEGIS_ERROR_CODES).find(([, code]) => code === 6014)?.[0],
+    ).toBe("BinaryNotExpired");
+  });
+});

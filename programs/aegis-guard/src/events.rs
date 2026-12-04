@@ -1,7 +1,7 @@
 //! On-chain events emitted for every state transition.
 use anchor_lang::prelude::*;
 
-use crate::state::{HedgeOutcome, Side};
+use crate::state::{HedgeOutcome, PositionStatus, Side};
 
 #[event]
 pub struct MandateInitialized {
@@ -73,5 +73,41 @@ pub struct OracleBoundsUpdated {
     pub authority: Pubkey,
     pub max_price_age_seconds: u64,
     pub max_confidence_bps: u16,
+    pub timestamp: i64,
+}
+
+#[event]
+pub struct EmergencyPositionClosed {
+    pub owner: Pubkey,
+    pub position_id: u64,
+    /// Status at close (`Open`, `Stopped` or `Hedged`) — no oracle was read.
+    pub status_before: PositionStatus,
+    /// Lamports reclaimed by the owner (rent for the closed account).
+    pub reclaimed_lamports: u64,
+    pub timestamp: i64,
+}
+
+#[event]
+pub struct BinaryHedgeOpened {
+    pub owner: Pubkey,
+    pub binary_id: u64,
+    pub side: HedgeOutcome,
+    pub target_price: u64,
+    pub expiry_timestamp: i64,
+    pub collateral_lamports: u64,
+    pub timestamp: i64,
+}
+
+#[event]
+pub struct BinaryHedgeSettled {
+    pub owner: Pubkey,
+    pub binary_id: u64,
+    pub side: HedgeOutcome,
+    pub won: bool,
+    pub settled_price: u64,
+    /// Lamports returned to the owner (stake refund when `won`).
+    pub refunded_lamports: u64,
+    /// Lamports forfeited to the mandate escrow when `!won`.
+    pub forfeited_lamports: u64,
     pub timestamp: i64,
 }

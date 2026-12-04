@@ -29,20 +29,25 @@ import {
 
 import { DEVNET_RPC_URL, PYTH_SOL_USD_FEED_ID_HEX } from "./config/addresses.js";
 import {
+  getBinaryHedgeDecoder,
   getGuardMandateDecoder,
   getPositionHedgeDecoder,
 } from "./generated/accounts/index.js";
 import {
+  getEmergencyClosePositionInstructionAsync,
   getInitializeMandateInstructionAsync,
   getKillSwitchRevokeInstructionAsync,
+  getOpenBinaryHedgeInstructionAsync,
   getOpenGuardedPositionInstructionAsync,
   getSetPauseInstructionAsync,
+  getSettleBinaryHedgeInstructionAsync,
   getTriggerEmberGuardOrHedgeInstructionAsync,
   getUpdateOracleBoundsInstructionAsync,
 } from "./generated/instructions/index.js";
 import { Side as SideEnum } from "./generated/types/side.js";
-import { findMandatePda, findPositionPda } from "./pdas.js";
-import type { GuardMandate, PositionHedge, Side } from "./types.js";
+import { HedgeOutcome as HedgeOutcomeEnum } from "./generated/types/hedgeOutcome.js";
+import { findBinaryHedgePda, findMandatePda, findPositionPda } from "./pdas.js";
+import type { BinaryHedge, GuardMandate, HedgeOutcome, PositionHedge, Side } from "./types.js";
 
 function toWsUrl(rpcUrl: string): string {
   return rpcUrl.replace(/^http/, "ws");
@@ -274,6 +279,126 @@ export class AegisClient {
       maxConfidenceBps: args.maxConfidenceBps,
     });
     return this.send(instruction, [authority]);
+  }
+
+  /** Binary event-hedge PDA for `owner` + `binaryId` (v1.0.1). */
+  async binaryAddress(owner: Address, binaryId: bigint): Promise<Address> {
+    return (await findBinaryHedgePda(owner, binaryId))[0];
+  }
+
+  /** Fetch + decode a binary event-hedge account (Codama codec). */
+  async fetchBinary(binaryAddress: Address): Promise<BinaryHedge> {
+    const response = await this.rpc
+      .getAccountInfo(binaryAddress, { encoding: "base64", commitment: "confirmed" })
+      .send();
+    const account = response.value;
+    if (account === null) {
+      throw new Error(`binary hedge account not found: ${binaryAddress}`);
+    }
+    const [base64Data] = account.data;
+    const bytes = Uint8Array.from(atob(base64Data), (c) => c.charCodeAt(0));
+    const decoded = getBinaryHedgeDecoder().decode(bytes) as unknown as {
+      side: number;
+      status: number;
+      settledPrice: unknown;
+      settledAtTimestamp: unknown;
+      pythFeedId: Uint8Array;
+      [key: string]: unknown;
+    };
+    // Normalise numeric enums / Option / bytes to the contract shapes.
+    const side: HedgeOutcome = decoded.side === 0 ? "yes" : "no";
+    const status =
+      decoded.status === 0 ? "open" : decoded.status === 1 ? "settled_won" : "settled_lost";
+    const settledPrice = unwrapOption<bigint>(decoded.settledPrice);
+    const settledAtTimestamp = unwrapOption<bigint>(decoded.settledAtTimestamp);
+    const pythFeedIdHex = Array.from(decoded.pythFeedId, (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("");
+    return {
+      ...decoded,
+      side,
+      status,
+      settledPrice,
+      settledAtTimestamp,
+      pythFeedIdHex,
+    } as unknown as BinaryHedge;
+  }
+
+  /**
+   * `emergency_close_position(position_id)` — owner exit with NO oracle
+   * account in the instruction: never trapped by staleness, pause, or the
+   * kill switch (v1.0.1 gap 1).
+   */
+  async emergencyClosePosition(args: {
+    positionId: bigint;
+    owner?: TransactionSigner;
+  }): Promise<SendReceipt> {
+    const owner = args.owner ?? this.payer;
+    const mandateAddress = await this.mandateAddress();
+    const [positionAddress] = await findPositionPda(
+      owner.address,
+      mandateAddress,
+      args.positionId,
+    );
+    const instruction = await getEmergencyClosePositionInstructionAsync({
+      owner,
+      mandate: mandateAddress,
+      position: positionAddress,
+      positionId: args.positionId,
+    });
+    return this.send(instruction, [owner]);
+  }
+
+  /**
+   * `open_binary_hedge(...)` — stake a binary `Yes`/`No` event hedge against
+   * the pinned Pyth feed with a price target + expiry (v1.0.1 gap 2). The
+   * account holds rent + stake; no mandate gate (user-scoped instrument).
+   */
+  async openBinaryHedge(args: {
+    side: HedgeOutcome;
+    targetPrice: bigint;
+    /** Unix seconds; must be in (now + 30 s, now + 30 d]. */
+    expiryTimestamp: bigint;
+    collateralLamports: bigint;
+    owner?: TransactionSigner;
+    binaryId?: bigint;
+  }): Promise<SendReceipt & { binary: Address }> {
+    const owner = args.owner ?? this.payer;
+    // Default id: highest existing id + 1 is caller-managed (no global
+    // counter on-chain for the standalone instrument) — pass explicitly or
+    // default to 0 for the first hedge.
+    const binaryId = args.binaryId ?? 0n;
+    const [binaryAddress] = await findBinaryHedgePda(owner.address, binaryId);
+    const instruction = await getOpenBinaryHedgeInstructionAsync({
+      owner,
+      binary: binaryAddress,
+      binaryId,
+      side: args.side === "yes" ? HedgeOutcomeEnum.Yes : HedgeOutcomeEnum.No,
+      targetPrice: args.targetPrice,
+      expiryTimestamp: args.expiryTimestamp,
+      collateralLamports: args.collateralLamports,
+    });
+    const receipt = await this.send(instruction, [owner]);
+    return { ...receipt, binary: binaryAddress };
+  }
+
+  /** `settle_binary_hedge(binary_id)` — deterministic, fail-closed settlement. */
+  async settleBinaryHedge(args: {
+    binaryId: bigint;
+    priceUpdate: Address;
+    owner?: TransactionSigner;
+  }): Promise<SendReceipt> {
+    const owner = args.owner ?? this.payer;
+    const mandateAddress = await this.mandateAddress();
+    const [binaryAddress] = await findBinaryHedgePda(owner.address, args.binaryId);
+    const instruction = await getSettleBinaryHedgeInstructionAsync({
+      owner,
+      binary: binaryAddress,
+      mandate: mandateAddress,
+      priceUpdate: args.priceUpdate,
+      binaryId: args.binaryId,
+    });
+    return this.send(instruction, [owner]);
   }
 
   /** Pinned feed id this SDK targets (mirrors the program constant). */

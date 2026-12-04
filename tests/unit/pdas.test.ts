@@ -17,7 +17,11 @@ import {
   PYTH_SOL_USD_FEED_ID_HEX,
   PYTH_RECEIVER_ADDRESS,
 } from "../../packages/sdk/src/config/addresses.js";
-import { findMandatePda, findPositionPda } from "../../packages/sdk/src/pdas.js";
+import {
+  findBinaryHedgePda,
+  findMandatePda,
+  findPositionPda,
+} from "../../packages/sdk/src/pdas.js";
 
 const encoder = getAddressEncoder();
 
@@ -107,5 +111,35 @@ describe("address hygiene (base58 is case sensitive)", () => {
   test("address encoder round-trips a pubkey to 32 bytes", () => {
     const bytes = encoder.encode(AEGIS_GUARD_PROGRAM_ADDRESS);
     expect(bytes).toHaveLength(32);
+  });
+});
+
+describe("findBinaryHedgePda", () => {
+  test("derives deterministically and is seed-sensitive (v1.0.1)", async () => {
+    const owner: Address = address("Cxo3Yf63KTEY15cpxvu5t2P94HxtsqJ2FXViz1HAKbGL");
+    const [binary, bump] = await findBinaryHedgePda(owner, 0n);
+    expect(isAddress(binary)).toBe(true);
+    expect(bump).toBeGreaterThanOrEqual(0);
+    expect(bump).toBeLessThanOrEqual(255);
+    const [again] = await findBinaryHedgePda(owner, 0n);
+    expect(again).toBe(binary);
+
+    // Different id → different address; different owner → different address.
+    const [otherId] = await findBinaryHedgePda(owner, 1n);
+    expect(otherId).not.toBe(binary);
+    const otherOwner: Address = address("8QKvF2j9pZkQnR3r2mWQv1cH6tYbPdLxAaUuVvSsNnM");
+    const [otherOwnerBinary] = await findBinaryHedgePda(otherOwner, 0n);
+    expect(otherOwnerBinary).not.toBe(binary);
+
+    // Never collides with the position PDA for the same owner/id.
+    const mandate = (await findMandatePda())[0];
+    const [position] = await findPositionPda(owner, mandate, 0n);
+    expect(binary).not.toBe(position);
+  });
+
+  test("rejects ids outside u64", async () => {
+    const owner: Address = address("Cxo3Yf63KTEY15cpxvu5t2P94HxtsqJ2FXViz1HAKbGL");
+    await expect(findBinaryHedgePda(owner, -1n)).rejects.toThrow(RangeError);
+    await expect(findBinaryHedgePda(owner, 1n << 64n)).rejects.toThrow(RangeError);
   });
 });

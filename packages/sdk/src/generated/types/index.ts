@@ -6,6 +6,7 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./binaryStatus.js";
 export * from "./hedgeOutcome.js";
 export * from "./positionStatus.js";
 export * from "./priceFeedMessage.js";

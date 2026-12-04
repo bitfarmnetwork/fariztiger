@@ -73,3 +73,21 @@ pub const PYTH_SOL_USD_FEED_ID_HEX: &str =
 pub const MANDATE_SEED: &[u8] = b"mandate";
 /// Per-user position seed (`b"position"`, owner, mandate, position_id).
 pub const POSITION_SEED: &[u8] = b"position";
+/// Per-user binary event-hedge seed (`b"binary"`, owner, binary_id).
+pub const BINARY_SEED: &[u8] = b"binary";
+
+// ---------------------------------------------------------------------------
+// Binary Yes/No event hedge — standalone user-scoped instrument (v1.0.1).
+// Fixed fail-closed oracle bounds: the binary settle path has NO mandate
+// account, so it enforces the mission's hard limits directly: a price older
+// than one hour or a confidence interval wider than 100 bps is refused.
+// ---------------------------------------------------------------------------
+
+/// Binary settle refuses Pyth prices older than one hour (fail-closed).
+pub const BINARY_MAX_PRICE_AGE_SECONDS: u64 = 3_600;
+/// Binary settle refuses confidence intervals wider than 100 bps (mission).
+pub const BINARY_MAX_CONFIDENCE_BPS: u16 = 100;
+/// Minimum time-to-expiry when opening (seconds) — keeps opens well-formed.
+pub const BINARY_MIN_TTL_SECONDS: i64 = 30;
+/// Maximum time-to-expiry when opening (seconds) — 30 days.
+pub const BINARY_MAX_TTL_SECONDS: i64 = 2_592_000;

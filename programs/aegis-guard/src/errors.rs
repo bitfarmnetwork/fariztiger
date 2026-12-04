@@ -33,4 +33,10 @@ pub enum ErrorCode {
     AlreadyRevoked,
     #[msg("Signer is not authorized for this account")]
     Unauthorized,
+    #[msg("Binary hedge cannot settle before its expiry timestamp")]
+    BinaryNotExpired,
+    #[msg("Binary hedge is already settled")]
+    BinaryAlreadySettled,
+    #[msg("Binary hedge expiry must be in the future when opened")]
+    BinaryExpired,
 }

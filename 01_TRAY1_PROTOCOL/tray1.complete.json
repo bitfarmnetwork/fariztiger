@@ -1,43 +1,47 @@
 {
   "tray": 1,
   "name": "AEGIS-PERP Tray 1 \u2014 Solana Anchor guard + SDK",
+  "protocolVersion": "1.0.1",
   "status": "complete",
-  "generatedAtUtc": "2026-12-04T17:30:18+00:00",
+  "generatedAtUtc": "2026-12-04T21:07:55+00:00",
+  "patchNotes": "v1.0.1 closes Tray 2's two contract gaps: emergency_close_position (owner exit, zero oracle dependency) and open_binary_hedge + settle_binary_hedge (binary Yes/No event hedge, deterministic fail-closed settlement).",
   "idempotency": {
-    "programIdFrozen": "HTVmc9JpJk1tJHvM7J6GgJ3oX5pBqT1sQ3rU5vW7xY9z",
+    "programIdFrozen": "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E",
     "programIdIsDeclareId": true,
-    "rerunBehavior": "prove:devnet resumes via on-chain receipt re-verification; verify mode re-fetches every signature; integration test never fabricates",
+    "rerunBehavior": "prove:devnet resumes by re-reading the receipts file on-chain (getTransaction per signature) and only runs missing proofs; integration test never fabricates",
     "receiptsNeverFabricated": true
   },
   "health": {
     "programId": "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E",
-    "deploySignature": "j65Ga9GUrRcdnNuka6E4dkCWkQ7VULW4jWji7nC8cN1jt4Mw6jtxEQk3ZveZ5GiFmXNct8QT7MPexB12tsRQiWN",
+    "deploySignature": "2GSiMx7tQ2KKbYnnpTXhuwHS5T9DusTB5cJr1tDV2SD7RfACKJtMeH2jjpLEStNoCf7g54VMZFxJwcSC3SmKeX1d",
+    "deployKind": "v1.0.1 upgrade of the existing devnet program (same program id, same frozen keypair)",
     "programExecutable": true,
-    "programSoSha256": "5c707d3a020dafaca2766f563ddb9f93427d58d460909b8c6e4aa8a5a3e00d17",
-    "programSoBytes": 209160,
-    "idlSha256": "b46ee74a9126537b644eb32fb5fce98c550a4dc4a09cf400e77acdc1fa702141",
-    "apiContractSha256": "02391fecea5078fc848fe65a714f764db96e1b7f88bf769ad903c0bed2cc6734",
-    "receiptsSha256": "650efb6357c5cf29e7706ea10e75b752dba805c15ddd783260c8af5fa6080a10",
-    "gitCommit": "d266fe2eabc090021e936267f86dbe1def96bb29",
+    "programSoSha256": "99d90efbc37e41d31a2ac61f2b90f5769f1dc314ddc28709b1111cb99407fb6c",
+    "programSoBytes": 252176,
+    "idlSha256": "3c575eca43764db61e43068ab7305463bd02f8ff72b6857a6fce3c91e4d299e8",
+    "apiContractSha256": "27fef3138b03f2a790d9a3704ea43096ba88051bed350bcad1d68487f6293be8",
+    "receiptsSha256": "5016835f4e96225f7b1de24ea72eac9f69c72bd542f71a3b9780af5a575f3050",
+    "gitCommit": "0916561b2b084d55203e2055eccae0b91e1d1c3d",
     "gitDirty": true,
     "anchorVersion": "1.2.1",
     "solanaAgave": "4.1.2",
     "rustc": "1.100.1",
     "oracleFeedIdHex": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
     "mandatePda": "E6qRgEsgrDWL2AGsS2cgLkRFD98hQc2ZqG5AdKrASNYX",
-    "devnetBalanceSol": null
+    "binaryHedgePdaExample": "GVke4xkjS95zFsxmcprHKLncFw87ZXHmbgao16UnLG6T"
   },
   "tests": {
     "cargo": {
-      "pass": 31,
+      "pass": 39,
       "suites": {
         "guard_flow": 7,
         "negative_suite": 16,
-        "property_math": 8
+        "property_math": 8,
+        "binary_exit_suite": 8
       }
     },
     "unit": {
-      "pass": 51,
+      "pass": 54,
       "files": 6
     },
     "integration": {
@@ -56,7 +60,8 @@
   "devnetReceipts": {
     "file": "01_TRAY1_PROTOCOL/devnet-receipts.json",
     "status": "complete",
-    "proofCount": 19,
+    "protocolVersion": "1.0.1",
+    "proofCount": 26,
     "allConfirmed": true,
     "refusalCodesObserved": [
       6001,
@@ -64,19 +69,29 @@
       6004,
       6005,
       6010,
-      6012
+      6012,
+      6014
+    ],
+    "v101Proofs": [
+      "emergency_close_position",
+      "open_binary_hedge",
+      "open_binary_hedge_second",
+      "settle_before_expiry_refused",
+      "settle_feed_mismatch_refused",
+      "settle_stale_refused",
+      "settle_after_expiry"
     ],
     "firstSignature": "4yKugh2vq7SFJiTTC7JhuMFu6VzQg4XZN5FFGP5dQX5od3Nqfw8YfSBeL5CLuEqkzBUKKinVd32rhteZgDqfBnZ2",
-    "lastSignature": "4DdTcEM8GK5nyev9Lr6Ah5g5zqdEGjiDESrVrpmf4XibPZTy1UFp4g4KJYbhRbmFgBqzQkszrCaN9oZ1qi96XZ27"
+    "lastSignature": "568rNAuc3pzA6Z2cUXsixwznCKhFwXaM5xHeoYfi7EB3QhxfdVoxZqhpaNGLwj93xjW6Yc94j2XrXAYKtqdQbHPE"
   },
   "deliverables": [
-    "00_GOVERNANCE/api-contract.json",
-    "01_TRAY1_PROTOCOL/devnet-receipts.json",
+    "00_GOVERNANCE/api-contract.json (v1.0.1)",
+    "01_TRAY1_PROTOCOL/devnet-receipts.json (26 proofs)",
     "01_TRAY1_PROTOCOL/tray1.complete.json",
     "01_TRAY1_PROTOCOL/README.md",
-    "programs/aegis-guard/src/ (16 files)",
-    "packages/sdk/src/ (9 modules + Codama generated/)",
-    "tests/unit/ (51) + tests/integration/devnet.test.ts (2)",
+    "programs/aegis-guard/src/ (19 files incl. binary_exit instructions)",
+    "packages/sdk/src/ (Codama regen + findBinaryHedgePda/client methods)",
+    "tests/unit/ (54) + tests/integration/devnet.test.ts (2)",
     "scripts/prove-devnet.ts, scripts/generate-api-contract.mjs"
   ]
 }

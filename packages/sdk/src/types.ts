@@ -20,6 +20,30 @@ export type PositionStatus = "open" | "stopped" | "hedged";
 /** Binary event-hedge outcome (`Yes`/`No` market). */
 export type HedgeOutcome = "yes" | "no";
 
+/** Binary event-hedge lifecycle (v1.0.1). */
+export type BinaryStatus = "open" | "settled_won" | "settled_lost";
+
+/** Standalone binary `Yes`/`No` event hedge — on-chain `BinaryHedge`, decoded. */
+export interface BinaryHedge {
+  owner: string;
+  binaryId: bigint;
+  side: HedgeOutcome;
+  /** Pinned Pyth feed (program constant — never instruction data). */
+  pythFeedIdHex: string;
+  /** Resolve threshold at `PRICE_SCALE` (10^9): `yes` wins when settle ≥ target. */
+  targetPrice: bigint;
+  /** Unix seconds after which settlement is allowed. */
+  expiryTimestamp: bigint;
+  /** Stake in lamports (account holds rent + remaining stake). */
+  collateralLamports: bigint;
+  openedAtTimestamp: bigint;
+  status: BinaryStatus;
+  /** Price recorded at settlement; `null` while unsettled. */
+  settledPrice: bigint | null;
+  settledAtTimestamp: bigint | null;
+  bump: number;
+}
+
 /** Recommended guard action for a simulated price shock. */
 export type ShockAction = "none" | "protective_stop" | "binary_hedge";
 

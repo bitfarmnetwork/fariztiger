@@ -39,6 +39,7 @@ interface Receipts {
   deploySignature: string | null;
   idlSha256: string;
   anchorVersion: string;
+  protocolVersion?: string;
   status: string;
   proofs: Proof[];
 }
@@ -64,11 +65,12 @@ describe("devnet proof flow", () => {
       expect(receipts.status).toBe("complete");
       expect(receipts.idlSha256).toMatch(/^[0-9a-f]{64}$/);
       expect(receipts.anchorVersion).toBe("1.2.1");
+      expect(receipts.protocolVersion).toBe("1.0.1");
       // Deploy ran on devnet in this session — signature must exist.
       expect(receipts.deploySignature).toMatch(/^[1-9A-HJ-NP-Za-km-z]{32,88}$/);
 
       // Every proof confirmed on-chain with its expected outcome.
-      expect(receipts.proofs.length).toBeGreaterThanOrEqual(15);
+      expect(receipts.proofs.length).toBeGreaterThanOrEqual(25);
       for (const proof of receipts.proofs) {
         expect(proof.status, `${proof.name} not confirmed`).toBe("confirmed");
         expect(proof.signature).toMatch(/^[1-9A-HJ-NP-Za-km-z]{32,88}$/);
@@ -91,6 +93,10 @@ describe("devnet proof flow", () => {
         "set_pause_on",
         "set_pause_off",
         "kill_switch_revoke",
+        "emergency_close_position",
+        "open_binary_hedge",
+        "open_binary_hedge_second",
+        "settle_after_expiry",
       ]) {
         const proof = proofNamed(receipts.proofs, name);
         expect(proof.expect.success).toBe(true);
@@ -106,6 +112,9 @@ describe("devnet proof flow", () => {
         ["open_while_paused_refused", 6005, "ProtocolHalted"],
         ["open_after_revoke_refused", 6005, "ProtocolHalted"],
         ["set_pause_after_revoke_refused", 6012, "AlreadyRevoked"],
+        ["settle_before_expiry_refused", 6014, "BinaryNotExpired"],
+        ["settle_stale_refused", 6001, "StaleOracleRefused"],
+        ["settle_feed_mismatch_refused", 6004, "OracleFeedMismatch"],
       ];
       for (const [name, code, errorName] of refusals) {
         const proof = proofNamed(receipts.proofs, name);
@@ -113,6 +122,15 @@ describe("devnet proof flow", () => {
         expect(proof.expect.errorCode).toBe(code);
         expect(proof.observed.errorCode).toBe(code);
         expect(proof.observed.errorName).toBe(errorName);
+      }
+      // 6002 on the binary settle path is recorded when a fresh >100 bps
+      // SOL/USD account existed on devnet; otherwise cargo tests cover it.
+      const wideSettle = receipts.proofs.find(
+        (p) => p.name === "settle_wide_conf_refused",
+      );
+      if (wideSettle) {
+        expect(wideSettle.observed.errorCode).toBe(6002);
+        expect(wideSettle.observed.errorName).toBe("WideConfidenceRefused");
       }
     },
   );

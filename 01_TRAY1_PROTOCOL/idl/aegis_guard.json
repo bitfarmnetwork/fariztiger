@@ -8,6 +8,106 @@
   },
   "instructions": [
     {
+      "name": "emergency_close_position",
+      "docs": [
+        "Owner emergency exit (v1.0.1): close the position and reclaim its",
+        "lamports with NO oracle account in the instruction layout — never",
+        "trapped by `StaleOracleRefused`, pause, or the kill switch."
+      ],
+      "discriminator": [
+        192,
+        224,
+        236,
+        76,
+        19,
+        72,
+        97,
+        102
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "Position owner. Signs; receives the reclaimed lamports."
+          ],
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton — seed source only. `revoked`/`paused` are",
+            "intentionally NOT checked: an owner's exit is never gated."
+          ],
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position",
+          "docs": [
+            "The position to close. `close = owner` reclaims every lamport on the",
+            "account (rent) to the owner in this same transaction."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "mandate"
+              },
+              {
+                "kind": "arg",
+                "path": "position_id"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "position_id",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "initialize_mandate",
       "docs": [
         "Create the global guard mandate (risk configuration) exactly once."
@@ -128,6 +228,94 @@
         }
       ],
       "args": []
+    },
+    {
+      "name": "open_binary_hedge",
+      "docs": [
+        "Open a standalone binary `Yes`/`No` event hedge staked against the",
+        "pinned Pyth feed with a price target and expiry (v1.0.1). User-scoped:",
+        "no mandate gate, so it stays available when the mandate is halted."
+      ],
+      "discriminator": [
+        76,
+        86,
+        51,
+        214,
+        196,
+        153,
+        251,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "Hedge owner. Signs, pays the stake and the rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "binary",
+          "docs": [
+            "New binary hedge PDA — unique per (owner, binary_id)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  105,
+                  110,
+                  97,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "binary_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "binary_id",
+          "type": "u64"
+        },
+        {
+          "name": "side",
+          "type": {
+            "defined": {
+              "name": "HedgeOutcome"
+            }
+          }
+        },
+        {
+          "name": "target_price",
+          "type": "u64"
+        },
+        {
+          "name": "expiry_timestamp",
+          "type": "i64"
+        },
+        {
+          "name": "collateral_lamports",
+          "type": "u64"
+        }
+      ]
     },
     {
       "name": "open_guarded_position",
@@ -297,6 +485,105 @@
         {
           "name": "paused",
           "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "settle_binary_hedge",
+      "docs": [
+        "Settle an expired binary hedge deterministically against the live Pyth",
+        "price — fail-closed (stale >3600 s, confidence >100 bps, wrong feed or",
+        "non-positive price refuse and keep the stake locked for retry)."
+      ],
+      "discriminator": [
+        191,
+        243,
+        218,
+        250,
+        111,
+        127,
+        118,
+        141
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "Hedge owner — settles their own hedge (permissioned for determinism)."
+          ],
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "binary"
+          ]
+        },
+        {
+          "name": "binary",
+          "docs": [
+            "The binary hedge to settle. Stays `Open` when the oracle read refuses",
+            "(fail-closed) so settlement can be retried with a fresh price account."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  98,
+                  105,
+                  110,
+                  97,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "binary_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Forfeit sink / escrow for a losing stake. Seed-pinned singleton;",
+            "`revoked`/`paused` are irrelevant here (escrow custody, not risk)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_update",
+          "docs": [
+            "Live Pyth `PriceUpdateV2` — the ONLY settlement input besides the",
+            "account's own target/expiry. Read with the binary's hard bounds below."
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "binary_id",
+          "type": "u64"
         }
       ]
     },
@@ -471,6 +758,19 @@
   ],
   "accounts": [
     {
+      "name": "BinaryHedge",
+      "discriminator": [
+        81,
+        117,
+        59,
+        65,
+        153,
+        158,
+        242,
+        2
+      ]
+    },
+    {
       "name": "GuardMandate",
       "discriminator": [
         127,
@@ -512,6 +812,32 @@
       ]
     },
     {
+      "name": "BinaryHedgeOpened",
+      "discriminator": [
+        39,
+        53,
+        149,
+        223,
+        176,
+        38,
+        6,
+        208
+      ]
+    },
+    {
+      "name": "BinaryHedgeSettled",
+      "discriminator": [
+        225,
+        246,
+        179,
+        8,
+        209,
+        74,
+        169,
+        206
+      ]
+    },
+    {
       "name": "EmberGuardObserved",
       "discriminator": [
         129,
@@ -522,6 +848,19 @@
         12,
         247,
         13
+      ]
+    },
+    {
+      "name": "EmergencyPositionClosed",
+      "discriminator": [
+        27,
+        200,
+        120,
+        49,
+        141,
+        249,
+        10,
+        117
       ]
     },
     {
@@ -673,9 +1012,138 @@
       "code": 6013,
       "name": "Unauthorized",
       "msg": "Signer is not authorized for this account"
+    },
+    {
+      "code": 6014,
+      "name": "BinaryNotExpired",
+      "msg": "Binary hedge cannot settle before its expiry timestamp"
+    },
+    {
+      "code": 6015,
+      "name": "BinaryAlreadySettled",
+      "msg": "Binary hedge is already settled"
+    },
+    {
+      "code": 6016,
+      "name": "BinaryExpired",
+      "msg": "Binary hedge expiry must be in the future when opened"
     }
   ],
   "types": [
+    {
+      "name": "BinaryHedge",
+      "docs": [
+        "PDA: `seeds = [b\"binary\", owner, binary_id.to_le_bytes()]`.",
+        "",
+        "Holds rent + stake lamports (the only funds the program ever custodies for",
+        "a user). `collateral_lamports` records the stake; the account's lamports",
+        "are always `rent + remaining stake`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "docs": [
+              "Hedge owner (signer for open/settle; identity check for close)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "binary_id",
+            "docs": [
+              "Monotonic per-owner id — also the last PDA seed component."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "docs": [
+              "Which outcome the owner staked on."
+            ],
+            "type": {
+              "defined": {
+                "name": "HedgeOutcome"
+              }
+            }
+          },
+          {
+            "name": "pyth_feed_id",
+            "docs": [
+              "Pinned Pyth feed (copied from the program constant at open, never an arg)."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "target_price",
+            "docs": [
+              "Price threshold the outcome resolves against, normalised to `PRICE_SCALE`.",
+              "`Yes` wins when the settle price ≥ target; `No` wins when it is below."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "expiry_timestamp",
+            "docs": [
+              "Unix timestamp after which settlement is allowed."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "collateral_lamports",
+            "docs": [
+              "Stake in lamports (recorded; actual lamports = rent + stake)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "opened_at_timestamp",
+            "docs": [
+              "Unix timestamp of open."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "BinaryStatus"
+              }
+            }
+          },
+          {
+            "name": "settled_price",
+            "docs": [
+              "Price (PRICE_SCALE) recorded at settlement; `None` while unsettled."
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "settled_at_timestamp",
+            "docs": [
+              "Unix timestamp of settlement; `None` while unsettled."
+            ],
+            "type": {
+              "option": "i64"
+            }
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Canonical PDA bump, saved at init."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
     {
       "name": "BinaryHedgeExecuted",
       "type": {
@@ -720,6 +1188,116 @@
       }
     },
     {
+      "name": "BinaryHedgeOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "binary_id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "HedgeOutcome"
+              }
+            }
+          },
+          {
+            "name": "target_price",
+            "type": "u64"
+          },
+          {
+            "name": "expiry_timestamp",
+            "type": "i64"
+          },
+          {
+            "name": "collateral_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BinaryHedgeSettled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "binary_id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "HedgeOutcome"
+              }
+            }
+          },
+          {
+            "name": "won",
+            "type": "bool"
+          },
+          {
+            "name": "settled_price",
+            "type": "u64"
+          },
+          {
+            "name": "refunded_lamports",
+            "docs": [
+              "Lamports returned to the owner (stake refund when `won`)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "forfeited_lamports",
+            "docs": [
+              "Lamports forfeited to the mandate escrow when `!won`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "BinaryStatus",
+      "docs": [
+        "Lifecycle of a binary event hedge."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "SettledWon"
+          },
+          {
+            "name": "SettledLost"
+          }
+        ]
+      }
+    },
+    {
       "name": "EmberGuardObserved",
       "type": {
         "kind": "struct",
@@ -738,6 +1316,44 @@
           },
           {
             "name": "adverse_move_bps",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EmergencyPositionClosed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "position_id",
+            "type": "u64"
+          },
+          {
+            "name": "status_before",
+            "docs": [
+              "Status at close (`Open`, `Stopped` or `Hedged`) — no oracle was read."
+            ],
+            "type": {
+              "defined": {
+                "name": "PositionStatus"
+              }
+            }
+          },
+          {
+            "name": "reclaimed_lamports",
+            "docs": [
+              "Lamports reclaimed by the owner (rent for the closed account)."
+            ],
             "type": "u64"
           },
           {

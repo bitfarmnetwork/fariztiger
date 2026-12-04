@@ -1,11 +1,12 @@
 {
   "cluster": "devnet",
   "programId": "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E",
-  "deploySignature": "j65Ga9GUrRcdnNuka6E4dkCWkQ7VULW4jWji7nC8cN1jt4Mw6jtxEQk3ZveZ5GiFmXNct8QT7MPexB12tsRQiWN",
-  "idlSha256": "b46ee74a9126537b644eb32fb5fce98c550a4dc4a09cf400e77acdc1fa702141",
+  "deploySignature": "2GSiMx7tQ2KKbYnnpTXhuwHS5T9DusTB5cJr1tDV2SD7RfACKJtMeH2jjpLEStNoCf7g54VMZFxJwcSC3SmKeX1d",
+  "idlSha256": "3c575eca43764db61e43068ab7305463bd02f8ff72b6857a6fce3c91e4d299e8",
   "anchorVersion": "1.2.1",
-  "gitCommit": "d266fe2eabc090021e936267f86dbe1def96bb29",
-  "generatedAtUtc": "2026-12-04T17:29:22.068Z",
+  "protocolVersion": "1.0.1",
+  "gitCommit": "0916561b2b084d55203e2055eccae0b91e1d1c3d",
+  "generatedAtUtc": "2026-12-04T21:06:54.471Z",
   "status": "complete",
   "proofs": [
     {
@@ -441,6 +442,173 @@
           "Program log: AnchorError thrown in programs/aegis-guard/src/instructions/set_pause.rs:28. Error Code: AlreadyRevoked. Error Number: 6012. Error Message: Mandate already revoked by the kill switch.",
           "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 5339 of 200000 compute units",
           "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x177c"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "emergency_close_position",
+      "signature": "4buuK36TWtwgBbJnEt8aRcdvEMQn1mPXsk3PsBFY5qUkTcq83wUEbDA6Ny1fiTjCyW64eiSTB3Gty4ELZru7XRHr",
+      "slot": 529512206,
+      "blockTimeUtc": "2026-12-04T21:02:10.000Z",
+      "explorer": "https://solscan.io/tx/4buuK36TWtwgBbJnEt8aRcdvEMQn1mPXsk3PsBFY5qUkTcq83wUEbDA6Ny1fiTjCyW64eiSTB3Gty4ELZru7XRHr?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: EmergencyClosePosition",
+          "Program data: G8h4MY35CnWxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQAAAAAAAAAAAGlVCgAAAAAAUioTawAAAAA=",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 6316 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "open_binary_hedge",
+      "signature": "RK4gN3GLETJaQ2sCkSaiN9HJpDm5dkuAtwTpmTuDJ8oA4HWCCpK5Xr6C8GzNGQ9bE519N3HQjHbjWfXkyaE8Ssj",
+      "slot": 529512256,
+      "blockTimeUtc": "2026-12-04T21:02:22.000Z",
+      "explorer": "https://solscan.io/tx/RK4gN3GLETJaQ2sCkSaiN9HJpDm5dkuAtwTpmTuDJ8oA4HWCCpK5Xr6C8GzNGQ9bE519N3HQjHbjWfXkyaE8Ssj?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: OpenBinaryHedge",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program data: JzWV37AmBtCxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQAAAAAAAAAAAIqsXjsHAAAAiyoTawAAAACAlpgAAAAAAF4qE2sAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 11368 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "open_binary_hedge_second",
+      "signature": "3ru1jHgArVgLJDLfPknGHjdk2z5WtTXwf6WuBCYENEEc2Zj5BtUoaT8qENvsUyVpWCMoMW4bSBxjG3TLRxaTEutW",
+      "slot": 529512264,
+      "blockTimeUtc": "2026-12-04T21:02:24.000Z",
+      "explorer": "https://solscan.io/tx/3ru1jHgArVgLJDLfPknGHjdk2z5WtTXwf6WuBCYENEEc2Zj5BtUoaT8qENvsUyVpWCMoMW4bSBxjG3TLRxaTEutW?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: OpenBinaryHedge",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program data: JzWV37AmBtCxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQEAAAAAAAAAACiyeu0cAAAAiyoTawAAAACAlpgAAAAAAF8qE2sAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 11368 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "settle_before_expiry_refused",
+      "signature": "4Te5b93tGY2ShMaUB6fMrh7iApUupXB4JXFwF9RJytjLZSdDPMaX7mXdKuokNbjXfQ2rn2SNZSw6AZMJjtNcHxWr",
+      "slot": 529512272,
+      "blockTimeUtc": "2026-12-04T21:02:26.000Z",
+      "explorer": "https://solscan.io/tx/4Te5b93tGY2ShMaUB6fMrh7iApUupXB4JXFwF9RJytjLZSdDPMaX7mXdKuokNbjXfQ2rn2SNZSw6AZMJjtNcHxWr?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6014,
+        "errorName": "BinaryNotExpired"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6014,
+        "errorName": "BinaryNotExpired",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SettleBinaryHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/instructions/settle_binary_hedge.rs:69. Error Code: BinaryNotExpired. Error Number: 6014. Error Message: Binary hedge cannot settle before its expiry timestamp.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 8656 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x177e"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "settle_feed_mismatch_refused",
+      "signature": "4JmZ8JjJAqvYvPWYgCJjCYwpucRmPGbzUTDgjNBU66G1Q8kxaYCzcrwzYxEqUb5SqnubTR54rRj962kbzV14mhuP",
+      "slot": 529512456,
+      "blockTimeUtc": "2026-12-04T21:03:10.000Z",
+      "explorer": "https://solscan.io/tx/4JmZ8JjJAqvYvPWYgCJjCYwpucRmPGbzUTDgjNBU66G1Q8kxaYCzcrwzYxEqUb5SqnubTR54rRj962kbzV14mhuP?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6004,
+        "errorName": "OracleFeedMismatch"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6004,
+        "errorName": "OracleFeedMismatch",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SettleBinaryHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/oracle.rs:72. Error Code: OracleFeedMismatch. Error Number: 6004. Error Message: Oracle feed id does not match the mandate's pinned feed.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 8678 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1774"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "settle_stale_refused",
+      "signature": "3BAYz5tXXuXuJHWDFkWRY1SihHD6GHpArVVNTWzsLaMjFELWjJq3RY4cZtcj1bUhubZA8DXmCMNW37LAXgJVxugk",
+      "slot": 529512464,
+      "blockTimeUtc": "2026-12-04T21:03:12.000Z",
+      "explorer": "https://solscan.io/tx/3BAYz5tXXuXuJHWDFkWRY1SihHD6GHpArVVNTWzsLaMjFELWjJq3RY4cZtcj1bUhubZA8DXmCMNW37LAXgJVxugk?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6001,
+        "errorName": "StaleOracleRefused"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6001,
+        "errorName": "StaleOracleRefused",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SettleBinaryHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/oracle.rs:75. Error Code: StaleOracleRefused. Error Number: 6001. Error Message: Oracle price is stale, unverified, or older than the mandate allows; failing closed.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 8729 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1771"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "settle_after_expiry",
+      "signature": "568rNAuc3pzA6Z2cUXsixwznCKhFwXaM5xHeoYfi7EB3QhxfdVoxZqhpaNGLwj93xjW6Yc94j2XrXAYKtqdQbHPE",
+      "slot": 529512472,
+      "blockTimeUtc": "2026-12-04T21:03:14.000Z",
+      "explorer": "https://solscan.io/tx/568rNAuc3pzA6Z2cUXsixwznCKhFwXaM5xHeoYfi7EB3QhxfdVoxZqhpaNGLwj93xjW6Yc94j2XrXAYKtqdQbHPE?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SettleBinaryHedge",
+          "Program data: 4fazCNFKqc6xu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQAAAAAAAAAAAAHKi/B9DgAAAICWmAAAAAAAAAAAAAAAAACRKhNrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 9175 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
         ]
       },
       "status": "confirmed"
