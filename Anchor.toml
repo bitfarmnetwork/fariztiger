@@ -1,0 +1,24 @@
+[toolchain]
+anchor_version = "1.2.1"
+solana_version = "4.1.2"
+
+[features]
+resolution = true
+skip_lint = false
+
+[programs.devnet]
+aegis_guard = "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E"
+
+[programs.localnet]
+aegis_guard = "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "devnet"
+# Key material lives outside the repo; the prove script exports ANCHOR_WALLET.
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "npm run test:unit"

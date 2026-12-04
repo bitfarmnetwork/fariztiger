@@ -1,0 +1,17 @@
+{
+  "name": "@aegis/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AEGIS-PERP TypeScript SDK — @solana/kit client for the aegis-guard program",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pythnetwork/hermes-client": "3.1.0",
+    "@solana/codecs": "8.6.0",
+    "@solana/kit": "8.6.0",
+    "@solana/program-client-core": "^8.5.0"
+  }
+}
