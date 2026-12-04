@@ -37,13 +37,14 @@ const contract = JSON.parse(
   pdaSeeds: {
     guardMandate: { address: string; canonicalBump: number; seeds: Array<string> };
     positionHedge: { seeds: Array<string>; example: { address: string } };
+    binaryHedge: { seeds: string[]; example: { address: string } };
   };
   instructions: Array<{ name: string; discriminatorHex: string }>;
 };
 
 describe("api-contract.json integrity", () => {
-  test("published contract is version 1.0.0 for tray 1", () => {
-    expect(contract.contractVersion).toBe("1.0.0");
+  test("published contract is version 1.0.1 for tray 1 (binary gaps patch)", () => {
+    expect(contract.contractVersion).toBe("1.0.1");
     expect(contract.program.programId).toBe(AEGIS_GUARD_PROGRAM_ADDRESS);
     expect(contract.program.anchorVersion).toBe("1.2.1");
   });
@@ -58,10 +59,11 @@ describe("api-contract.json integrity", () => {
     expect(contract.typeScript.sha256).toBe(digest);
   });
 
-  test("all five payload schemas are published", () => {
+  test("all payload schemas are published (incl. BinaryHedge)", () => {
     for (const name of [
       "GuardMandate",
       "PositionHedge",
+      "BinaryHedge",
       "PythPriceSnapshot",
       "ShockSimulationResult",
       "DevnetReceipt",
@@ -104,6 +106,11 @@ describe("api-contract.json integrity", () => {
     );
     expect(Buffer.from(MANDATE_SEED).toString("utf8")).toBe("mandate");
     expect(Buffer.from(POSITION_SEED).toString("utf8")).toBe("position");
+    // v1.0.1 binary hedge PDA matches the published example.
+    expect(contract.pdaSeeds.binaryHedge.example.address).toBe(
+      "GVke4xkjS95zFsxmcprHKLncFw87ZXHmbgao16UnLG6T",
+    );
+expect(contract.pdaSeeds.binaryHedge.seeds[0]).toBe('b"binary"');
   });
 
   test("oracle constants match the SDK config module", () => {
@@ -124,6 +131,9 @@ describe("api-contract.json integrity", () => {
       "trigger_ember_guard_or_hedge",
       "kill_switch_revoke",
       "set_pause",
+      "emergency_close_position",
+      "open_binary_hedge",
+      "settle_binary_hedge",
       "update_oracle_bounds",
     ]);
     for (const instruction of contract.instructions) {

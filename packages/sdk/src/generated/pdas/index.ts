@@ -6,4 +6,6 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./binary.js";
 export * from "./mandate.js";
+export * from "./position.js";

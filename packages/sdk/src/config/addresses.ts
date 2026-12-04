@@ -31,6 +31,8 @@ export const PYTH_SOL_USD_FEED_ID_HEX =
 /** PDA seed prefixes — must match the program byte-for-byte. */
 export const MANDATE_SEED = new TextEncoder().encode("mandate");
 export const POSITION_SEED = new TextEncoder().encode("position");
+/** Per-user binary event-hedge PDA prefix (v1.0.1). */
+export const BINARY_SEED = new TextEncoder().encode("binary");
 
 /** Devnet RPC endpoint used by scripts and integration tests. */
 export const DEVNET_RPC_URL = "https://api.devnet.solana.com";

@@ -19,6 +19,9 @@ export const AEGIS_ERROR_CODES = {
   CastOverflow: 6011,
   AlreadyRevoked: 6012,
   Unauthorized: 6013,
+  BinaryNotExpired: 6014,
+  BinaryAlreadySettled: 6015,
+  BinaryExpired: 6016,
 } as const;
 
 /** Anchor framework constraint codes the tests pin against. */

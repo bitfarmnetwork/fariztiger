@@ -10,9 +10,9 @@ use std::path::PathBuf;
 use anchor_lang::solana_program::instruction::{AccountMeta, Instruction};
 use anchor_lang::AccountDeserialize;
 use anchor_lang::InstructionData;
-use aegis_guard::constants::{MANDATE_SEED, POSITION_SEED};
+use aegis_guard::constants::{BINARY_SEED, MANDATE_SEED, POSITION_SEED};
 use aegis_guard::instruction;
-use aegis_guard::state::{GuardMandate, PositionHedge};
+use aegis_guard::state::{BinaryHedge, GuardMandate, HedgeOutcome, PositionHedge};
 use aegis_guard::ID;
 use litesvm::types::{FailedTransactionMetadata, TransactionMetadata, TransactionResult};
 use litesvm::LiteSVM;
@@ -51,6 +51,9 @@ pub mod codes {
     pub const POSITION_NOT_ACTIVE: u32 = 6010;
     pub const ALREADY_REVOKED: u32 = 6012;
     pub const UNAUTHORIZED: u32 = 6013;
+    pub const BINARY_NOT_EXPIRED: u32 = 6014;
+    pub const BINARY_ALREADY_SETTLED: u32 = 6015;
+    pub const BINARY_EXPIRED: u32 = 6016;
     // Anchor framework constraint errors.
     pub const CONSTRAINT_HAS_ONE: u32 = 2001;
     pub const CONSTRAINT_SIGNER: u32 = 2002;
@@ -162,6 +165,14 @@ impl Harness {
         deserialize_anchor::<PositionHedge>(&account.data)
     }
 
+    pub fn fetch_binary(&self, address: Address) -> BinaryHedge {
+        let account = self
+            .svm
+            .get_account(&address)
+            .expect("binary account exists");
+        deserialize_anchor::<BinaryHedge>(&account.data)
+    }
+
     /// Install a crafted `PriceUpdateV2` account owned by the Pyth receiver.
     pub fn set_oracle_account(&mut self, address: Address, data: Vec<u8>) {
         let lamports = self.svm.minimum_balance_for_rent_exemption(data.len());
@@ -206,6 +217,20 @@ pub fn position_address(owner: &Address, position_id: u64) -> (Address, u8) {
         &ID,
     );
     (address_from_pubkey(&position), bump)
+}
+
+/// Binary hedge PDA for `owner` + `binary_id`.
+pub fn binary_address(owner: &Address, binary_id: u64) -> (Address, u8) {
+    let owner_key = pubkey_from_address(owner);
+    let (binary, bump) = anchor_lang::solana_program::pubkey::Pubkey::find_program_address(
+        &[
+            BINARY_SEED,
+            owner_key.as_ref(),
+            &binary_id.to_le_bytes(),
+        ],
+        &ID,
+    );
+    (address_from_pubkey(&binary), bump)
 }
 
 // ---------------------------------------------------------------------------
@@ -324,6 +349,70 @@ pub fn ix_update_oracle_bounds(
             max_confidence_bps,
         }
         .data(),
+    }
+}
+
+pub fn ix_emergency_close_position(
+    owner: &Address,
+    mandate: &Address,
+    position: &Address,
+    position_id: u64,
+) -> Instruction {
+    Instruction {
+        program_id: pubkey_from_address(&PROGRAM_ADDRESS),
+        accounts: vec![
+            AccountMeta::new(pubkey_from_address(owner), true),
+            AccountMeta::new_readonly(pubkey_from_address(mandate), false),
+            AccountMeta::new(pubkey_from_address(position), false),
+        ],
+        data: instruction::EmergencyClosePosition { position_id }.data(),
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn ix_open_binary_hedge(
+    owner: &Address,
+    binary: &Address,
+    binary_id: u64,
+    side: HedgeOutcome,
+    target_price: u64,
+    expiry_timestamp: i64,
+    collateral_lamports: u64,
+) -> Instruction {
+    Instruction {
+        program_id: pubkey_from_address(&PROGRAM_ADDRESS),
+        accounts: vec![
+            AccountMeta::new(pubkey_from_address(owner), true),
+            AccountMeta::new(pubkey_from_address(binary), false),
+            AccountMeta::new_readonly(anchor_lang::system_program::ID, false),
+        ],
+        data: instruction::OpenBinaryHedge {
+            binary_id,
+            side,
+            target_price,
+            expiry_timestamp,
+            collateral_lamports,
+        }
+        .data(),
+    }
+}
+
+pub fn ix_settle_binary_hedge(
+    owner: &Address,
+    binary: &Address,
+    mandate: &Address,
+    price_update: &Address,
+    binary_id: u64,
+) -> Instruction {
+    Instruction {
+        program_id: pubkey_from_address(&PROGRAM_ADDRESS),
+        accounts: vec![
+            AccountMeta::new(pubkey_from_address(owner), true),
+            AccountMeta::new(pubkey_from_address(binary), false),
+            AccountMeta::new(pubkey_from_address(mandate), false),
+            AccountMeta::new_readonly(pubkey_from_address(price_update), false),
+        ],
+        data: instruction::SettleBinaryHedge { binary_id }.data(),
     }
 }
 

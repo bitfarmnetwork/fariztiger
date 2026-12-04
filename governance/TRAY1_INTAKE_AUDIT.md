@@ -61,3 +61,76 @@ executed here (no cargo). Gate 2 must be re-run on a machine with Anchor 1.2.1 +
 | D6 | Integration test requires `~/.aegis/keys/devnet-deployer.json` even in verify mode, so nobody without the deployer secret can re-verify receipts | Open — Tray 1: verify mode should be read-only RPC, keyless |
 | D7 | `gitDirty: true`, `gitCommit d266fe2` not in this repository | Informational — receipts were produced from an unpublished tree |
 | D8 | `emergency_close_position` absent (see §2) | Open — owner decision |
+
+---
+
+# v1.0.1 intake — 2026-12-04 (≈21:35Z)
+
+Source: Dropbox `/Hackathon_Backup/` (files updated 21:08Z). No expected digests were supplied by the
+operator, so integrity is checked three ways: Dropbox `content_hash` (server-side) ↔ local SHA-256 ↔
+the digests Tray 1 recorded inside `tray1.complete.json`.
+
+## 6. Artifact integrity (v1.0.1)
+
+| File | Bytes | SHA-256 | Dropbox content_hash | Internal cross-ref |
+|---|---:|---|---|---|
+| `aegis-protocol-v1.0.1.tar.gz` | 250907 | `38b7c9c6023dba0dec47f9c099983ecbd5facec688a3bb8e5dee1d71dbbc319e` | match | — |
+| `api-contract.json` | 38817 | `27fef3138b03f2a790d9a3704ea43096ba88051bed350bcad1d68487f6293be8` | match | = `health.apiContractSha256`; byte-identical to copy in tarball |
+| `devnet-receipts.json` | 29993 | `5016835f4e96225f7b1de24ea72eac9f69c72bd542f71a3b9780af5a575f3050` | match | = `health.receiptsSha256`; byte-identical to copy in tarball |
+| `tray1.complete.json` | 3719 | `fa10ead465f881efd57a4eece31763589c7b842008a92acce534be7addf9b6e3` | match | byte-identical to copy in tarball |
+| tarball `target/deploy/aegis_guard.so` | 252176 | `99d90efbc37e41d31a2ac61f2b90f5769f1dc314ddc28709b1111cb99407fb6c` | — | = `health.programSoSha256` (**not committed**) |
+| tarball `target/idl/aegis_guard.json` | — | `3c575eca43764db61e43068ab7305463bd02f8ff72b6857a6fce3c91e4d299e8` | — | = `idlSha256` (receipts + manifest); copied to `01_TRAY1_PROTOCOL/idl/` |
+
+**Keypair:** the tarball again ships `target/deploy/aegis_guard-keypair.json` (program-id keypair).
+Excluded from the repo with the whole `target/` tree. The tarball's own `.gitignore` still does **not**
+ignore `*-keypair.json` — the repo `.gitignore` (which does) was kept.
+
+## 7. Contract v1.0.1
+
+- `contractVersion` 1.0.1, 9 instructions: the 6 of v1.0.0 + `emergency_close_position`,
+  `open_binary_hedge`, `settle_binary_hedge`. All 9 Anchor discriminators recomputed
+  (`sha256("global:<name>")[..8]`) — all match.
+- `emergency_close_position(position_id: u64)`, accounts `owner` (signer, writable), `mandate`
+  (read-only, seed source only), `position` (`close = owner`, `has_one = owner` → 6013, seeds → 2006).
+  No `PriceUpdateV2` account in the layout (confirmed in `programs/aegis-guard/src/instructions/emergency_close_position.rs`);
+  allowed while paused / after kill switch. **D8 closed.**
+
+## 8. Devnet receipts (26)
+
+- 26 proofs, 26 unique signatures, every signature and the deploy signature decode to 64 bytes,
+  all `status: confirmed`, slots non-decreasing, every explorer link `?cluster=devnet` and contains its signature.
+- Every proof's logs contain `Program HTVmc9oL… invoke`; successes log `… success`; expected refusals
+  log the exact `Error Number` (6001, 6004, 6014 new in v1.0.1). 0 inconsistencies.
+- The 19 v1.0.0 proofs are preserved **byte-for-byte**; 7 new: `emergency_close_position`,
+  `open_binary_hedge`, `open_binary_hedge_second`, `settle_before_expiry_refused` (6014),
+  `settle_feed_mismatch_refused` (6004), `settle_stale_refused` (6001), `settle_after_expiry`
+  (slots 529512206–529512472, 21:02:10Z–21:03:14Z).
+- **Not verified on-chain from Tray 3** — Devnet RPC is unreachable from this sandbox. Structural +
+  log consistency only. Anyone with network access can confirm with `getTransaction` per signature.
+
+## 9. Gates (v1.0.1 merged into the unified repo, clean `npm ci`, no `target/`)
+
+| Gate | Result |
+|---|---|
+| 0 Integrity | PASS (12 test files, no findings) |
+| 1 Types | PASS (`tsc --noEmit` 0 errors) |
+| 2 Tests | FAIL — environmental: vitest 51/56; 3 LiteSVM (no locally built `.so`; `anchor`/`cargo` absent) + 2 Devnet integration (no RPC / no deployer key). With `AEGIS_PROGRAM_SO` = shipped v1.0.1 `.so`: **unit 54/54 PASS** (matches manifest `unit.pass: 54`). Rust 39 (incl. new `binary_exit_suite` 8) not run here. |
+| 3 Build | FAIL — no frontend in repo yet (Tray 2 bundle not merged) |
+| 4 Human approval | NOT_RUN — no deploy; `vercel.json` `git.deploymentEnabled: false` unchanged |
+
+Note: LiteSVM vitest coverage is still the original 3 scenarios; the new instructions are covered by
+the Rust `binary_exit_suite` and by Devnet receipts only.
+
+## 10. Defect status after v1.0.1
+
+| ID | v1.0.1 status |
+|---|---|
+| D1 `@types/node` ERESOLVE | **Regressed in tarball** (`^20.19.0` again). Repo keeps `^22.12.0` + lockfile; `package.json`/lock otherwise identical, so they were not overwritten. |
+| D2 gate ordering | Fixed in repo (`scripts/vercel-gate.mjs` is repo-only, untouched). |
+| D3 IDL path | **Regressed in tarball** (contract points at `01_TRAY1_PROTOCOL/idl/aegis_guard.json`, not shipped). Re-copied from `target/idl/` (sha matches). |
+| D4 keypair ignore | **Regressed in tarball** `.gitignore`. Repo rule kept. |
+| D5 `programIdFrozen` | **Closed** — now `HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E`, `programIdIsDeclareId: true`. |
+| D6 verify mode needs deployer key | **Open** — `scripts/prove-devnet.ts` still reads `AEGIS_DEPLOYER_KEYPAIR` before the verify branch. |
+| D7 provenance | **Open** — `gitDirty: true`, commit `0916561b…` not published. |
+| D8 `emergency_close_position` | **Closed** (see §7). |
+| Keypair in Dropbox/Drive tarballs | **Open** — v1.0.1 tarball also contains it; rotate or treat as public. |

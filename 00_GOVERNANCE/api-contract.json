@@ -1,9 +1,9 @@
 {
-  "contractVersion": "1.0.0",
+  "contractVersion": "1.0.1",
   "project": "AEGIS-PERP (aegis-protocol)",
   "tray": 1,
   "purpose": "Shared governance contract: exact TypeScript interfaces, base58 PDA seeds, error codes and payload schemas. Tray 2 builds the frontend and Tray 3 gates the release against this file; the Rust program and the SDK mirror it.",
-  "generatedAtUtc": "2026-12-04T14:49:27Z",
+  "generatedAtUtc": "2026-12-04T20:54:21Z",
   "repository": {
     "url": "https://github.com/bitfarmnetwork/fariztiger",
     "branch": "arena/51f3bc00-fariztiger"
@@ -81,13 +81,31 @@
         "canonicalBump": 255
       },
       "notes": "positionId is consumed from mandate.position_count at init, so every position address is unique and deterministic; a refused open does not advance the counter."
+    },
+    "binaryHedge": {
+      "role": "Standalone binary Yes/No event hedge — user-scoped (v1.0.1)",
+      "seeds": [
+        "b\"binary\"",
+        "owner (base58 address, 32 bytes)",
+        "binaryId (u64 little-endian, 8 bytes), caller-chosen per owner"
+      ],
+      "seedBytesHex": [
+        "62696e617279"
+      ],
+      "example": {
+        "owner": "Cxo3Yf63KTEY15cpxvu5t2P94HxtsqJ2FXViz1HAKbGL",
+        "binaryId": 0,
+        "address": "GVke4xkjS95zFsxmcprHKLncFw87ZXHmbgao16UnLG6T",
+        "canonicalBump": 255
+      },
+      "notes": "No mandate in the derivation: the account holds only the staker's rent + stake, so it opens and settles even while the global mandate is paused or revoked."
     }
   },
   "typeScript": {
     "sourceFile": "packages/sdk/src/types.ts",
-    "sha256": "cb35cef42763cf67d76f54472b48eab484f2c71a5688bbd507b61cc442c99f67",
+    "sha256": "b9d3972dc7d394f675c89073198b41319e3cf84d1fe9c6975e53d2dc0cae7aa5",
     "note": "The interface text below is embedded verbatim from sourceFile at generation time — any edit to types.ts regenerates this contract.",
-    "interfaces": "/**\n * AEGIS-PERP shared payload types — the TypeScript source of truth mirrored\n * in `00_GOVERNANCE/api-contract.json`. Tray 2 builds against these exact\n * shapes; field order and names must not drift from the contract.\n *\n * Numeric encoding notes:\n * - `u64`/`i64` values cross the wire as `bigint` (never `number`).\n * - `u16`/`u8`/`bool` fit safely in `number`.\n * - Addresses are base58 and case sensitive — validate with `isAddress()`\n *   from `@solana/kit` before use; never case-normalise them.\n * - Pyth feed ids are 64-char lowercase hex (no `0x` prefix).\n */\n\n/** Position direction. */\nexport type Side = \"long\" | \"short\";\n\n/** Position lifecycle. */\nexport type PositionStatus = \"open\" | \"stopped\" | \"hedged\";\n\n/** Binary event-hedge outcome (`Yes`/`No` market). */\nexport type HedgeOutcome = \"yes\" | \"no\";\n\n/** Recommended guard action for a simulated price shock. */\nexport type ShockAction = \"none\" | \"protective_stop\" | \"binary_hedge\";\n\n/** Global guard mandate — on-chain `GuardMandate` account, decoded. */\nexport interface GuardMandate {\n  /** Admin authority (revoked permanently by the kill switch). */\n  authority: string;\n  /** Reversible pause — blocks risk-increasing instructions only. */\n  paused: boolean;\n  /** Permanent kill-switch revocation. */\n  revoked: boolean;\n  /** Daily loss budget, bps of the exposure base (1..10_000). */\n  maxDailyLossBps: number;\n  /** Max leverage for new positions (1..100). */\n  maxLeverage: number;\n  /** Adverse move (bps of entry) that fires the binary hedge (1..10_000). */\n  autoHedgeThresholdBps: number;\n  /** Pinned Pyth feed id — 64 lowercase hex chars, never instruction data. */\n  pythFeedIdHex: string;\n  /** Oracle freshness bound in seconds (fail closed beyond this). */\n  maxPriceAgeSeconds: bigint;\n  /** Confidence bound in bps — prices wider than this are refused (≤100). */\n  maxConfidenceBps: number;\n  /** Monotonic position counter / next PDA seed. */\n  positionCount: bigint;\n  /** Stopped-position loss bps accrued during `dayIndex`. */\n  realizedLossBpsToday: bigint;\n  /** `unixTimestamp / 86400` — resets the daily budget when it advances. */\n  dayIndex: bigint;\n  /** Canonical PDA bump saved at init. */\n  bump: number;\n}\n\n/** Per-user guarded position — on-chain `PositionHedge` account, decoded. */\nexport interface PositionHedge {\n  owner: string;\n  mandate: string;\n  positionId: bigint;\n  side: Side;\n  status: PositionStatus;\n  /** Margin committed, quote units (u64). */\n  size: bigint;\n  /** Entry price at `PRICE_SCALE` (10^9). */\n  entryPrice: bigint;\n  /** Protective stop price at `PRICE_SCALE` (10^9). */\n  stopLossPrice: bigint;\n  openedAtTimestamp: bigint;\n  /** Set when the protective stop executed (fill = stop level). */\n  stoppedAtPrice: bigint | null;\n  /** Set when the binary hedge executed: margin × maxLeverage. */\n  hedgeNotional: bigint | null;\n  /** Set when the binary hedge executed. */\n  hedgeOutcome: HedgeOutcome | null;\n  bump: number;\n}\n\n/** One verified, fresh, confidence-bounded Pyth price. */\nexport interface PythPriceSnapshot {\n  /** 64-char lowercase hex feed id. */\n  feedIdHex: string;\n  /** Raw Pyth price integer (scale = 10^expo). */\n  price: bigint;\n  /** Raw Pyth confidence integer (same scale as price). */\n  conf: bigint;\n  /** Pyth exponent (e.g. -8 for SOL/USD). */\n  expo: number;\n  publishTimeUnix: bigint;\n  /** Price normalised to `PRICE_SCALE` (10^9). */\n  priceScaled: bigint;\n  /** conf × 10_000 / price. */\n  confidenceBps: bigint;\n  /** now − publishTimeUnix at capture, seconds. */\n  ageSeconds: bigint;\n  /** Always `\"full\"` — anything else is refused on-chain. */\n  verificationLevel: \"full\";\n}\n\n/** Outcome of simulating one price shock against a position. */\nexport interface ShockOutcome {\n  /** Signed price change in bps (negative = down). */\n  shockBps: number;\n  /** Simulated price after the shock at `PRICE_SCALE`. */\n  priceAfterScaled: bigint;\n  /** Direction-aware adverse move from entry, bps (0 when in profit). */\n  adverseMoveBps: number;\n  /** Price crossed the protective stop. */\n  breachesStop: boolean;\n  /** Adverse move reached the auto-hedge threshold. */\n  breachesAutoHedge: boolean;\n  /** Loss booked if this shock were realised now (stop distance or the\n   *  adverse move itself), capped at 10_000 bps of margin. */\n  projectedLossBps: number;\n  /** What the guard would do: stop > hedge > none. */\n  recommendedAction: ShockAction;\n}\n\n/** Full result of a shock simulation run — rendered by Tray 2. */\nexport interface ShockSimulationResult {\n  generatedAtUnix: bigint;\n  mandate: Pick<\n    GuardMandate,\n    | \"maxDailyLossBps\"\n    | \"autoHedgeThresholdBps\"\n    | \"maxLeverage\"\n    | \"realizedLossBpsToday\"\n    | \"maxPriceAgeSeconds\"\n    | \"maxConfidenceBps\"\n  >;\n  position: Pick<\n    PositionHedge,\n    \"positionId\" | \"side\" | \"status\" | \"size\" | \"entryPrice\" | \"stopLossPrice\"\n  >;\n  /** Price the simulation is anchored on (position entry by default). */\n  basePriceScaled: bigint;\n  shocks: ShockOutcome[];\n  worstCase: {\n    maxAdverseMoveBps: number;\n    projectedLossBps: number;\n    recommendedAction: ShockAction;\n  };\n}\n\n/** One proof entry in the Devnet receipt file (skill §5). */\nexport interface DevnetReceiptProof {\n  /** Stable proof name, e.g. `open_position` or `stale_oracle_refused`. */\n  name: string;\n  /** Base58 transaction signature (empty while pending). */\n  signature: string;\n  slot: number;\n  /** ISO-8601 UTC block time, or null while pending. */\n  blockTimeUtc: string | null;\n  /** Solscan / explorer URL for the signature. */\n  explorer: string;\n  /** What was expected: `success` or `error:<ErrorCodeName>`. */\n  expect: string;\n  /** What `getTransaction` actually reported. */\n  observed: string;\n  status: \"confirmed\" | \"pending\";\n}\n\n/** Verifiable Devnet receipt file — `01_TRAY1_PROTOCOL/devnet-receipts.json`. */\nexport interface DevnetReceipt {\n  cluster: \"devnet\";\n  programId: string;\n  /** Program deploy signature (null until deployed). */\n  deploySignature: string | null;\n  /** sha256 hex of the committed IDL. */\n  idlSha256: string;\n  anchorVersion: string;\n  gitCommit: string | null;\n  generatedAtUtc: string;\n  status: \"complete\" | \"partial\" | \"pending\";\n  proofs: DevnetReceiptProof[];\n}\n"
+    "interfaces": "/**\n * AEGIS-PERP shared payload types — the TypeScript source of truth mirrored\n * in `00_GOVERNANCE/api-contract.json`. Tray 2 builds against these exact\n * shapes; field order and names must not drift from the contract.\n *\n * Numeric encoding notes:\n * - `u64`/`i64` values cross the wire as `bigint` (never `number`).\n * - `u16`/`u8`/`bool` fit safely in `number`.\n * - Addresses are base58 and case sensitive — validate with `isAddress()`\n *   from `@solana/kit` before use; never case-normalise them.\n * - Pyth feed ids are 64-char lowercase hex (no `0x` prefix).\n */\n\n/** Position direction. */\nexport type Side = \"long\" | \"short\";\n\n/** Position lifecycle. */\nexport type PositionStatus = \"open\" | \"stopped\" | \"hedged\";\n\n/** Binary event-hedge outcome (`Yes`/`No` market). */\nexport type HedgeOutcome = \"yes\" | \"no\";\n\n/** Binary event-hedge lifecycle (v1.0.1). */\nexport type BinaryStatus = \"open\" | \"settled_won\" | \"settled_lost\";\n\n/** Standalone binary `Yes`/`No` event hedge — on-chain `BinaryHedge`, decoded. */\nexport interface BinaryHedge {\n  owner: string;\n  binaryId: bigint;\n  side: HedgeOutcome;\n  /** Pinned Pyth feed (program constant — never instruction data). */\n  pythFeedIdHex: string;\n  /** Resolve threshold at `PRICE_SCALE` (10^9): `yes` wins when settle ≥ target. */\n  targetPrice: bigint;\n  /** Unix seconds after which settlement is allowed. */\n  expiryTimestamp: bigint;\n  /** Stake in lamports (account holds rent + remaining stake). */\n  collateralLamports: bigint;\n  openedAtTimestamp: bigint;\n  status: BinaryStatus;\n  /** Price recorded at settlement; `null` while unsettled. */\n  settledPrice: bigint | null;\n  settledAtTimestamp: bigint | null;\n  bump: number;\n}\n\n/** Recommended guard action for a simulated price shock. */\nexport type ShockAction = \"none\" | \"protective_stop\" | \"binary_hedge\";\n\n/** Global guard mandate — on-chain `GuardMandate` account, decoded. */\nexport interface GuardMandate {\n  /** Admin authority (revoked permanently by the kill switch). */\n  authority: string;\n  /** Reversible pause — blocks risk-increasing instructions only. */\n  paused: boolean;\n  /** Permanent kill-switch revocation. */\n  revoked: boolean;\n  /** Daily loss budget, bps of the exposure base (1..10_000). */\n  maxDailyLossBps: number;\n  /** Max leverage for new positions (1..100). */\n  maxLeverage: number;\n  /** Adverse move (bps of entry) that fires the binary hedge (1..10_000). */\n  autoHedgeThresholdBps: number;\n  /** Pinned Pyth feed id — 64 lowercase hex chars, never instruction data. */\n  pythFeedIdHex: string;\n  /** Oracle freshness bound in seconds (fail closed beyond this). */\n  maxPriceAgeSeconds: bigint;\n  /** Confidence bound in bps — prices wider than this are refused (≤100). */\n  maxConfidenceBps: number;\n  /** Monotonic position counter / next PDA seed. */\n  positionCount: bigint;\n  /** Stopped-position loss bps accrued during `dayIndex`. */\n  realizedLossBpsToday: bigint;\n  /** `unixTimestamp / 86400` — resets the daily budget when it advances. */\n  dayIndex: bigint;\n  /** Canonical PDA bump saved at init. */\n  bump: number;\n}\n\n/** Per-user guarded position — on-chain `PositionHedge` account, decoded. */\nexport interface PositionHedge {\n  owner: string;\n  mandate: string;\n  positionId: bigint;\n  side: Side;\n  status: PositionStatus;\n  /** Margin committed, quote units (u64). */\n  size: bigint;\n  /** Entry price at `PRICE_SCALE` (10^9). */\n  entryPrice: bigint;\n  /** Protective stop price at `PRICE_SCALE` (10^9). */\n  stopLossPrice: bigint;\n  openedAtTimestamp: bigint;\n  /** Set when the protective stop executed (fill = stop level). */\n  stoppedAtPrice: bigint | null;\n  /** Set when the binary hedge executed: margin × maxLeverage. */\n  hedgeNotional: bigint | null;\n  /** Set when the binary hedge executed. */\n  hedgeOutcome: HedgeOutcome | null;\n  bump: number;\n}\n\n/** One verified, fresh, confidence-bounded Pyth price. */\nexport interface PythPriceSnapshot {\n  /** 64-char lowercase hex feed id. */\n  feedIdHex: string;\n  /** Raw Pyth price integer (scale = 10^expo). */\n  price: bigint;\n  /** Raw Pyth confidence integer (same scale as price). */\n  conf: bigint;\n  /** Pyth exponent (e.g. -8 for SOL/USD). */\n  expo: number;\n  publishTimeUnix: bigint;\n  /** Price normalised to `PRICE_SCALE` (10^9). */\n  priceScaled: bigint;\n  /** conf × 10_000 / price. */\n  confidenceBps: bigint;\n  /** now − publishTimeUnix at capture, seconds. */\n  ageSeconds: bigint;\n  /** Always `\"full\"` — anything else is refused on-chain. */\n  verificationLevel: \"full\";\n}\n\n/** Outcome of simulating one price shock against a position. */\nexport interface ShockOutcome {\n  /** Signed price change in bps (negative = down). */\n  shockBps: number;\n  /** Simulated price after the shock at `PRICE_SCALE`. */\n  priceAfterScaled: bigint;\n  /** Direction-aware adverse move from entry, bps (0 when in profit). */\n  adverseMoveBps: number;\n  /** Price crossed the protective stop. */\n  breachesStop: boolean;\n  /** Adverse move reached the auto-hedge threshold. */\n  breachesAutoHedge: boolean;\n  /** Loss booked if this shock were realised now (stop distance or the\n   *  adverse move itself), capped at 10_000 bps of margin. */\n  projectedLossBps: number;\n  /** What the guard would do: stop > hedge > none. */\n  recommendedAction: ShockAction;\n}\n\n/** Full result of a shock simulation run — rendered by Tray 2. */\nexport interface ShockSimulationResult {\n  generatedAtUnix: bigint;\n  mandate: Pick<\n    GuardMandate,\n    | \"maxDailyLossBps\"\n    | \"autoHedgeThresholdBps\"\n    | \"maxLeverage\"\n    | \"realizedLossBpsToday\"\n    | \"maxPriceAgeSeconds\"\n    | \"maxConfidenceBps\"\n  >;\n  position: Pick<\n    PositionHedge,\n    \"positionId\" | \"side\" | \"status\" | \"size\" | \"entryPrice\" | \"stopLossPrice\"\n  >;\n  /** Price the simulation is anchored on (position entry by default). */\n  basePriceScaled: bigint;\n  shocks: ShockOutcome[];\n  worstCase: {\n    maxAdverseMoveBps: number;\n    projectedLossBps: number;\n    recommendedAction: ShockAction;\n  };\n}\n\n/** One proof entry in the Devnet receipt file (skill §5). */\nexport interface DevnetReceiptProof {\n  /** Stable proof name, e.g. `open_position` or `stale_oracle_refused`. */\n  name: string;\n  /** Base58 transaction signature (empty while pending). */\n  signature: string;\n  slot: number;\n  /** ISO-8601 UTC block time, or null while pending. */\n  blockTimeUtc: string | null;\n  /** Solscan / explorer URL for the signature. */\n  explorer: string;\n  /** What was expected: `success` or `error:<ErrorCodeName>`. */\n  expect: string;\n  /** What `getTransaction` actually reported. */\n  observed: string;\n  status: \"confirmed\" | \"pending\";\n}\n\n/** Verifiable Devnet receipt file — `01_TRAY1_PROTOCOL/devnet-receipts.json`. */\nexport interface DevnetReceipt {\n  cluster: \"devnet\";\n  programId: string;\n  /** Program deploy signature (null until deployed). */\n  deploySignature: string | null;\n  /** sha256 hex of the committed IDL. */\n  idlSha256: string;\n  anchorVersion: string;\n  gitCommit: string | null;\n  generatedAtUtc: string;\n  status: \"complete\" | \"partial\" | \"pending\";\n  proofs: DevnetReceiptProof[];\n}\n"
   },
   "payloadSchemas": {
     "GuardMandate": {
@@ -255,6 +273,87 @@
           "type": "\"yes\" | \"no\" | null",
           "wire": "Option<enum u8>",
           "notes": "long→no, short→yes"
+        },
+        {
+          "field": "bump",
+          "type": "number",
+          "wire": "u8"
+        }
+      ]
+    },
+    "BinaryHedge": {
+      "account": "BinaryHedge",
+      "pda": "binaryHedge",
+      "fields": [
+        {
+          "field": "owner",
+          "type": "address(base58)",
+          "wire": "32 bytes"
+        },
+        {
+          "field": "binaryId",
+          "type": "bigint",
+          "wire": "u64",
+          "notes": "caller-chosen; last PDA seed"
+        },
+        {
+          "field": "side",
+          "type": "\"yes\" | \"no\"",
+          "wire": "enum u8",
+          "values": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "field": "pythFeedIdHex",
+          "type": "hex(64)",
+          "wire": "[u8;32]",
+          "notes": "pinned constant at open, never instruction data"
+        },
+        {
+          "field": "targetPrice",
+          "type": "bigint",
+          "wire": "u64",
+          "notes": "PRICE_SCALE; yes wins when settle >= target"
+        },
+        {
+          "field": "expiryTimestamp",
+          "type": "bigint",
+          "wire": "i64",
+          "notes": "settlement allowed at/after this"
+        },
+        {
+          "field": "collateralLamports",
+          "type": "bigint",
+          "wire": "u64",
+          "notes": "stake; account holds rent + stake"
+        },
+        {
+          "field": "openedAtTimestamp",
+          "type": "bigint",
+          "wire": "i64"
+        },
+        {
+          "field": "status",
+          "type": "\"open\" | \"settled_won\" | \"settled_lost\"",
+          "wire": "enum u8",
+          "values": [
+            "open",
+            "settled_won",
+            "settled_lost"
+          ]
+        },
+        {
+          "field": "settledPrice",
+          "type": "bigint | null",
+          "wire": "Option<u64>",
+          "notes": "recorded at settlement"
+        },
+        {
+          "field": "settledAtTimestamp",
+          "type": "bigint | null",
+          "wire": "Option<i64>"
         },
         {
           "field": "bump",
@@ -521,6 +620,21 @@
         "number": 6013,
         "name": "Unauthorized",
         "message": "Signer is not authorized for this account"
+      },
+      {
+        "number": 6014,
+        "name": "BinaryNotExpired",
+        "message": "Binary hedge cannot settle before its expiry timestamp"
+      },
+      {
+        "number": 6015,
+        "name": "BinaryAlreadySettled",
+        "message": "Binary hedge is already settled"
+      },
+      {
+        "number": 6016,
+        "name": "BinaryExpired",
+        "message": "Binary hedge expiry must be in the future when opened"
       }
     ],
     "anchorConstraint": [
@@ -744,6 +858,138 @@
         "never blocks protective instructions"
       ],
       "riskClass": "admin"
+    },
+    {
+      "name": "emergency_close_position",
+      "discriminatorHex": "c0e0ec4c13486166",
+      "args": [
+        {
+          "name": "position_id",
+          "type": "u64"
+        }
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "notes": "receives the reclaimed lamports"
+        },
+        {
+          "name": "mandate",
+          "writable": false,
+          "signer": false,
+          "notes": "seed source only — paused/revoked NOT checked"
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "signer": false,
+          "notes": "PDA [position, owner, mandate, position_id]; close = owner"
+        }
+      ],
+      "invariants": [
+        "NO PriceUpdateV2 account in the layout — no oracle dependency by construction",
+        "allowed while paused and after the kill switch — an owner's exit is never gated",
+        "has_one owner (Unauthorized 6013) + seeds (ConstraintSeeds 2006) bind the caller to the position",
+        "close = owner reclaims every lamport (rent) on the account in the same transaction"
+      ],
+      "riskClass": "risk-reducing"
+    },
+    {
+      "name": "open_binary_hedge",
+      "discriminatorHex": "4c5633d6c499fb92",
+      "args": [
+        {
+          "name": "binary_id",
+          "type": "u64"
+        },
+        {
+          "name": "side",
+          "type": "HedgeOutcome"
+        },
+        {
+          "name": "target_price",
+          "type": "u64"
+        },
+        {
+          "name": "expiry_timestamp",
+          "type": "i64"
+        },
+        {
+          "name": "collateral_lamports",
+          "type": "u64"
+        }
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "notes": "pays stake + rent"
+        },
+        {
+          "name": "binary",
+          "writable": true,
+          "signer": false,
+          "notes": "init PDA [binary, owner, binary_id]; holds rent + stake"
+        },
+        {
+          "name": "systemProgram",
+          "writable": false,
+          "signer": false
+        }
+      ],
+      "invariants": [
+        "user-scoped: no mandate account — openable while paused/revoked (users never trapped)",
+        "pyth_feed_id copied from program constant PYTH_SOL_USD_FEED_ID_HEX — never from args",
+        "expiry must be in (now + 30 s, now + 30 d] (BinaryExpired / InvalidParameter)",
+        "collateral_lamports > 0 (ZeroAmount); stake transferred owner -> binary PDA"
+      ],
+      "riskClass": "risk-increasing"
+    },
+    {
+      "name": "settle_binary_hedge",
+      "discriminatorHex": "bff3dafa6f7f768d",
+      "args": [
+        {
+          "name": "binary_id",
+          "type": "u64"
+        }
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "notes": "settles own hedge; receives refund on a win"
+        },
+        {
+          "name": "binary",
+          "writable": true,
+          "signer": false,
+          "notes": "PDA [binary, owner, binary_id]; stays Open when the oracle read refuses"
+        },
+        {
+          "name": "mandate",
+          "writable": true,
+          "signer": false,
+          "notes": "forfeit escrow for a losing stake"
+        },
+        {
+          "name": "priceUpdate",
+          "writable": false,
+          "signer": false,
+          "notes": "Pyth PriceUpdateV2"
+        }
+      ],
+      "invariants": [
+        "fail-closed: stale > 3600 s or non-Full -> StaleOracleRefused; conf > 100 bps -> WideConfidenceRefused; wrong feed -> OracleFeedMismatch; price <= 0 -> InvalidOraclePrice — stake stays locked for retry",
+        "settle only at/after expiry (BinaryNotExpired 6014); once only (BinaryAlreadySettled 6015)",
+        "Yes wins when the settle price >= target; No wins when it is below — deterministic",
+        "won -> stake refunded to owner; lost -> stake credited to the mandate escrow"
+      ],
+      "riskClass": "risk-reducing"
     },
     {
       "name": "update_oracle_bounds",

@@ -18,14 +18,14 @@
   - Run `node scripts/vercel-gate.mjs` (Gates 0–3).
   - A production deploy needs a human-committed `governance/approvals/<milestone>.json` and an interactive confirmation (Gate 4).
 
-## Tray 1 protocol (intake 2026-12-04)
+## Tray 1 protocol (intake 2026-12-04, updated to v1.0.1)
 
 | Path | What |
 |---|---|
 | `programs/aegis-guard/` | Anchor 1.2.1 guard program, Devnet id `HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E` |
 | `packages/sdk/` | `@solana/kit` SDK + Codama-generated client (Tray 2 imports this) |
-| `00_GOVERNANCE/api-contract.json` | Tray 1 ↔ Tray 2 contract v1.0.0 |
-| `01_TRAY1_PROTOCOL/` | Devnet receipts (19), `tray1.complete.json`, IDL, protocol README |
+| `00_GOVERNANCE/api-contract.json` | Tray 1 ↔ Tray 2 contract v1.0.1 (9 instructions incl. `emergency_close_position`, binary hedge) |
+| `01_TRAY1_PROTOCOL/` | Devnet receipts (26), `tray1.complete.json`, IDL, protocol README |
 | `tests/`, `programs/aegis-guard/tests/` | vitest unit/LiteSVM + Devnet integration; Rust suites |
 
 - `npm ci && npm run typecheck && npm run test:unit` works offline.

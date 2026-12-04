@@ -35,45 +35,65 @@ import {
   type SelfPlanAndSendFunctions,
 } from "@solana/program-client-core";
 import {
+  getBinaryHedgeCodec,
   getGuardMandateCodec,
   getPositionHedgeCodec,
+  type BinaryHedge,
+  type BinaryHedgeArgs,
   type GuardMandate,
   type GuardMandateArgs,
   type PositionHedge,
   type PositionHedgeArgs,
 } from "../accounts/index.js";
 import {
+  getEmergencyClosePositionInstructionAsync,
   getInitializeMandateInstructionAsync,
   getKillSwitchRevokeInstructionAsync,
+  getOpenBinaryHedgeInstructionAsync,
   getOpenGuardedPositionInstructionAsync,
   getSetPauseInstructionAsync,
+  getSettleBinaryHedgeInstructionAsync,
   getTriggerEmberGuardOrHedgeInstructionAsync,
   getUpdateOracleBoundsInstructionAsync,
+  parseEmergencyClosePositionInstruction,
   parseInitializeMandateInstruction,
   parseKillSwitchRevokeInstruction,
+  parseOpenBinaryHedgeInstruction,
   parseOpenGuardedPositionInstruction,
   parseSetPauseInstruction,
+  parseSettleBinaryHedgeInstruction,
   parseTriggerEmberGuardOrHedgeInstruction,
   parseUpdateOracleBoundsInstruction,
+  type EmergencyClosePositionAsyncInput,
   type InitializeMandateAsyncInput,
   type KillSwitchRevokeAsyncInput,
+  type OpenBinaryHedgeAsyncInput,
   type OpenGuardedPositionAsyncInput,
+  type ParsedEmergencyClosePositionInstruction,
   type ParsedInitializeMandateInstruction,
   type ParsedKillSwitchRevokeInstruction,
+  type ParsedOpenBinaryHedgeInstruction,
   type ParsedOpenGuardedPositionInstruction,
   type ParsedSetPauseInstruction,
+  type ParsedSettleBinaryHedgeInstruction,
   type ParsedTriggerEmberGuardOrHedgeInstruction,
   type ParsedUpdateOracleBoundsInstruction,
   type SetPauseAsyncInput,
+  type SettleBinaryHedgeAsyncInput,
   type TriggerEmberGuardOrHedgeAsyncInput,
   type UpdateOracleBoundsAsyncInput,
 } from "../instructions/index.js";
-import { findMandatePda } from "../pdas/index.js";
+import {
+  findBinaryPda,
+  findMandatePda,
+  findPositionPda,
+} from "../pdas/index.js";
 
 export const AEGIS_GUARD_PROGRAM_ADDRESS =
   "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E" as Address<"HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E">;
 
 export enum AegisGuardAccount {
+  BinaryHedge,
   GuardMandate,
   PositionHedge,
 }
@@ -82,6 +102,17 @@ export function identifyAegisGuardAccount(
   account: { data: ReadonlyUint8Array } | ReadonlyUint8Array,
 ): AegisGuardAccount {
   const data = "data" in account ? account.data : account;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([81, 117, 59, 65, 153, 158, 242, 2]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardAccount.BinaryHedge;
+  }
   if (
     containsBytes(
       data,
@@ -112,7 +143,10 @@ export function identifyAegisGuardAccount(
 
 export enum AegisGuardEvent {
   BinaryHedgeExecuted,
+  BinaryHedgeOpened,
+  BinaryHedgeSettled,
   EmberGuardObserved,
+  EmergencyPositionClosed,
   KillSwitchActivated,
   MandateInitialized,
   OracleBoundsUpdated,
@@ -140,12 +174,45 @@ export function identifyAegisGuardEvent(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([39, 53, 149, 223, 176, 38, 6, 208]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardEvent.BinaryHedgeOpened;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([225, 246, 179, 8, 209, 74, 169, 206]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardEvent.BinaryHedgeSettled;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
         new Uint8Array([129, 14, 191, 174, 112, 12, 247, 13]),
       ),
       0,
     )
   ) {
     return AegisGuardEvent.EmberGuardObserved;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([27, 200, 120, 49, 141, 249, 10, 117]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardEvent.EmergencyPositionClosed;
   }
   if (
     containsBytes(
@@ -219,10 +286,13 @@ export function identifyAegisGuardEvent(
 }
 
 export enum AegisGuardInstruction {
+  EmergencyClosePosition,
   InitializeMandate,
   KillSwitchRevoke,
+  OpenBinaryHedge,
   OpenGuardedPosition,
   SetPause,
+  SettleBinaryHedge,
   TriggerEmberGuardOrHedge,
   UpdateOracleBounds,
 }
@@ -231,6 +301,17 @@ export function identifyAegisGuardInstruction(
   instruction: { data: ReadonlyUint8Array } | ReadonlyUint8Array,
 ): AegisGuardInstruction {
   const data = "data" in instruction ? instruction.data : instruction;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([192, 224, 236, 76, 19, 72, 97, 102]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardInstruction.EmergencyClosePosition;
+  }
   if (
     containsBytes(
       data,
@@ -257,6 +338,17 @@ export function identifyAegisGuardInstruction(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([76, 86, 51, 214, 196, 153, 251, 146]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardInstruction.OpenBinaryHedge;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
         new Uint8Array([248, 108, 125, 169, 196, 78, 4, 221]),
       ),
       0,
@@ -274,6 +366,17 @@ export function identifyAegisGuardInstruction(
     )
   ) {
     return AegisGuardInstruction.SetPause;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([191, 243, 218, 250, 111, 127, 118, 141]),
+      ),
+      0,
+    )
+  ) {
+    return AegisGuardInstruction.SettleBinaryHedge;
   }
   if (
     containsBytes(
@@ -307,17 +410,26 @@ export type ParsedAegisGuardInstruction<
   TProgram extends string = "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E",
 > =
   | ({
+      instructionType: AegisGuardInstruction.EmergencyClosePosition;
+    } & ParsedEmergencyClosePositionInstruction<TProgram>)
+  | ({
       instructionType: AegisGuardInstruction.InitializeMandate;
     } & ParsedInitializeMandateInstruction<TProgram>)
   | ({
       instructionType: AegisGuardInstruction.KillSwitchRevoke;
     } & ParsedKillSwitchRevokeInstruction<TProgram>)
   | ({
+      instructionType: AegisGuardInstruction.OpenBinaryHedge;
+    } & ParsedOpenBinaryHedgeInstruction<TProgram>)
+  | ({
       instructionType: AegisGuardInstruction.OpenGuardedPosition;
     } & ParsedOpenGuardedPositionInstruction<TProgram>)
   | ({
       instructionType: AegisGuardInstruction.SetPause;
     } & ParsedSetPauseInstruction<TProgram>)
+  | ({
+      instructionType: AegisGuardInstruction.SettleBinaryHedge;
+    } & ParsedSettleBinaryHedgeInstruction<TProgram>)
   | ({
       instructionType: AegisGuardInstruction.TriggerEmberGuardOrHedge;
     } & ParsedTriggerEmberGuardOrHedgeInstruction<TProgram>)
@@ -330,6 +442,13 @@ export function parseAegisGuardInstruction<TProgram extends string>(
 ): ParsedAegisGuardInstruction<TProgram> {
   const instructionType = identifyAegisGuardInstruction(instruction);
   switch (instructionType) {
+    case AegisGuardInstruction.EmergencyClosePosition: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: AegisGuardInstruction.EmergencyClosePosition,
+        ...parseEmergencyClosePositionInstruction(instruction),
+      };
+    }
     case AegisGuardInstruction.InitializeMandate: {
       assertIsInstructionWithAccounts(instruction);
       return {
@@ -344,6 +463,13 @@ export function parseAegisGuardInstruction<TProgram extends string>(
         ...parseKillSwitchRevokeInstruction(instruction),
       };
     }
+    case AegisGuardInstruction.OpenBinaryHedge: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: AegisGuardInstruction.OpenBinaryHedge,
+        ...parseOpenBinaryHedgeInstruction(instruction),
+      };
+    }
     case AegisGuardInstruction.OpenGuardedPosition: {
       assertIsInstructionWithAccounts(instruction);
       return {
@@ -356,6 +482,13 @@ export function parseAegisGuardInstruction<TProgram extends string>(
       return {
         instructionType: AegisGuardInstruction.SetPause,
         ...parseSetPauseInstruction(instruction),
+      };
+    }
+    case AegisGuardInstruction.SettleBinaryHedge: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: AegisGuardInstruction.SettleBinaryHedge,
+        ...parseSettleBinaryHedgeInstruction(instruction),
       };
     }
     case AegisGuardInstruction.TriggerEmberGuardOrHedge: {
@@ -393,6 +526,8 @@ export type AegisGuardPlugin = {
 };
 
 export type AegisGuardPluginAccounts = {
+  binaryHedge: ReturnType<typeof getBinaryHedgeCodec> &
+    SelfFetchFunctions<BinaryHedgeArgs, BinaryHedge>;
   guardMandate: ReturnType<typeof getGuardMandateCodec> &
     SelfFetchFunctions<GuardMandateArgs, GuardMandate>;
   positionHedge: ReturnType<typeof getPositionHedgeCodec> &
@@ -400,6 +535,11 @@ export type AegisGuardPluginAccounts = {
 };
 
 export type AegisGuardPluginInstructions = {
+  emergencyClosePosition: (
+    input: EmergencyClosePositionAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getEmergencyClosePositionInstructionAsync> &
+    SelfPlanAndSendFunctions;
   initializeMandate: (
     input: InitializeMandateAsyncInput,
     config?: { programAddress?: Address | HasAddress },
@@ -410,6 +550,11 @@ export type AegisGuardPluginInstructions = {
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getKillSwitchRevokeInstructionAsync> &
     SelfPlanAndSendFunctions;
+  openBinaryHedge: (
+    input: OpenBinaryHedgeAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getOpenBinaryHedgeInstructionAsync> &
+    SelfPlanAndSendFunctions;
   openGuardedPosition: (
     input: OpenGuardedPositionAsyncInput,
     config?: { programAddress?: Address | HasAddress },
@@ -419,6 +564,11 @@ export type AegisGuardPluginInstructions = {
     input: SetPauseAsyncInput,
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getSetPauseInstructionAsync> &
+    SelfPlanAndSendFunctions;
+  settleBinaryHedge: (
+    input: SettleBinaryHedgeAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getSettleBinaryHedgeInstructionAsync> &
     SelfPlanAndSendFunctions;
   triggerEmberGuardOrHedge: (
     input: TriggerEmberGuardOrHedgeAsyncInput,
@@ -432,7 +582,11 @@ export type AegisGuardPluginInstructions = {
     SelfPlanAndSendFunctions;
 };
 
-export type AegisGuardPluginPdas = { mandate: typeof findMandatePda };
+export type AegisGuardPluginPdas = {
+  mandate: typeof findMandatePda;
+  position: typeof findPositionPda;
+  binary: typeof findBinaryPda;
+};
 
 export type AegisGuardPluginRequirements = ClientWithRpc<
   GetAccountInfoApi & GetMultipleAccountsApi
@@ -449,10 +603,19 @@ export function aegisGuardProgram(
     return extendClient(client, {
       aegisGuard: <AegisGuardPlugin>{
         accounts: {
+          binaryHedge: addSelfFetchFunctions(client, getBinaryHedgeCodec()),
           guardMandate: addSelfFetchFunctions(client, getGuardMandateCodec()),
           positionHedge: addSelfFetchFunctions(client, getPositionHedgeCodec()),
         },
         instructions: {
+          emergencyClosePosition: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getEmergencyClosePositionInstructionAsync(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
           initializeMandate: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
@@ -469,6 +632,14 @@ export function aegisGuardProgram(
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
             ),
+          openBinaryHedge: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getOpenBinaryHedgeInstructionAsync(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
           openGuardedPosition: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
@@ -481,6 +652,14 @@ export function aegisGuardProgram(
             addSelfPlanAndSendFunctions(
               client,
               getSetPauseInstructionAsync(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
+          settleBinaryHedge: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getSettleBinaryHedgeInstructionAsync(input, {
                 programAddress:
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
@@ -505,6 +684,16 @@ export function aegisGuardProgram(
         pdas: {
           mandate: (pdaConfig) =>
             findMandatePda({
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          position: (seeds, pdaConfig) =>
+            findPositionPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          binary: (seeds, pdaConfig) =>
+            findBinaryPda(seeds, {
               programAddress:
                 pdaConfig?.programAddress ?? config.programAddress,
             }),

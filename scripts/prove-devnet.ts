@@ -48,11 +48,15 @@ import {
   DEVNET_RPC_URL,
   PYTH_RECEIVER_ADDRESS,
   PYTH_SOL_USD_FEED_ID_HEX,
+  findBinaryHedgePda,
   findPositionPda,
+  getEmergencyClosePositionInstructionAsync,
   getInitializeMandateInstructionAsync,
   getKillSwitchRevokeInstructionAsync,
+  getOpenBinaryHedgeInstructionAsync,
   getOpenGuardedPositionInstructionAsync,
   getSetPauseInstructionAsync,
+  getSettleBinaryHedgeInstructionAsync,
   getTriggerEmberGuardOrHedgeInstructionAsync,
   getUpdateOracleBoundsInstructionAsync,
   generated,
@@ -101,6 +105,8 @@ interface DevnetReceipts {
   deploySignature: string | null;
   idlSha256: string;
   anchorVersion: string;
+  /** Protocol contract version this receipt set was produced against. */
+  protocolVersion?: string;
   gitCommit: string | null;
   generatedAtUtc: string;
   status: "complete" | "partial" | "pending";
@@ -133,6 +139,9 @@ const ERROR_NAMES: Record<number, string> = {
   6011: "CastOverflow",
   6012: "AlreadyRevoked",
   6013: "Unauthorized",
+  6014: "BinaryNotExpired",
+  6015: "BinaryAlreadySettled",
+  6016: "BinaryExpired",
 };
 
 function hexToBytes(hex: string): Uint8Array {
@@ -526,8 +535,29 @@ export async function runDevnetProofs(
   ];
   let resumed = false;
   if (mandateInfo.value) {
-    console.log("mandate already initialized — re-reading every recorded proof on-chain…");
-    for (const r of RESUME_PROOFS) {
+    // The receipts FILE is authoritative once it exists (it carries every
+    // proof including v1.0.1); the hardcoded table is the pre-file fallback.
+    let entries: ResumeEntry[] = RESUME_PROOFS;
+    if (existsSync(RECEIPTS_PATH)) {
+      try {
+        const fromFile = (
+          JSON.parse(readFileSync(RECEIPTS_PATH, "utf8")) as DevnetReceipts
+        ).proofs;
+        if (fromFile && fromFile.length > 0) {
+          entries = fromFile.flatMap((pr) =>
+            typeof pr.signature === "string"
+              ? [{ name: pr.name, signature: pr.signature, expect: pr.expect }]
+              : [],
+          );
+        }
+      } catch {
+        /* unreadable receipts → keep the hardcoded fallback */
+      }
+    }
+    console.log(
+      `mandate already initialized — re-reading ${entries.length} recorded proofs on-chain…`,
+    );
+    for (const r of entries) {
       const tx = await withRetry("getTransaction(resume)", () =>
         rpc
           .getTransaction(r.signature as Signature, {
@@ -891,6 +921,7 @@ export async function runDevnetProofs(
   }
 
   // positionCount is 2 (the paused-open was refused) → id 2, PDA never created.
+  if (!proofs.some((p2) => p2.name === "open_after_revoke_refused")) {
   const [positionRetry] = await findPositionPda(owner, mandateAddress, 2n);
   assertProof(
     await sendForReceipt(
@@ -920,6 +951,165 @@ export async function runDevnetProofs(
       { success: false, errorCode: 6012, errorName: "AlreadyRevoked" },
     ),
   );
+  }
+
+  // ---- v1.0.1 proofs: emergency close + binary Yes/No hedge ---------------
+  const hasProof = (name: string) => proofs.some((p2) => p2.name === name);
+
+  if (!hasProof("emergency_close_position")) {
+    assertProof(
+      await sendForReceipt(
+        "emergency_close_position",
+        () =>
+          getEmergencyClosePositionInstructionAsync({
+            owner: deployer,
+            mandate: mandateAddress,
+            position: position0,
+            positionId: 0n,
+          }),
+        { success: true },
+      ),
+    );
+  }
+
+  const [binary0] = await findBinaryHedgePda(owner, 0n);
+  const [binary1] = await findBinaryHedgePda(owner, 1n);
+  const binaryExpiry = BigInt(Math.floor(Date.now() / 1000) + 45);
+  const binaryStake = 10_000_000n; // 0.01 SOL
+  // `Yes` on binary0 wins unless SOL halves inside 45 s (settle price >= target).
+  const targetYes = p / 2n;
+
+  if (!hasProof("open_binary_hedge")) {
+    assertProof(
+      await sendForReceipt(
+        "open_binary_hedge",
+        () =>
+          getOpenBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary0,
+            binaryId: 0n,
+            side: generated.HedgeOutcome.Yes,
+            targetPrice: targetYes,
+            expiryTimestamp: binaryExpiry,
+            collateralLamports: binaryStake,
+          }),
+        { success: true },
+      ),
+    );
+  }
+  if (!hasProof("open_binary_hedge_second")) {
+    assertProof(
+      await sendForReceipt(
+        "open_binary_hedge_second",
+        () =>
+          getOpenBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary1,
+            binaryId: 1n,
+            side: generated.HedgeOutcome.Yes,
+            targetPrice: p * 2n,
+            expiryTimestamp: binaryExpiry,
+            collateralLamports: binaryStake,
+          }),
+        { success: true },
+      ),
+    );
+  }
+  if (!hasProof("settle_before_expiry_refused")) {
+    assertProof(
+      await sendForReceipt(
+        "settle_before_expiry_refused",
+        () =>
+          getSettleBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary1,
+            mandate: mandateAddress,
+            priceUpdate: fresh.address,
+            binaryId: 1n,
+          }),
+        { success: false, errorCode: 6014, errorName: "BinaryNotExpired" },
+      ),
+    );
+  }
+
+  // Wait out the binary TTL (45 s) plus buffer before post-expiry proofs.
+  const waitMs = Number(binaryExpiry) * 1000 + 3_000 - Date.now();
+  if (waitMs > 0 && !hasProof("settle_after_expiry")) {
+    console.log(`⏳ waiting ${Math.ceil(waitMs / 1000)}s for binary expiry…`);
+    await new Promise((resolveSleep) => setTimeout(resolveSleep, waitMs));
+  }
+
+  // Fail-closed oracle refusals on binary1 (stays Open — stake locked).
+  const wideBinary = solAccounts.find(
+    (a) => a.ageSeconds <= maxAge && a.confBps > 100,
+  );
+  if (!hasProof("settle_wide_conf_refused") && wideBinary) {
+    assertProof(
+      await sendForReceipt(
+        "settle_wide_conf_refused",
+        () =>
+          getSettleBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary1,
+            mandate: mandateAddress,
+            priceUpdate: wideBinary.address,
+            binaryId: 1n,
+          }),
+        { success: false, errorCode: 6002, errorName: "WideConfidenceRefused" },
+      ),
+    );
+  } else if (!hasProof("settle_wide_conf_refused")) {
+    console.log("  ↷ no fresh >100 bps SOL/USD account on devnet — 6002 covered by cargo tests");
+  }
+  if (!hasProof("settle_feed_mismatch_refused")) {
+    assertProof(
+      await sendForReceipt(
+        "settle_feed_mismatch_refused",
+        () =>
+          getSettleBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary1,
+            mandate: mandateAddress,
+            priceUpdate: mismatch!.address,
+            binaryId: 1n,
+          }),
+        { success: false, errorCode: 6004, errorName: "OracleFeedMismatch" },
+      ),
+    );
+  }
+  if (!hasProof("settle_stale_refused")) {
+    assertProof(
+      await sendForReceipt(
+        "settle_stale_refused",
+        () =>
+          getSettleBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary1,
+            mandate: mandateAddress,
+            priceUpdate: stale.address,
+            binaryId: 1n,
+          }),
+        { success: false, errorCode: 6001, errorName: "StaleOracleRefused" },
+      ),
+    );
+  }
+  // Fresh settle of binary0 → deterministic refund (Yes wins at price >= spot/2).
+  if (!hasProof("settle_after_expiry")) {
+    assertProof(
+      await sendForReceipt(
+        "settle_after_expiry",
+        () =>
+          getSettleBinaryHedgeInstructionAsync({
+            owner: deployer,
+            binary: binary0,
+            mandate: mandateAddress,
+            priceUpdate: fresh.address,
+            binaryId: 0n,
+          }),
+        { success: true },
+      ),
+    );
+  }
 
   // Carry the deploy signature forward from a prior receipts file when the
   // env var is absent (integration runs re-write receipts in verify mode).
@@ -939,6 +1129,7 @@ export async function runDevnetProofs(
     deploySignature: deploySignature ?? priorDeploySignature,
     idlSha256,
     anchorVersion: "1.2.1",
+    protocolVersion: "1.0.1",
     gitCommit,
     generatedAtUtc: new Date().toISOString(),
     status:
