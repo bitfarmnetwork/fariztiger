@@ -241,8 +241,10 @@ const runProgramTests = function () {
 };
 
 const runTestsGate = function () {
-  const vitest = runVitest();
+  // Program first: `anchor build` produces target/deploy/*.so, which the LiteSVM
+  // vitest suite loads. Running vitest first would test a stale or missing binary.
   const program = runProgramTests();
+  const vitest = runVitest();
   return {
     passed: vitest.passed && program.passed,
     details: `[vitest] ${vitest.details}\n[anchor/litesvm] ${program.details}`,

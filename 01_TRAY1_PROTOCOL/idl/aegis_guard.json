@@ -1,0 +1,1345 @@
+{
+  "address": "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E",
+  "metadata": {
+    "name": "aegis_guard",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "AEGIS-PERP non-custodial perpetuals & binary event-hedge risk guard"
+  },
+  "instructions": [
+    {
+      "name": "initialize_mandate",
+      "docs": [
+        "Create the global guard mandate (risk configuration) exactly once."
+      ],
+      "discriminator": [
+        7,
+        251,
+        124,
+        114,
+        46,
+        104,
+        193,
+        22
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Future admin of this mandate. Pays the rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton — one PDA, one role (skill §2.1).",
+            "Re-initialisation is refused by `init` (AccountAlreadyInitialized)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_daily_loss_bps",
+          "type": "u16"
+        },
+        {
+          "name": "max_leverage",
+          "type": "u8"
+        },
+        {
+          "name": "auto_hedge_threshold_bps",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "name": "kill_switch_revoke",
+      "docs": [
+        "Single-transaction immediate halt: pause all risk-increasing",
+        "instructions and permanently revoke admin authority."
+      ],
+      "discriminator": [
+        239,
+        209,
+        192,
+        28,
+        175,
+        120,
+        194,
+        159
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Current mandate authority — the only account that can pull the switch."
+          ],
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "mandate"
+          ]
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton (`has_one = authority`)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "open_guarded_position",
+      "docs": [
+        "Open a guarded position under the mandate's risk limits."
+      ],
+      "discriminator": [
+        248,
+        108,
+        125,
+        169,
+        196,
+        78,
+        4,
+        221
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "Position owner. Signs and pays the rent."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "docs": [
+            "New position PDA. The id seed is the mandate's *current* counter, so",
+            "every position address is unique and deterministic."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "mandate"
+              },
+              {
+                "kind": "account",
+                "path": "mandate.position_count",
+                "account": "GuardMandate"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "side",
+          "type": {
+            "defined": {
+              "name": "Side"
+            }
+          }
+        },
+        {
+          "name": "size",
+          "type": "u64"
+        },
+        {
+          "name": "entry_price",
+          "type": "u64"
+        },
+        {
+          "name": "stop_loss_price",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_pause",
+      "docs": [
+        "Reversible admin pause (risk-increasing instructions only; protective",
+        "instructions keep running so funds are never trapped)."
+      ],
+      "discriminator": [
+        63,
+        32,
+        154,
+        2,
+        56,
+        103,
+        79,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Mandate authority — refuses after the kill switch (`AlreadyRevoked`)."
+          ],
+          "signer": true,
+          "relations": [
+            "mandate"
+          ]
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton (`has_one = authority`)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "trigger_ember_guard_or_hedge",
+      "docs": [
+        "Permissionless crank: read the live Pyth price fail-closed, then execute",
+        "the protective stop or the binary event hedge if a threshold is breached.",
+        "Refuses (`StaleOracleRefused` / `WideConfidenceRefused`) rather than",
+        "guessing when oracle data is unusable."
+      ],
+      "discriminator": [
+        234,
+        59,
+        137,
+        225,
+        53,
+        112,
+        63,
+        40
+      ],
+      "accounts": [
+        {
+          "name": "crank",
+          "docs": [
+            "Permissionless crank — anyone may execute a protective instruction."
+          ],
+          "signer": true
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton (mut: books the daily loss on a stop)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "position"
+          ]
+        },
+        {
+          "name": "position_owner",
+          "docs": [
+            "`position.owner` (enforced below) and the seeds constraint pins it."
+          ]
+        },
+        {
+          "name": "position",
+          "docs": [
+            "The guarded position to protect."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  111,
+                  115,
+                  105,
+                  116,
+                  105,
+                  111,
+                  110
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "position_owner"
+              },
+              {
+                "kind": "account",
+                "path": "mandate"
+              },
+              {
+                "kind": "account",
+                "path": "position.position_id",
+                "account": "PositionHedge"
+              }
+            ]
+          }
+        },
+        {
+          "name": "price_update",
+          "docs": [
+            "Live Pyth `PriceUpdateV2`. Owner must be the Pyth receiver program",
+            "(enforced by the Anchor account type) and the feed id is pinned in the",
+            "mandate — never taken from this account's data at instruction level."
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "update_oracle_bounds",
+      "docs": [
+        "Reversible admin update of the oracle freshness/confidence bounds,",
+        "clamped to hard min/max constants so an admin cannot disable them."
+      ],
+      "discriminator": [
+        115,
+        251,
+        35,
+        177,
+        113,
+        52,
+        0,
+        7
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "docs": [
+            "Mandate authority — refuses after the kill switch (`AlreadyRevoked`)."
+          ],
+          "signer": true,
+          "relations": [
+            "mandate"
+          ]
+        },
+        {
+          "name": "mandate",
+          "docs": [
+            "Global mandate singleton (`has_one = authority`)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  97,
+                  110,
+                  100,
+                  97,
+                  116,
+                  101
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "max_price_age_seconds",
+          "type": "u64"
+        },
+        {
+          "name": "max_confidence_bps",
+          "type": "u16"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "GuardMandate",
+      "discriminator": [
+        127,
+        13,
+        47,
+        12,
+        53,
+        130,
+        66,
+        78
+      ]
+    },
+    {
+      "name": "PositionHedge",
+      "discriminator": [
+        34,
+        47,
+        114,
+        108,
+        63,
+        134,
+        188,
+        83
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "BinaryHedgeExecuted",
+      "discriminator": [
+        143,
+        92,
+        161,
+        142,
+        204,
+        61,
+        170,
+        146
+      ]
+    },
+    {
+      "name": "EmberGuardObserved",
+      "discriminator": [
+        129,
+        14,
+        191,
+        174,
+        112,
+        12,
+        247,
+        13
+      ]
+    },
+    {
+      "name": "KillSwitchActivated",
+      "discriminator": [
+        30,
+        22,
+        155,
+        186,
+        236,
+        55,
+        117,
+        191
+      ]
+    },
+    {
+      "name": "MandateInitialized",
+      "discriminator": [
+        151,
+        97,
+        242,
+        237,
+        177,
+        167,
+        166,
+        81
+      ]
+    },
+    {
+      "name": "OracleBoundsUpdated",
+      "discriminator": [
+        210,
+        51,
+        233,
+        81,
+        162,
+        21,
+        1,
+        247
+      ]
+    },
+    {
+      "name": "PauseToggled",
+      "discriminator": [
+        105,
+        215,
+        89,
+        53,
+        198,
+        232,
+        136,
+        161
+      ]
+    },
+    {
+      "name": "PositionOpened",
+      "discriminator": [
+        237,
+        175,
+        243,
+        230,
+        147,
+        117,
+        101,
+        121
+      ]
+    },
+    {
+      "name": "ProtectiveStopExecuted",
+      "discriminator": [
+        249,
+        112,
+        154,
+        218,
+        0,
+        141,
+        102,
+        16
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow; refusing to continue"
+    },
+    {
+      "code": 6001,
+      "name": "StaleOracleRefused",
+      "msg": "Oracle price is stale, unverified, or older than the mandate allows; failing closed"
+    },
+    {
+      "code": 6002,
+      "name": "WideConfidenceRefused",
+      "msg": "Oracle confidence interval wider than the mandate limit; failing closed"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidOraclePrice",
+      "msg": "Oracle reported a non-positive price"
+    },
+    {
+      "code": 6004,
+      "name": "OracleFeedMismatch",
+      "msg": "Oracle feed id does not match the mandate's pinned feed"
+    },
+    {
+      "code": 6005,
+      "name": "ProtocolHalted",
+      "msg": "Mandate is paused or revoked; risk-increasing instruction refused"
+    },
+    {
+      "code": 6006,
+      "name": "ZeroAmount",
+      "msg": "Amount must be greater than zero"
+    },
+    {
+      "code": 6007,
+      "name": "InvalidStopLoss",
+      "msg": "Stop loss price is on the wrong side of entry for this side"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidParameter",
+      "msg": "Instruction parameter outside its hard bounds"
+    },
+    {
+      "code": 6009,
+      "name": "DailyLossLimitExceeded",
+      "msg": "Daily loss budget exhausted for the current day"
+    },
+    {
+      "code": 6010,
+      "name": "PositionNotActive",
+      "msg": "Position is not open"
+    },
+    {
+      "code": 6011,
+      "name": "CastOverflow",
+      "msg": "Narrowing cast refused"
+    },
+    {
+      "code": 6012,
+      "name": "AlreadyRevoked",
+      "msg": "Mandate already revoked by the kill switch"
+    },
+    {
+      "code": 6013,
+      "name": "Unauthorized",
+      "msg": "Signer is not authorized for this account"
+    }
+  ],
+  "types": [
+    {
+      "name": "BinaryHedgeExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "position_id",
+            "type": "u64"
+          },
+          {
+            "name": "hedge_outcome",
+            "docs": [
+              "Binary outcome the hedge buys: `No` hedges a long, `Yes` hedges a short."
+            ],
+            "type": {
+              "defined": {
+                "name": "HedgeOutcome"
+              }
+            }
+          },
+          {
+            "name": "hedge_notional",
+            "type": "u64"
+          },
+          {
+            "name": "trigger_move_bps",
+            "type": "u64"
+          },
+          {
+            "name": "oracle_price_scaled",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EmberGuardObserved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "position_id",
+            "type": "u64"
+          },
+          {
+            "name": "oracle_price_scaled",
+            "type": "u64"
+          },
+          {
+            "name": "adverse_move_bps",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GuardMandate",
+      "docs": [
+        "PDA: `seeds = [b\"mandate\"]`.",
+        "",
+        "Holds the risk limits, the pinned Pyth feed, oracle bounds, the pause/kill",
+        "switch flags and the daily-loss ledger. One PDA, one role (skill §2.1)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "Admin authority (revoked permanently by the kill switch)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "docs": [
+              "Reversible pause — blocks risk-increasing instructions only."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "revoked",
+            "docs": [
+              "Permanent kill-switch revocation — blocks risk-increasing instructions",
+              "AND every admin instruction."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "max_daily_loss_bps",
+            "docs": [
+              "Daily loss budget in bps of the exposure base."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_leverage",
+            "docs": [
+              "Maximum leverage for positions opened under this mandate (≤ 100)."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "auto_hedge_threshold_bps",
+            "docs": [
+              "Adverse move (bps of entry) that triggers the binary event hedge."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "pyth_feed_id",
+            "docs": [
+              "Pinned Pyth feed id — set from a program constant at init, never from",
+              "instruction args."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "max_price_age_seconds",
+            "docs": [
+              "Oracle freshness bound: refuse prices older than this (fail closed)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_confidence_bps",
+            "docs": [
+              "Oracle confidence bound: refuse confidence intervals wider than this",
+              "many bps (mission: > 100 bps refused)."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "position_count",
+            "docs": [
+              "Monotonic position counter — also the next position's PDA seed."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "realized_loss_bps_today",
+            "docs": [
+              "Sum of stopped-position loss bps accrued during `day_index`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "day_index",
+            "docs": [
+              "`unix_timestamp / 86400` at init or last roll — resets the daily budget."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Canonical PDA bump, saved at init and never re-derived."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HedgeOutcome",
+      "docs": [
+        "Binary event outcome the hedge takes (the opposite of the position's",
+        "exposure: a long is hedged by buying `No`, a short by buying `Yes`)."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Yes"
+          },
+          {
+            "name": "No"
+          }
+        ]
+      }
+    },
+    {
+      "name": "KillSwitchActivated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MandateInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_daily_loss_bps",
+            "type": "u16"
+          },
+          {
+            "name": "max_leverage",
+            "type": "u8"
+          },
+          {
+            "name": "auto_hedge_threshold_bps",
+            "type": "u16"
+          },
+          {
+            "name": "pyth_feed_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "OracleBoundsUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_price_age_seconds",
+            "type": "u64"
+          },
+          {
+            "name": "max_confidence_bps",
+            "type": "u16"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PauseToggled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionHedge",
+      "docs": [
+        "PDA: `seeds = [b\"position\", owner, mandate, position_id.to_le_bytes()]`.",
+        "",
+        "Non-custodial: the account is a risk record only — no funds are held."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "docs": [
+              "Position owner (signer for open; identity check for the crank)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "mandate",
+            "docs": [
+              "The global mandate this position was opened under (`has_one`)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "position_id",
+            "docs": [
+              "Monotonic id — also the last PDA seed component."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "PositionStatus"
+              }
+            }
+          },
+          {
+            "name": "size",
+            "docs": [
+              "Margin committed to the position, in quote units (u64)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "entry_price",
+            "docs": [
+              "Entry price, normalised to `PRICE_SCALE`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "stop_loss_price",
+            "docs": [
+              "Protective stop price, normalised to `PRICE_SCALE`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "opened_at_timestamp",
+            "docs": [
+              "Unix timestamp of open."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "stopped_at_price",
+            "docs": [
+              "Set when the protective stop executed (fill price = stop)."
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "hedge_notional",
+            "docs": [
+              "Set when the binary hedge executed: margin × max_leverage."
+            ],
+            "type": {
+              "option": "u64"
+            }
+          },
+          {
+            "name": "hedge_outcome",
+            "docs": [
+              "Set when the binary hedge executed: `Yes` or `No`."
+            ],
+            "type": {
+              "option": {
+                "defined": {
+                  "name": "HedgeOutcome"
+                }
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "docs": [
+              "Canonical PDA bump, saved at init."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionOpened",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "position_id",
+            "type": "u64"
+          },
+          {
+            "name": "side",
+            "type": {
+              "defined": {
+                "name": "Side"
+              }
+            }
+          },
+          {
+            "name": "size",
+            "type": "u64"
+          },
+          {
+            "name": "entry_price",
+            "type": "u64"
+          },
+          {
+            "name": "stop_loss_price",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PositionStatus",
+      "docs": [
+        "Lifecycle of a position."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Open"
+          },
+          {
+            "name": "Stopped"
+          },
+          {
+            "name": "Hedged"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceFeedMessage",
+      "repr": {
+        "kind": "c"
+      },
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "feed_id",
+            "docs": [
+              "`FeedId` but avoid the type alias because of compatibility issues with Anchor's `idl-build` feature."
+            ],
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "price",
+            "type": "i64"
+          },
+          {
+            "name": "conf",
+            "type": "u64"
+          },
+          {
+            "name": "exponent",
+            "type": "i32"
+          },
+          {
+            "name": "publish_time",
+            "docs": [
+              "The timestamp of this price update in seconds"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "prev_publish_time",
+            "docs": [
+              "The timestamp of the previous price update. This field is intended to allow users to",
+              "identify the single unique price update for any moment in time:",
+              "for any time t, the unique update is the one such that prev_publish_time < t <= publish_time.",
+              "",
+              "Note that there may not be such an update while we are migrating to the new message-sending logic,",
+              "as some price updates on pythnet may not be sent to other chains (because the message-sending",
+              "logic may not have triggered). We can solve this problem by making the message-sending mandatory",
+              "(which we can do once publishers have migrated over).",
+              "",
+              "Additionally, this field may be equal to publish_time if the message is sent on a slot where",
+              "where the aggregation was unsuccesful. This problem will go away once all publishers have",
+              "migrated over to a recent version of pyth-agent."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "ema_price",
+            "type": "i64"
+          },
+          {
+            "name": "ema_conf",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PriceUpdateV2",
+      "docs": [
+        "A price update account. This account is used by the Pyth Receiver program to store a verified price update from a Pyth price feed.",
+        "It contains:",
+        "- `write_authority`: The write authority for this account. This authority can close this account to reclaim rent or update the account to contain a different price update.",
+        "- `verification_level`: The [`VerificationLevel`] of this price update. This represents how many Wormhole guardian signatures have been verified for this price update.",
+        "- `price_message`: The actual price update.",
+        "- `posted_slot`: The slot at which this price update was posted."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "write_authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "verification_level",
+            "type": {
+              "defined": {
+                "name": "VerificationLevel"
+              }
+            }
+          },
+          {
+            "name": "price_message",
+            "type": {
+              "defined": {
+                "name": "PriceFeedMessage"
+              }
+            }
+          },
+          {
+            "name": "posted_slot",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ProtectiveStopExecuted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "position_id",
+            "type": "u64"
+          },
+          {
+            "name": "stopped_at_price",
+            "type": "u64"
+          },
+          {
+            "name": "loss_bps",
+            "type": "u64"
+          },
+          {
+            "name": "oracle_price_scaled",
+            "type": "u64"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Side",
+      "docs": [
+        "Which way the position profits."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Long"
+          },
+          {
+            "name": "Short"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VerificationLevel",
+      "docs": [
+        "Pyth price updates are bridged to all blockchains via Wormhole.",
+        "Using the price updates on another chain requires verifying the signatures of the Wormhole guardians.",
+        "The usual process is to check the signatures for two thirds of the total number of guardians, but this can be cumbersome on Solana because of the transaction size limits,",
+        "so we also allow for partial verification.",
+        "",
+        "This enum represents how much a price update has been verified:",
+        "- If `Full`, we have verified the signatures for two thirds of the current guardians.",
+        "- If `Partial`, only `num_signatures` guardian signatures have been checked.",
+        "",
+        "# Warning",
+        "Using partially verified price updates is dangerous, as it lowers the threshold of guardians that need to collude to produce a malicious price update."
+      ],
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Partial",
+            "fields": [
+              {
+                "name": "num_signatures",
+                "type": "u8"
+              }
+            ]
+          },
+          {
+            "name": "Full"
+          }
+        ]
+      }
+    }
+  ]
+}

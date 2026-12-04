@@ -17,3 +17,17 @@
   - `vercel.json` disables git auto-deploys.
   - Run `node scripts/vercel-gate.mjs` (Gates 0–3).
   - A production deploy needs a human-committed `governance/approvals/<milestone>.json` and an interactive confirmation (Gate 4).
+
+## Tray 1 protocol (intake 2026-12-04)
+
+| Path | What |
+|---|---|
+| `programs/aegis-guard/` | Anchor 1.2.1 guard program, Devnet id `HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E` |
+| `packages/sdk/` | `@solana/kit` SDK + Codama-generated client (Tray 2 imports this) |
+| `00_GOVERNANCE/api-contract.json` | Tray 1 ↔ Tray 2 contract v1.0.0 |
+| `01_TRAY1_PROTOCOL/` | Devnet receipts (19), `tray1.complete.json`, IDL, protocol README |
+| `tests/`, `programs/aegis-guard/tests/` | vitest unit/LiteSVM + Devnet integration; Rust suites |
+
+- `npm ci && npm run typecheck && npm run test:unit` works offline.
+- LiteSVM needs `anchor build` first, or point `AEGIS_PROGRAM_SO` at a built `.so`.
+- Intake findings and open defects: [`governance/TRAY1_INTAKE_AUDIT.md`](governance/TRAY1_INTAKE_AUDIT.md).

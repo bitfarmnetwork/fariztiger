@@ -18,3 +18,11 @@ test-ledger/
 !.env.example
 *.keypair.json
 id.json
+
+# --- merged from Tray 1 (aegis-protocol) .gitignore ---
+*.log
+*.json.bak
+.keys/
+# Anchor writes program-id keypairs as target/deploy/<name>-keypair.json; the
+# "*.keypair.json" rule above does NOT match that hyphenated form.
+*-keypair.json

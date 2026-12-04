@@ -1,0 +1,16 @@
+{
+  "$schema": "https://codama.s3.us-east-2.amazonaws.com/schema.json",
+  "idl": "target/idl/aegis_guard.json",
+  "scripts": {
+    "js": {
+      "from": "@codama/renderers-js",
+      "args": [
+        "packages/sdk",
+        {
+          "importExtension": "js",
+          "deleteFolderBeforeRendering": true
+        }
+      ]
+    }
+  }
+}

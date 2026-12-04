@@ -1,0 +1,449 @@
+{
+  "cluster": "devnet",
+  "programId": "HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E",
+  "deploySignature": "j65Ga9GUrRcdnNuka6E4dkCWkQ7VULW4jWji7nC8cN1jt4Mw6jtxEQk3ZveZ5GiFmXNct8QT7MPexB12tsRQiWN",
+  "idlSha256": "b46ee74a9126537b644eb32fb5fce98c550a4dc4a09cf400e77acdc1fa702141",
+  "anchorVersion": "1.2.1",
+  "gitCommit": "d266fe2eabc090021e936267f86dbe1def96bb29",
+  "generatedAtUtc": "2026-12-04T17:29:22.068Z",
+  "status": "complete",
+  "proofs": [
+    {
+      "name": "initialize_mandate",
+      "signature": "4yKugh2vq7SFJiTTC7JhuMFu6VzQg4XZN5FFGP5dQX5od3Nqfw8YfSBeL5CLuEqkzBUKKinVd32rhteZgDqfBnZ2",
+      "slot": 529453220,
+      "blockTimeUtc": "2026-12-04T17:06:06.000Z",
+      "explorer": "https://solscan.io/tx/4yKugh2vq7SFJiTTC7JhuMFu6VzQg4XZN5FFGP5dQX5od3Nqfw8YfSBeL5CLuEqkzBUKKinVd32rhteZgDqfBnZ2?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: InitializeMandate",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program data: l2Hy7bGnplGxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IdAHBe4C7w2Lb9os66QdoV1AldHaOSoNL47Qxse8D0z6yMKAtW3+8hJrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 11455 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "update_oracle_bounds_wide_window",
+      "signature": "4UzUqGhvSaQrMmBPQWw6i4XbxemvNTXK8b3G6JaXkG8CKyivYsdes6WzBVHCXEy1v5mPEMibLeC5zKcg9FHuAhdP",
+      "slot": 529453228,
+      "blockTimeUtc": "2026-12-04T17:06:08.000Z",
+      "explorer": "https://solscan.io/tx/4UzUqGhvSaQrMmBPQWw6i4XbxemvNTXK8b3G6JaXkG8CKyivYsdes6WzBVHCXEy1v5mPEMibLeC5zKcg9FHuAhdP?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: UpdateOracleBounds",
+          "Program data: 0jPpUaIVAfexu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IRAOAAAAAAAAZAAA8xJrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 4455 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "open_guarded_position",
+      "signature": "4rfszVbdGEc9CGS74X9PGLMve6EkGdBHnztMqZLJjYjHmYcQpCvYvfrHcnT5LgXjANE7Rf6xtS6MtLg9GUw7e6UD",
+      "slot": 529453235,
+      "blockTimeUtc": "2026-12-04T17:06:10.000Z",
+      "explorer": "https://solscan.io/tx/4rfszVbdGEc9CGS74X9PGLMve6EkGdBHnztMqZLJjYjHmYcQpCvYvfrHcnT5LgXjANE7Rf6xtS6MtLg9GUw7e6UD?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: OpenGuardedPosition",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program data: 7a/z5pN1ZXmxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQAAAAAAAAAAAEBCDwAAAAAAgqL9dQ0AAADIK437BQAAAALzEmsAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 11067 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_observe",
+      "signature": "ZTk2r4iBiRQ2eCdi5zeP1rqv1rrdEiyfqLkVBPZmkVvqNjcFQnsbYvwT8dqnd2T1D9JFo6hfnuGGFXsQtS4ho26",
+      "slot": 529453243,
+      "blockTimeUtc": "2026-12-04T17:06:12.000Z",
+      "explorer": "https://solscan.io/tx/ZTk2r4iBiRQ2eCdi5zeP1rqv1rrdEiyfqLkVBPZmkVvqNjcFQnsbYvwT8dqnd2T1D9JFo6hfnuGGFXsQtS4ho26?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program data: gQ6/rnAM9w2xu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQAAAAAAAAAAgF/K9g4AAAAAAAAAAAAAAATzEmsAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 9072 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_observe_again",
+      "signature": "5ier1y93FJ2wnVwH2oqqxq68iuikw6QfqDUbEWzE1186PBc4g1WZPqy4WSwPvfAi7qfLnwp9DNDdCpYo5dcpN2yU",
+      "slot": 529455149,
+      "blockTimeUtc": "2026-12-04T17:13:48.000Z",
+      "explorer": "https://solscan.io/tx/5ier1y93FJ2wnVwH2oqqxq68iuikw6QfqDUbEWzE1186PBc4g1WZPqy4WSwPvfAi7qfLnwp9DNDdCpYo5dcpN2yU?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program data: gQ6/rnAM9w2xu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQAAAAAAAAAAXCkdCA8AAAAAAAAAAAAAAMz0EmsAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 9072 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_stale_refused",
+      "signature": "36WFdpPE6N9xdxHH28yAf9SiyLwkHMkknEvmpzqmE561eCnRP52Aj9X6cKWwww4DUfvNskSaWsnwFALcW47ea8CT",
+      "slot": 529455157,
+      "blockTimeUtc": "2026-12-04T17:13:50.000Z",
+      "explorer": "https://solscan.io/tx/36WFdpPE6N9xdxHH28yAf9SiyLwkHMkknEvmpzqmE561eCnRP52Aj9X6cKWwww4DUfvNskSaWsnwFALcW47ea8CT?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6001,
+        "errorName": "StaleOracleRefused"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6001,
+        "errorName": "StaleOracleRefused",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/oracle.rs:56. Error Code: StaleOracleRefused. Error Number: 6001. Error Message: Oracle price is stale, unverified, or older than the mandate allows; failing closed.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 8834 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1771"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_feed_mismatch_refused",
+      "signature": "fPjdfkyU4fM4xhLprwGUxUEN66JDxRcnmeGJ21WLMJcZeEPW9tZa4CrFuzETjerDZPRz8vLZL3rWuPK3WtmP5UB",
+      "slot": 529455166,
+      "blockTimeUtc": "2026-12-04T17:13:52.000Z",
+      "explorer": "https://solscan.io/tx/fPjdfkyU4fM4xhLprwGUxUEN66JDxRcnmeGJ21WLMJcZeEPW9tZa4CrFuzETjerDZPRz8vLZL3rWuPK3WtmP5UB?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6004,
+        "errorName": "OracleFeedMismatch"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6004,
+        "errorName": "OracleFeedMismatch",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/oracle.rs:53. Error Code: OracleFeedMismatch. Error Number: 6004. Error Message: Oracle feed id does not match the mandate's pinned feed.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 8783 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1774"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "update_oracle_bounds_tight_conf",
+      "signature": "3m15dDDmqepTmH9H8AJYbCdsYRPDF33we1g56qk81t9CieRnKxDqVof52ua5NCeZVw5BSin4oESPBsP3ND5NWB8j",
+      "slot": 529455173,
+      "blockTimeUtc": "2026-12-04T17:13:53.000Z",
+      "explorer": "https://solscan.io/tx/3m15dDDmqepTmH9H8AJYbCdsYRPDF33we1g56qk81t9CieRnKxDqVof52ua5NCeZVw5BSin4oESPBsP3ND5NWB8j?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: UpdateOracleBounds",
+          "Program data: 0jPpUaIVAfexu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IRAOAAAAAAAAAQDR9BJrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 4455 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_wide_confidence_refused",
+      "signature": "2fzDTUb3WpqSNPA7vpZ1JSEWNv3KZ8axQCBnPNVX4d5n9TAjMH4tz1ZPjsGbMh6eka1ipRZmhVaiLvWHBDkCXu7P",
+      "slot": 529455181,
+      "blockTimeUtc": "2026-12-04T17:13:55.000Z",
+      "explorer": "https://solscan.io/tx/2fzDTUb3WpqSNPA7vpZ1JSEWNv3KZ8axQCBnPNVX4d5n9TAjMH4tz1ZPjsGbMh6eka1ipRZmhVaiLvWHBDkCXu7P?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6002,
+        "errorName": "WideConfidenceRefused"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6002,
+        "errorName": "WideConfidenceRefused",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/oracle.rs:74. Error Code: WideConfidenceRefused. Error Number: 6002. Error Message: Oracle confidence interval wider than the mandate limit; failing closed.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 9023 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1772"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "open_guarded_position_for_stop",
+      "signature": "3znETyJwjYzTHpEbeMvyPJ8Za4AQ8HtpbyjGyN6XjPQGnMrkp3vgDb1wb8Bh8hLEL2NFzYsgTVntFAEZ2ycBbghm",
+      "slot": 529455189,
+      "blockTimeUtc": "2026-12-04T17:13:57.000Z",
+      "explorer": "https://solscan.io/tx/3znETyJwjYzTHpEbeMvyPJ8Za4AQ8HtpbyjGyN6XjPQGnMrkp3vgDb1wb8Bh8hLEL2NFzYsgTVntFAEZ2ycBbghm?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: OpenGuardedPosition",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program data: 7a/z5pN1ZXmxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQEAAAAAAAAAAEBCDwAAAAAAndGrgxYAAAB3gi6DEwAAANX0EmsAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 11067 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "update_oracle_bounds_restore",
+      "signature": "3mmFx1REFCF1bG9cWwW99QG2j4GvJsHZ8B57hNEvAQH2Q7dg2ocD2Nyv7816Fhve5ykXpBrkXwubvYRXEon1GdBy",
+      "slot": 529455232,
+      "blockTimeUtc": "2026-12-04T17:14:08.000Z",
+      "explorer": "https://solscan.io/tx/3mmFx1REFCF1bG9cWwW99QG2j4GvJsHZ8B57hNEvAQH2Q7dg2ocD2Nyv7816Fhve5ykXpBrkXwubvYRXEon1GdBy?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: UpdateOracleBounds",
+          "Program data: 0jPpUaIVAfexu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IRAOAAAAAAAAZADf9BJrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 4455 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_protective_stop",
+      "signature": "24bLWL8QgcAj7fF48KJAnw6F3JGruHxUo88dg1b2Ki1o8HvRxo7BsenBpQ937LMnUNdGnNsZABKGrwwvrV6oHPq9",
+      "slot": 529455240,
+      "blockTimeUtc": "2026-12-04T17:14:10.000Z",
+      "explorer": "https://solscan.io/tx/24bLWL8QgcAj7fF48KJAnw6F3JGruHxUo88dg1b2Ki1o8HvRxo7BsenBpQ937LMnUNdGnNsZABKGrwwvrV6oHPq9?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program data: +XCa2gCNZhCxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQEAAAAAAAAAd4IugxMAAAA1BQAAAAAAAIgKZwsPAAAA4fQSawAAAAA=",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 9530 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "trigger_position_not_active_refused",
+      "signature": "28SxdEmRbfCcpmXqoyvTdW7ntnQrTmEape5d16tMb7HgXLcdff7RMvQmHLFHH2WqHN6MVqER4HRi79bRRH5umgJE",
+      "slot": 529455248,
+      "blockTimeUtc": "2026-12-04T17:14:12.000Z",
+      "explorer": "https://solscan.io/tx/28SxdEmRbfCcpmXqoyvTdW7ntnQrTmEape5d16tMb7HgXLcdff7RMvQmHLFHH2WqHN6MVqER4HRi79bRRH5umgJE?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6010,
+        "errorName": "PositionNotActive"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6010,
+        "errorName": "PositionNotActive",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: TriggerEmberGuardOrHedge",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/instructions/trigger_ember_guard_or_hedge.rs:69. Error Code: PositionNotActive. Error Number: 6010. Error Message: Position is not open.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 9286 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x177a"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "set_pause_on",
+      "signature": "5N8KERHRFS5bUVZNp94sZZwgstn3mLmBuvPrkvbVEMKn46g9tMbcs21RQfbvnES1FREp2CwRNwkvsy8nF72Sfnzj",
+      "slot": 529455256,
+      "blockTimeUtc": "2026-12-04T17:14:13.000Z",
+      "explorer": "https://solscan.io/tx/5N8KERHRFS5bUVZNp94sZZwgstn3mLmBuvPrkvbVEMKn46g9tMbcs21RQfbvnES1FREp2CwRNwkvsy8nF72Sfnzj?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SetPause",
+          "Program data: addZNcboiKGxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQHl9BJrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 4427 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "open_while_paused_refused",
+      "signature": "4BwJGmUxkLS3xaAqmyHMy879MoCAQAvJqK3awUgRzarfuibryVjd3rt9ShB358AWMFMwqSJwvFcZvudFv4sjUQZx",
+      "slot": 529455264,
+      "blockTimeUtc": "2026-12-04T17:14:15.000Z",
+      "explorer": "https://solscan.io/tx/4BwJGmUxkLS3xaAqmyHMy879MoCAQAvJqK3awUgRzarfuibryVjd3rt9ShB358AWMFMwqSJwvFcZvudFv4sjUQZx?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6005,
+        "errorName": "ProtocolHalted"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6005,
+        "errorName": "ProtocolHalted",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: OpenGuardedPosition",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/instructions/open_guarded_position.rs:56. Error Code: ProtocolHalted. Error Number: 6005. Error Message: Mandate is paused or revoked; risk-increasing instruction refused.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 10948 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1775"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "set_pause_off",
+      "signature": "36fKUB79DcTLSEsWAqwiHqSvGJtfnG3oS4wX2P4onAim51XaP1MfNZ3iNk3S2RjzFebTtC5W5LYdjVq9TCzocd2D",
+      "slot": 529455272,
+      "blockTimeUtc": "2026-12-04T17:14:17.000Z",
+      "explorer": "https://solscan.io/tx/36fKUB79DcTLSEsWAqwiHqSvGJtfnG3oS4wX2P4onAim51XaP1MfNZ3iNk3S2RjzFebTtC5W5LYdjVq9TCzocd2D?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SetPause",
+          "Program data: addZNcboiKGxu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4IQDp9BJrAAAAAA==",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 4427 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "kill_switch_revoke",
+      "signature": "5g2K4mxexbsit5wCENc4BEj9qeFL3bymZLasjiyzrZFx9SpGkEgG9fL12Au9WvPnNYALz3ML8iGrZt4xHJ17ydxY",
+      "slot": 529455280,
+      "blockTimeUtc": "2026-12-04T17:14:19.000Z",
+      "explorer": "https://solscan.io/tx/5g2K4mxexbsit5wCENc4BEj9qeFL3bymZLasjiyzrZFx9SpGkEgG9fL12Au9WvPnNYALz3ML8iGrZt4xHJ17ydxY?cluster=devnet",
+      "expect": {
+        "success": true
+      },
+      "observed": {
+        "status": "success",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: KillSwitchRevoke",
+          "Program data: Hhabuuw3db+xu5AMH9TgxH2/Z9dm//fYbMq0v/MsW8DdKzMgbmH4Iev0EmsAAAAA",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 4416 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E success"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "open_after_revoke_refused",
+      "signature": "5T4tmyGMysupbv3fGJtfoUYmBRrTCAbSLebA85KWbpZrhBVEvmWcYcafnSZGGMgZ8HYXQPK5a19AS4VCfxow7eY3",
+      "slot": 529458889,
+      "blockTimeUtc": "2026-12-04T17:28:46.000Z",
+      "explorer": "https://solscan.io/tx/5T4tmyGMysupbv3fGJtfoUYmBRrTCAbSLebA85KWbpZrhBVEvmWcYcafnSZGGMgZ8HYXQPK5a19AS4VCfxow7eY3?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6005,
+        "errorName": "ProtocolHalted"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6005,
+        "errorName": "ProtocolHalted",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: OpenGuardedPosition",
+          "Program 11111111111111111111111111111111 invoke [2]",
+          "Program 11111111111111111111111111111111 success",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/instructions/open_guarded_position.rs:56. Error Code: ProtocolHalted. Error Number: 6005. Error Message: Mandate is paused or revoked; risk-increasing instruction refused.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 10948 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x1775"
+        ]
+      },
+      "status": "confirmed"
+    },
+    {
+      "name": "set_pause_after_revoke_refused",
+      "signature": "4DdTcEM8GK5nyev9Lr6Ah5g5zqdEGjiDESrVrpmf4XibPZTy1UFp4g4KJYbhRbmFgBqzQkszrCaN9oZ1qi96XZ27",
+      "slot": 529458897,
+      "blockTimeUtc": "2026-12-04T17:28:48.000Z",
+      "explorer": "https://solscan.io/tx/4DdTcEM8GK5nyev9Lr6Ah5g5zqdEGjiDESrVrpmf4XibPZTy1UFp4g4KJYbhRbmFgBqzQkszrCaN9oZ1qi96XZ27?cluster=devnet",
+      "expect": {
+        "success": false,
+        "errorCode": 6012,
+        "errorName": "AlreadyRevoked"
+      },
+      "observed": {
+        "status": "error",
+        "errorCode": 6012,
+        "errorName": "AlreadyRevoked",
+        "logs": [
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E invoke [1]",
+          "Program log: Instruction: SetPause",
+          "Program log: AnchorError thrown in programs/aegis-guard/src/instructions/set_pause.rs:28. Error Code: AlreadyRevoked. Error Number: 6012. Error Message: Mandate already revoked by the kill switch.",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E consumed 5339 of 200000 compute units",
+          "Program HTVmc9oLAhACScGAM9sxeCHJh9xw9SbLDKEyVpQ2eR8E failed: custom program error: 0x177c"
+        ]
+      },
+      "status": "confirmed"
+    }
+  ]
+}
