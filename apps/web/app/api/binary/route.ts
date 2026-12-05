@@ -7,7 +7,7 @@ import {getBinaryHedgeDecoder,BINARY_HEDGE_DISCRIMINATOR} from '../../../../../p
 import {AEGIS_GUARD_PROGRAM_ADDRESS} from '../../../../../packages/sdk/lib/config/addresses';
 export const dynamic='force-dynamic';
 export async function GET(request:Request){try{
- const rpc=createSolanaRpc(rpcUrl()),url=new URL(request.url),owner=url.searchParams.get('owner'),id=url.searchParams.get('id');
+ const rpc=createSolanaRpc(await rpcUrl()),url=new URL(request.url),owner=url.searchParams.get('owner'),id=url.searchParams.get('id');
  if(owner&&id){
   if(!/^\d{1,20}$/.test(id))throw new Error('Invalid binary ID');
   const [pda]=await findBinaryHedgePda(address(owner),BigInt(id));

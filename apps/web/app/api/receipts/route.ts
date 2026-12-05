@@ -64,7 +64,7 @@ async function verifyDocument(
   let rpc: ReturnType<typeof createSolanaRpc> | null = null;
   let setupError: string | null = null;
   try {
-    rpc = createSolanaRpc(rpcUrl());
+    rpc = createSolanaRpc(await rpcUrl());
   } catch (error: unknown) {
     setupError = ensureError(error).message;
   }
