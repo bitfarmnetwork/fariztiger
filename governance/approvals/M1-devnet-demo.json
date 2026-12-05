@@ -1,0 +1,10 @@
+{
+  "milestone": "M1-devnet-demo",
+  "commit": "18e5851fd1b8514a9f40ffe5a0c6aa3c4b8537e6",
+  "scope": "vercel-prod",
+  "approved_by": "bitfarmnetwork",
+  "approved_at_utc": "2026-12-05T02:57:24Z",
+  "recorded_by": "agent (Arena Agent Mode) on behalf of the owner",
+  "approval_channel": "Explicit owner chat directive: 'HUMAN APPROVAL & DIRECTIVE: TRAY 3 — FIX VERCEL CONFIG & DEPLOY bitfarmnetwork/fariztiger TO PRODUCTION'. The owner authorized the agent to write this record and complete Gate 4.",
+  "notes": "The approved commit is the Vercel config fix. This record is added in the commit that follows it and changes no runtime code. Known gate gap: Gate 2 anchor/cargo steps could not run in the agent sandbox, which has no Rust toolchain. vitest passed 145/145."
+}
