@@ -1,4 +1,5 @@
 import { createSolanaRpc } from "@solana/kit";
+import { resolveRpc } from "./rpc-endpoints";
 import { findMandatePda } from "../../../../packages/sdk/lib/pdas";
 import {
   getGuardMandateDecoder,
@@ -8,19 +9,23 @@ import { AEGIS_GUARD_PROGRAM_ADDRESS } from "../../../../packages/sdk/lib/config
 import type { GuardMandate } from "../../../../packages/sdk/lib/types";
 export const json = (data: unknown, status = 200) =>
   Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
-export function rpcUrl(): string {
-  const url = process.env.NEXT_PUBLIC_SOLANA_RPC_URL;
-  if (!url) throw new Error("Setup required: NEXT_PUBLIC_SOLANA_RPC_URL");
+function assertDevnetSetup(): void {
+  if (!process.env.NEXT_PUBLIC_SOLANA_RPC_URL)
+    throw new Error("Setup required: NEXT_PUBLIC_SOLANA_RPC_URL");
   if (process.env.NEXT_PUBLIC_CLUSTER !== "devnet")
     throw new Error("Setup required: NEXT_PUBLIC_CLUSTER=devnet");
   if (process.env.NEXT_PUBLIC_PROGRAM_ID !== AEGIS_GUARD_PROGRAM_ADDRESS)
     throw new Error(
       "Setup required: NEXT_PUBLIC_PROGRAM_ID must match authoritative SDK",
     );
-  return url;
+}
+/** Devnet RPC for server routes: a genesis-verified private endpoint, else the public one. */
+export async function rpcUrl(): Promise<string> {
+  assertDevnetSetup();
+  return (await resolveRpc("devnet")).url;
 }
 export async function readMandate(): Promise<GuardMandate> {
-  const rpc = createSolanaRpc(rpcUrl());
+  const rpc = createSolanaRpc(await rpcUrl());
   const [mandateAddress] = await findMandatePda();
   const response = await rpc
     .getAccountInfo(mandateAddress, {

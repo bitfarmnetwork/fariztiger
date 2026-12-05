@@ -1,6 +1,7 @@
 import { address, createSolanaRpc } from "@solana/kit";
 import { oracleStatus, type Feed, type OraclePolicy } from "./oracle";
 import { readMandate } from "./server";
+import { resolveRpc } from "./rpc-endpoints";
 async function loadOraclePolicy(): Promise<OraclePolicy> {
   const mandate = await readMandate();
   return {
@@ -73,7 +74,8 @@ async function readSnapshot() {
   const policy: OraclePolicy = await loadOraclePolicy();
   if (policy.feedId !== PRICE_ACCOUNTS[0].id)
     throw new Error("Mandate SOL feed does not match supplied Mainnet account");
-  const rpc = createSolanaRpc("https://api.mainnet-beta.solana.com");
+  const mainnet = await resolveRpc("mainnet");
+  const rpc = createSolanaRpc(mainnet.url);
   const result = await rpc
     .getMultipleAccounts(
       PRICE_ACCOUNTS.map((item) => address(item.account)),
@@ -118,7 +120,10 @@ async function readSnapshot() {
   return {
     source: "Pyth on-chain · Solana Mainnet",
     sourceUrl: "https://pyth.network",
-    transport: "Mainnet getMultipleAccounts",
+    transport:
+      mainnet.source === "private"
+        ? "Mainnet getMultipleAccounts · private RPC"
+        : "Mainnet getMultipleAccounts · public RPC",
     feeds,
     policy,
     status,

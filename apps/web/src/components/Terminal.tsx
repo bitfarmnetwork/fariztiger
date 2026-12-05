@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { useClient } from "@solana/react";
 import { isAddress, createSolanaRpc } from "@solana/kit";
+import { browserRpcUrl } from "../lib/browser-rpc";
 import {
   useWallets,
   useWalletStatus,
@@ -462,7 +463,7 @@ export function Terminal() {
     }
     setPositionState("Loading owner-filtered program accounts…");
     try {
-      const rpc = createSolanaRpc(process.env.NEXT_PUBLIC_SOLANA_RPC_URL!);
+      const rpc = createSolanaRpc(browserRpcUrl());
       const accounts = await rpc
         .getProgramAccounts(AEGIS_GUARD_PROGRAM_ADDRESS, {
           encoding: "base64",
