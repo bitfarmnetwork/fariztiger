@@ -6,9 +6,10 @@
 // this app actually calls are allowed, getProgramAccounts is limited to the Aegis program,
 // batches are refused, bodies are size-capped and each IP is rate-limited per instance.
 //
-// GET returns which kind of endpoint each cluster uses ("private" | "public") without URLs.
+// GET returns which kind of endpoint each cluster uses ("private" | "public") and, per env var,
+// the detected cluster or failure reason (e.g. http_401, timeout). Never URLs or keys.
 import { AEGIS_GUARD_PROGRAM_ADDRESS } from "../../../../../packages/sdk/lib/config/addresses";
-import { resolveRpc } from "../../../src/lib/rpc-endpoints";
+import { resolveRpc, rpcDiagnostics } from "../../../src/lib/rpc-endpoints";
 
 export const dynamic = "force-dynamic";
 
@@ -52,12 +53,14 @@ function limited(ip: string): boolean {
 }
 
 export async function GET() {
-  const [mainnet, devnet] = await Promise.all([
+  const [mainnet, devnet, endpoints] = await Promise.all([
     resolveRpc("mainnet"),
     resolveRpc("devnet"),
+    rpcDiagnostics(),
   ]);
+  // endpoints: env var name -> detected cluster or failure reason. Never URLs or keys.
   return Response.json(
-    { mainnet: mainnet.source, devnet: devnet.source },
+    { mainnet: mainnet.source, devnet: devnet.source, endpoints },
     { headers: noStore },
   );
 }

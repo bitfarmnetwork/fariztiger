@@ -12,6 +12,7 @@ import { AEGIS_GUARD_PROGRAM_ADDRESS } from "../packages/sdk/lib/config/addresse
 const MAINNET_URL = "https://mainnet.example-rpc.test/?api-key=SECRET_MAIN";
 const DEVNET_URL = "https://devnet.example-rpc.test/?api-key=SECRET_DEV";
 const BROKEN_URL = "https://broken.example-rpc.test/?api-key=SECRET_BROKEN";
+const UNAUTHORIZED_URL = "https://devnet.example-rpc.test/?api-key=SECRET_BADKEY";
 const upstreamCalls: Array<{ url: string; method: string }> = [];
 
 function fakeFetch() {
@@ -23,6 +24,8 @@ function fakeFetch() {
     };
     upstreamCalls.push({ url, method: body.method });
     if (url === BROKEN_URL) throw new Error(`connect ECONNREFUSED ${url}`);
+    if (url === UNAUTHORIZED_URL)
+      return new Response("Unauthorized", { status: 401 });
     const genesis =
       url === MAINNET_URL || url === PUBLIC_RPC.mainnet
         ? GENESIS_HASH.mainnet
@@ -91,7 +94,11 @@ test("relay: status hides URLs; disallowed methods, batches and foreign gPA are 
   process.env.H_RPC_URL = DEVNET_URL;
   const { GET, POST } = await import("../apps/web/app/api/rpc/route");
   const status = await (await GET()).text();
-  expect(JSON.parse(status)).toEqual({ mainnet: "public", devnet: "private" });
+  expect(JSON.parse(status)).toEqual({
+    mainnet: "public",
+    devnet: "private",
+    endpoints: { H_RPC_URL: "devnet" },
+  });
   expect(status).not.toContain("SECRET");
 
   const post = (body: unknown) =>
@@ -127,4 +134,24 @@ test("relay: upstream failure never leaks the private URL", async () => {
   );
   expect(response.status).toBe(502);
   expect(await response.text()).not.toContain("SECRET");
+});
+
+test("diagnostics explain rejected values without exposing them", async () => {
+  process.env.SOLANA_DEVNET_RPC_URL = `[${DEVNET_URL}](${MAINNET_URL})`; // pasted markdown link
+  process.env.H_Gatekeeper_RPC_URL = UNAUTHORIZED_URL;
+  process.env.H_RPC_URL = ` "${MAINNET_URL}" `; // stray quotes/whitespace are tolerated
+  process.env.H_Secure_RPC_URL = MAINNET_URL; // same URL as H_RPC_URL
+  const { GET } = await import("../apps/web/app/api/rpc/route");
+  const text = await (await GET()).text();
+  expect(text).not.toContain("SECRET");
+  expect(JSON.parse(text)).toEqual({
+    mainnet: "private",
+    devnet: "public",
+    endpoints: {
+      SOLANA_DEVNET_RPC_URL: "invalid_format",
+      H_Gatekeeper_RPC_URL: "http_401",
+      H_RPC_URL: "mainnet",
+      H_Secure_RPC_URL: "duplicate_of_H_RPC_URL",
+    },
+  });
 });
