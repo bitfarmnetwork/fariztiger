@@ -155,3 +155,18 @@ test("diagnostics explain rejected values without exposing them", async () => {
     },
   });
 });
+
+test("genesis hashes match the Solana SDK cluster constants (32-byte base58)", () => {
+  // solana-sdk genesis_config.rs ClusterType::get_genesis_hash
+  expect(GENESIS_HASH).toEqual({
+    mainnet: "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+    devnet: "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+  });
+  const ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  for (const hash of Object.values(GENESIS_HASH)) {
+    let value = 0n;
+    for (const char of hash) value = value * 58n + BigInt(ALPHABET.indexOf(char));
+    expect(value.toString(16).length).toBeGreaterThan(56); // ~32 bytes, not truncated
+    expect(value < 1n << 256n).toBe(true);
+  }
+});

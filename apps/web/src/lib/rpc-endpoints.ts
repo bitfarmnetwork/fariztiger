@@ -10,9 +10,10 @@ import { createSolanaRpc } from "@solana/kit";
 export type Cluster = "mainnet" | "devnet";
 export type RpcSource = "private" | "public";
 
+// Known genesis hashes, from the Solana SDK (genesis_config.rs, ClusterType::get_genesis_hash).
 export const GENESIS_HASH: Record<Cluster, string> = {
   mainnet: "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
-  devnet: "EtWTRABZaYq6iMfeYKouRu166VRtcHNXCjhyctqtEmyG",
+  devnet: "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
 };
 
 export const PUBLIC_RPC: Record<Cluster, string> = {
