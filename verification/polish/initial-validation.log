@@ -1,0 +1,260 @@
+
+> aegis-terminal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> aegis-terminal@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user/aegis[39m
+
+ [31m❯[39m tests/terminal.test.tsx [2m([22m[2m6 tests[22m[2m | [22m[31m1 failed[39m[2m)[22m[33m 822[2mms[22m[39m
+   [32m✓[39m unknown oracle and disconnected owner cannot expose an enabled execution control[32m 216[2mms[22m[39m
+[31m   [31m×[31m ticket recalculates an explicit scenario and re-arms acknowledgement after side change[39m[32m 213[2mms[22m[39m
+   [32m✓[39m binary ticket computes full premium exposure while wallet is disconnected[32m 113[2mms[22m[39m
+   [32m✓[39m one-click replay uses the real receipts endpoint and honestly renders pending[32m 104[2mms[22m[39m
+   [32m✓[39m replay displays all 26 genuine signatures, including expected refusals, without enabling wallet actions[32m 114[2mms[22m[39m
+   [32m✓[39m clay theme toggle changes surfaces without changing safety controls[32m 62[2mms[22m[39m
+ [32m✓[39m tests/program-parity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 396[2mms[22m[39m
+ [32m✓[39m tests/protocol-actions.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 175[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m tests/protection-chart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 164[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m tests/receipts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/pyth-accounts.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/token-icons.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m tests/binary.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/terminal.test.tsx[2m > [22mticket recalculates an explicit scenario and re-arms acknowledgement after side change
+[31m[1mTestingLibraryElementError[22m[39m: Found multiple elements with the text: $110.00
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<b>[39m
+  [0m$110.00[0m
+[36m</b>[39m
+
+Ignored nodes: comments, script, style
+[36m<dd>[39m
+  [0m$110.00[0m
+[36m</dd>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"terminal-shell"[39m
+      [33mdata-theme[39m=[32m"twilight"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"topbar"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33maria-label[39m=[32m"AEGIS-PERP home"[39m
+          [33mclass[39m=[32m"brand"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"brand-mark"[39m
+          [36m>[39m
+            [0mΛ[0m
+          [36m</span>[39m
+          [36m<span>[39m
+            [0mAEGIS[0m
+            [36m<span[39m
+              [33mclass[39m=[32m"brand-perp"[39m
+            [36m>[39m
+              [0m / PERP[0m
+            [36m</span>[39m
+            [36m<small>[39m
+              [0mRISK BEFORE REWARD[0m
+            [36m</small>[39m
+          [36m</span>[39m
+        [36m</a>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Main navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"nav-active"[39m
+            [33mhref[39m=[32m"#terminal"[39m
+          [36m>[39m
+            [0mTerminal[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#stress"[39m
+          [36m>[39m
+            [0mStress lab[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"#records"[39m
+          [36m>[39m
+            [0mAudit trail ↗[0m
+          [36m</a>[39m
+        [36m</nav>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"top-actions"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Toggle clay theme"[39m
+            [33mclass[39m=[32m"theme-toggle"[39m
+          [36m>[39m
+            [0m☼ Studio[0m
+          [36m</button>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"badge devnet"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"dot"[39m
+            [36m/>[39m
+            [0m DEVNET[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"danger-outline"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mid[39m=[32m"global-halt"[39m
+            [33mtitle[39m=[32m"Permanent authority revocation. Alt + Shift + H. No user funds are moved."[39m
+          [36m>[39m
+            [0m◼ Global Halt[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mdisabled[39m=[32m""[39m
+          [36m>[39m
+            [0mDiscovering wallets…[0m
+          [36m</button>[39m
+        [36m</div>[39m
+      [36m</header>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"oracle-banner bad"[39m
+        [33mrole[39m=[32m"alert"[39m
+      [36m>[39m
+        [36m<b>[39m
+          [0m⚠ [0m
+          [0mSTALE_ORACLE_REFUSED[0m
+        [36m</b>[39m
+        [36m<span>[39m
+          [0mHermes unavailable[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<main[39m
+        [33mid[39m=[32m"terminal"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"console-title"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"eyebrow"[39m
+            [36m>[39m
+              [0mYOUR EDGE. YOUR BOUNDARIES.[0m
+            [36m</span>[39m
+            [36m<h1>[39m
+              [0mProtection console[0m
+              [36m<span>[39m
+                [0m / 01[0m
+              [36m</span>[39m
+            [36m</h1>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"replay"[39m
+          [36m>[39m
+            [0m◈[0m
+            [0m [0m
+            [0m26 Devnet receipts · verify[0m
+            [36m<span>[39m
+              [0mVerified Devnet Replay · READ ONLY ↗[0m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"market-strip"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"market selected"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-label[39m=[32m"SOL token"[39m
+              [33mclass[39m=[32m"token-icon"[39m
+              [33mdata-source[39m=[32m"/tokens/sol.svg"[39m
+              [33mrole[39m=[32m"img"[39m
+              [33mstyle[39m=[32m"width: 36px; height: 36px;"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33mheight[39m=[32m"32"[39m
+                [33mviewBox[39m=[32m"0 0 32 32"[39m
+                [33mwidth[39m=[32m"32"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<defs>[39m
+                  [36m<lineargradient[39m
+                    [33mgradientUnits[39m=[32m"userSpaceOnUse"[39m
+                    [33mid[39m=[32m"sol-_r_7_"[39m
+                    [33mx1[39m=[32m"6"[39m
+                    [33mx2[39m=[32m"26"[39m
+                    [33my1[39m=[32m"26"[39m
+                    [33my2[39m=[32m"6"[39m
+                  [36m>[39m
+                    [36m<stop[39m
+                      [33mstop-color[39m=[32m"#9945ff"[39m
+                    [36m/>[39m
+                    [36m<stop[39m
+                      [33moffset[39m=[32m".5"[39m
+                      [33mstop-color[39m=[32m"#7d7bff"[39m
+                    [36m/>[39m
+                    [36m<stop[39m
+                      [33moffset[39m=[32m"1"[39m
+                      [33mstop-color[39m=[32m"#14f195"[39m
+                    [36m/>[39m
+                  [36m</lineargradient>[39m
+                [36m</defs>[39m
+                [36m<g[39m
+                  [33mfill[39m=[32m"none"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"16"[39m
+                    [33mcy[39m=[32m"16"[39m
+                    [33mfill[39m=[32m"#111522"[39m
+                    [33mr[39m=[32m"16"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9.925 19.687a.59.59 0 01.415-.17h14.366a.29.29 0 01.207.497l-2.838 2.815a.59.59 0 01-.415.171H7.294a.291.291 0 01-.207-.498l2.838-2.815zm0-10.517A.59.59 0 0110.34 9h14.366c.261 0 .392.314.207.498l-2.838 2.815a.59.59 0 01-.415.17H7.294a.291.291 0 01-.207-.497L9.925 9.17zm12.15 5.225a.59.59 0 00-.415-.17H7.294a.291.291 0 00-.207.498l2.838 2.815c.11.109.26.17.415.17h14.366a.291.291 0 00.207-.498l-2.838-2.815z"[39m
+                    [33mfill[39m=[32m"url(#sol-_r_7_)"[39m
+                  [36m/>[39m
+                [36m</g>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [36m<b>[39m
+             ...
+[90m [2m❯[22m Object.getElementError node_modules/@testing-library/dom/dist/config.js:[2m37:19[22m[39m
+[90m [2m❯[22m getElementError node_modules/@testing-library/dom/dist/query-helpers.js:[2m20:35[22m[39m
+[90m [2m❯[22m getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:[2m23:10[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m55:13[22m[39m
+[90m [2m❯[22m node_modules/@testing-library/dom/dist/query-helpers.js:[2m95:19[22m[39m
+[36m [2m❯[22m tests/terminal.test.tsx:[2m93:17[22m[39m
+    [90m 91|[39m   fireEvent[33m.[39m[34mclick[39m(screen[33m.[39m[34mgetByRole[39m([32m"button"[39m[33m,[39m { name[33m:[39m [36m/Short Perp/[39m }))[33m;[39m
+    [90m 92|[39m   [35mawait[39m [34mwaitFor[39m(() [33m=>[39m [34mexpect[39m(acknowledgement[33m.[39mchecked)[33m.[39m[34mtoBe[39m([35mfalse[39m))[33m;[39m
+    [90m 93|[39m   [34mexpect[39m(screen[33m.[39m[34mgetByText[39m([32m"$110.00"[39m))[33m.[39m[34mtoBeTruthy[39m()[33m;[39m
+    [90m   |[39m                 [31m^[39m
+    [90m 94|[39m })[33m;[39m
+    [90m 95|[39m test("binary ticket computes full premium exposure while wallet is dis…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m11 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m77 passed[39m[22m[90m (78)[39m
+[2m   Start at [22m 21:49:43
+[2m   Duration [22m 7.44s[2m (environment 43%, tests 31%, import 18%, transform 7%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 12 times[39m[2m · 2.68s total, 43% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+

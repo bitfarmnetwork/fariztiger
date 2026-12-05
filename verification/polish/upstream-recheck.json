@@ -1,0 +1,25 @@
+{
+  "checkedAtUtc": "2026-12-04T21:55:11.607328+00:00",
+  "protocolVersion": "1.0.1",
+  "inputs": [
+    {
+      "file": "/home/user/v101/protocol.tar.gz",
+      "dropboxContentHash": "34dcbb7e59376e59fe36347dadbbd009ce2454a30a623bad8838e734e17ea960",
+      "currentRemoteRevision": "01661d5478ec787000000034f5358f1",
+      "matchesRemoteMetadata": true
+    },
+    {
+      "file": "governance/api-contract.json",
+      "dropboxContentHash": "28811e76faa2a1f97befc9cf8628c3ee9612a73978672b213a5d500c6304a4d8",
+      "currentRemoteRevision": "01661d5479a80e9000000034f5358f1",
+      "matchesRemoteMetadata": true
+    },
+    {
+      "file": "apps/web/public/devnet-receipts.json",
+      "dropboxContentHash": "4a7ca40b040e99155b338dce123e367ce3cbc9202fec82f7e089f594a4b58572",
+      "currentRemoteRevision": "01661d547856f84000000034f5358f1",
+      "matchesRemoteMetadata": true
+    }
+  ],
+  "note": "Previously downloaded and verified inputs reused because all three remote content hashes remain identical."
+}

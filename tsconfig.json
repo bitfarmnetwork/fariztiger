@@ -20,7 +20,8 @@
   },
   "include": [
     "packages/sdk/src/**/*.ts",
-    "tests/**/*.ts",
+    "tests/unit/**/*.ts",
+    "tests/integration/**/*.ts",
     "scripts/**/*.ts"
   ],
   "exclude": [

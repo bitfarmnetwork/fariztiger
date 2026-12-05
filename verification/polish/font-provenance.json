@@ -1,0 +1,23 @@
+{
+  "fonts": [
+    {
+      "family": "Space Grotesk",
+      "role": "geometric display, body and control labels",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf",
+      "license": "SIL OFL 1.1 (bundled)"
+    },
+    {
+      "family": "JetBrains Mono",
+      "role": "prices, amounts, PnL, decoded data, addresses and signatures; tabular lining numerals",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+      "license": "SIL OFL 1.1 (bundled)"
+    }
+  ],
+  "sha256": {
+    "JetBrains-Mono-OFL.txt": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d",
+    "Space-Grotesk-OFL.txt": "564ce565c371c5e5bbf286006565a7c9aa55a9f56e7ca58d56e05d649dd61a72",
+    "space-grotesk-variable.ttf": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+    "jetbrains-mono-variable.ttf": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+  },
+  "delivery": "Self-hosted local assets, font-display:swap, preloaded; no runtime CDN dependency"
+}

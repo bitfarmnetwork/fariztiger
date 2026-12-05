@@ -1,0 +1,38 @@
+{
+  "generatedAtUtc": "2026-12-04T20:35:15.866182+00:00",
+  "inputs": [
+    {
+      "path": "skills/SKILL_TERMINAL_UX.md",
+      "sha256": "d9be0fd36dd8b4367f94a2393058b3986333027cf95ef58e4df98d0555cde07a",
+      "bytes": 10905
+    },
+    {
+      "path": "governance/api-contract.json",
+      "sha256": "02391fecea5078fc848fe65a714f764db96e1b7f88bf769ad903c0bed2cc6734",
+      "bytes": 30646
+    },
+    {
+      "path": "apps/web/public/devnet-receipts.json",
+      "sha256": "650efb6357c5cf29e7706ea10e75b752dba805c15ddd783260c8af5fa6080a10",
+      "bytes": 21701
+    },
+    {
+      "path": "protocol/idl/aegis_guard.json",
+      "sha256": "b46ee74a9126537b644eb32fb5fce98c550a4dc4a09cf400e77acdc1fa702141",
+      "bytes": 31551
+    },
+    {
+      "path": "verification/program/aegis_guard.so",
+      "sha256": "5c707d3a020dafaca2766f563ddb9f93427d58d460909b8c6e4aa8a5a3e00d17",
+      "bytes": 209160
+    }
+  ],
+  "upstreamArchive": {
+    "name": "aegis-protocol-tray1-complete-20261204.tar.gz",
+    "sha256": "f66517264e3502f00c1ca56c8c147d47551c83727e8faccf08ce914d4f2ec594",
+    "dropboxContentHash": "a16c15132b3ac85be9a6f62e78230bd84a1838c3ad39edbf4c730aa26be9ffbf"
+  },
+  "sdkSourceByteIdenticalToCompletedArchive": true,
+  "upstreamProgramKeypairExcluded": true,
+  "deploymentProgramDataHashIndependentlyChecked": false
+}

@@ -1,71 +1,50 @@
-// Node 20 lacks Map.groupBy / Object.groupBy; vitest 5's failure reporter
-// calls them. Polyfill here — this config module loads in the main thread
-// before any reporter runs.
-type GroupByFn<T> = (items: Iterable<T>, keyFn: (item: T) => PropertyKey) => Map<PropertyKey, T[]>;
-
-function polyfillGroupBy(): void {
-  const mapGroupBy = Map.groupBy as unknown as GroupByFn<unknown> | undefined;
-  if (typeof mapGroupBy !== "function") {
-    Object.defineProperty(Map, "groupBy", {
-      configurable: true,
-      writable: true,
-      value: function groupBy<T>(
-        items: Iterable<T>,
-        keyFn: (item: T) => PropertyKey,
-      ): Map<PropertyKey, T[]> {
-        const map = new Map<PropertyKey, T[]>();
-        for (const item of items) {
-          const key = keyFn(item);
-          const group = map.get(key);
-          if (group === undefined) {
-            map.set(key, [item]);
-          } else {
-            group.push(item);
-          }
-        }
-        return map;
-      },
-    });
-  }
-  if (typeof (Object as { groupBy?: unknown }).groupBy !== "function") {
-    Object.defineProperty(Object, "groupBy", {
-      configurable: true,
-      writable: true,
-      value: function groupBy<T>(
-        items: Iterable<T>,
-        keyFn: (item: T) => PropertyKey,
-      ): { yes: T[]; no: T[] } & Record<string, T[]> {
-        // Minimal shape used by vitest: groups keyed by the callback result.
-        const result: Record<string, T[]> & { yes: T[]; no: T[] } = {
-          yes: [],
-          no: [],
-        };
-        for (const item of items) {
-          const key = String(keyFn(item));
-          const group = result[key];
-          if (group === undefined) {
-            result[key] = [item];
-          } else {
-            group.push(item);
-          }
-        }
-        return result;
-      },
-    });
-  }
-}
-
-polyfillGroupBy();
+// Node >= 22.12 (package.json engines) ships Map.groupBy/Object.groupBy natively,
+// so the Node 20 polyfill Tray 1 carried is no longer needed.
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 import { defineConfig } from "vitest/config";
 
+const ROOT = import.meta.dirname;
+// LiteSVM loads a real SBF binary. Prefer a fresh `anchor build` output (Gate 2
+// builds it first); otherwise fall back to the committed release artifact, whose
+// SHA-256 is pinned to tray1.complete.json by tests/unit/release-artifacts.test.ts.
+const FRESH_SO = join(ROOT, "target/deploy/aegis_guard.so");
+const RELEASE_SO = join(ROOT, "verification/program/aegis_guard.so");
+const PROGRAM_SO = process.env["AEGIS_PROGRAM_SO"] ?? (existsSync(FRESH_SO) ? FRESH_SO : RELEASE_SO);
+
+/**
+ * Unified, hermetic suite (Gate 2). Two projects:
+ *  - protocol: Tray 1 SDK/program tests (node, LiteSVM)
+ *  - web:      Tray 2 terminal tests (jsdom, LiteSVM parity)
+ * The Devnet integration suite needs network + the deployer key and rewrites
+ * 01_TRAY1_PROTOCOL/devnet-receipts.json, so it lives in
+ * vitest.integration.config.ts (`npm run test:integration`).
+ */
 export default defineConfig({
   test: {
-    include: ["tests/**/*.test.ts"],
-    // Real transaction tests can take a while (LiteSVM setup, devnet RPC).
-    testTimeout: 120_000,
-    hookTimeout: 180_000,
-    // Devnet integration tests talk to the network; keep them serial.
-    fileParallelism: false,
+    projects: [
+      {
+        test: {
+          name: "protocol",
+          environment: "node",
+          include: ["tests/unit/**/*.test.ts"],
+          env: { AEGIS_PROGRAM_SO: PROGRAM_SO },
+          testTimeout: 120_000,
+          hookTimeout: 180_000,
+        },
+      },
+      {
+        // Root tsconfig.json is the Tray 1 (NodeNext, no JSX) project, so tell the
+        // transformer explicitly that Tray 2 tests use the automatic JSX runtime.
+        esbuild: { jsx: "automatic" },
+        test: {
+          name: "web",
+          environment: "jsdom",
+          include: ["tests/*.test.{ts,tsx}"],
+          restoreMocks: true,
+        },
+      },
+    ],
   },
 });

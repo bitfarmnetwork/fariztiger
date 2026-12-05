@@ -1,0 +1,4 @@
+
+> aegis-terminal@0.1.0 sdk:build
+> tsc -p packages/sdk/tsconfig.build.json
+

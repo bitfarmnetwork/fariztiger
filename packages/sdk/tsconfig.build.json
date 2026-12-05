@@ -1,0 +1,1 @@
+{"extends":"../../tsconfig.web.json","compilerOptions":{"noEmit":false,"declaration":true,"outDir":"lib","rootDir":"src","module":"NodeNext","moduleResolution":"NodeNext","isolatedModules":true},"include":["src/**/*.ts"],"exclude":["node_modules","lib"]}

@@ -1,0 +1,44 @@
+
+> aegis-terminal@0.1.0 prebuild
+> npm run sdk:build
+
+
+> aegis-terminal@0.1.0 sdk:build
+> tsc -p packages/sdk/tsconfig.build.json
+
+
+> aegis-terminal@0.1.0 build
+> next build apps/web
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.production
+✓ Running next.config.ts took 30ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 764ms
+  Running TypeScript ...
+  Finished TypeScript in 3.8s ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/4) ...
+  Generating static pages using 2 workers (1/4) 
+  Generating static pages using 2 workers (2/4) 
+  Generating static pages using 2 workers (3/4) 
+✓ Generating static pages using 2 workers (4/4) in 177ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/binary
+├ ƒ /api/pyth
+├ ƒ /api/pyth/stream
+├ ƒ /api/receipts
+├ ƒ /api/state
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

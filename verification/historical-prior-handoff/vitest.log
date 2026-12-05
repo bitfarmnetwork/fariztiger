@@ -1,0 +1,55 @@
+
+> aegis-terminal@0.1.0 test
+> vitest run --reporter=verbose
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user/aegis[39m
+
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mparses and formats exact quote units without floating-point money[32m 20[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mrejects excess precision, negative and exponent amounts[32m 1[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mcalculates all loss components with conservative rounding[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mshort-side guard and liquidation are above entry[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mfractional quote-unit fees round up instead of understating the bound[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22minvalid size and out-of-range bounds are refused[32m 1[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mu64 overflow follows SDK checked math[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mPyth normalization mirrors authoritative SDK[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22mbinary max loss includes all paid premium plus fees, no invented payout[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mfixed-point ticket math[2m > [22minvalid binary prices/amounts fail closed[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mshock engine and SDK parity[2m > [22muses the SDK stop > hedge > none decision and exact integer loss[32m 1[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mshock engine and SDK parity[2m > [22munprotected and guard losses are monotonic over all 101 adverse shock steps for both sides[32m 4[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mshock engine and SDK parity[2m > [22mliquidation boundary is inclusive and directionally consistent[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mshock engine and SDK parity[2m > [22mproperty: adverse bps floor matches exact integer formula across positive prices[32m 6[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mshock engine and SDK parity[2m > [22mhedge record is not a bought binary payout[32m 0[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts[2m > [22mshock engine and SDK parity[2m > [22mshocks outside supported slider range refuse[32m 0[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22minitial unknown, missing data/policy, and disconnected all refuse[32m 2[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mfreshness inclusive boundary matches contract and expires one second later[32m 0[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mwide confidence is refused with exact on-chain floor arithmetic[32m 0[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mwrong feed, future timestamp, non-positive price and invalid integers refuse[32m 0[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mstale configuration cannot authorize a fresh feed[32m 0[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mbanner renders initial disabled unknown state[32m 47[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mbanner watchdog re-arms when updates stop, without a network event[32m 14[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mfail-closed oracle[2m > [22mwide banner is distinct from freshness failure[32m 5[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mwallet v1 gate[2m > [22mv0-only or unknown wallet has actionable error[32m 0[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx[2m > [22mwallet v1 gate[2m > [22mv1 capability explicitly enables the version gate[32m 0[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts[2m > [22mSDK-backed emergency and open builders[2m > [22mGlobal Halt builds exactly the generated kill instruction, not a close or open[32m 10[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts[2m > [22mSDK-backed emergency and open builders[2m > [22mmissing emergency-close capability refuses rather than fabricating an instruction[32m 1[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts[2m > [22mSDK-backed emergency and open builders[2m > [22mopen builder preserves exact side, raw quote size, scaled entry and stop; derives next PDA[32m 5[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts[2m > [22mSDK-backed emergency and open builders[2m > [22maccount-space expression matches every Rust PositionHedge field, including max Option payloads[32m 0[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts[2m > [22mreceipt trust boundary[2m > [22mpending with no signatures is valid but not invented proof[32m 0[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts[2m > [22mreceipt trust boundary[2m > [22mwrong cluster, wrong program and malformed signatures are rejected[32m 1[2mms[22m[39m
+ [32m✓[39m tests/terminal.test.tsx[2m > [22munknown oracle and missing emergency instruction cannot expose an enabled execution control[32m 201[2mms[22m[39m
+ [32m✓[39m tests/terminal.test.tsx[2m > [22mticket recalculates an explicit scenario and re-arms acknowledgement after side change[32m 114[2mms[22m[39m
+ [32m✓[39m tests/terminal.test.tsx[2m > [22mbinary ticket computes full premium exposure while purchase execution remains unavailable[32m 97[2mms[22m[39m
+ [32m✓[39m tests/terminal.test.tsx[2m > [22mone-click replay uses the real receipts endpoint and honestly renders pending[32m 76[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx[2m > [22minteractive presets recalculate liquidation and preserve SDK guard record semantics[32m 116[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx[2m > [22mmissing data shows designed empty state, not a fabricated price[32m 10[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx[2m > [22mexplicit user-entered hypothetical trigger works even when on-chain policy is unavailable[32m 15[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m39 passed[39m[22m[90m (39)[39m
+[2m   Start at [22m 20:12:19
+[2m   Duration [22m 3.69s[2m (environment 49%, tests 24%, import 14%, transform 12%, worker 1%)[22m
+
+[2m    Isolate [22m [33m5 workers spawned[39m[2m · ~404ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~1.62s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

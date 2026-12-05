@@ -1,0 +1,9 @@
+
+> aegis-terminal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> aegis-terminal@0.1.0 integrity
+> node scripts/integrity.mjs
+
+Local integrity scan passed: no disabled tests or runtime test-data imports. This is not Tray 3's unavailable vercel-gate.mjs.

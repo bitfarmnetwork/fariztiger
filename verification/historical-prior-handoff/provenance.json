@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    {
+      "path": "skills/SKILL_TERMINAL_UX.md",
+      "sha256": "d9be0fd36dd8b4367f94a2393058b3986333027cf95ef58e4df98d0555cde07a"
+    },
+    {
+      "path": "governance/api-contract.json",
+      "sha256": "02391fecea5078fc848fe65a714f764db96e1b7f88bf769ad903c0bed2cc6734"
+    },
+    {
+      "path": "../google_drive/aegis-protocol-backup-20261204.tar.gz",
+      "sha256": "e9897f51bfb6ed42e382b6d44098fdf3b7374f3b77f4b7ce78bd0bfa06e08694"
+    }
+  ],
+  "sdkSourceUnchanged": true
+}

@@ -1,0 +1,12 @@
+{
+  "method": "Manual Chromium inspection through browser tool and DevTools device emulation",
+  "route": "/",
+  "checks": [
+    {"width":1440,"scrollWidth":1440,"horizontalOverflow":false,"buttonHeightsBelow44":[],"measurement":"Browser console, after segmented control size fix"},
+    {"width":375,"scrollWidth":375,"horizontalOverflow":false,"measurement":"Browser console; initially found two 38px segmented controls, subsequently enlarged to 44px"}
+  ],
+  "hydration": "WalletReadyGate readiness caused server/client text mismatch; fixed using stable hydration boundary; subsequent development reload showed only expected 503 resource errors",
+  "screenshotsArchived":false,
+  "playwrightExecuted":false,
+  "screenshotSuite":"tests/browser/terminal.spec.ts"
+}

@@ -1,0 +1,1 @@
+{"source":"Pyth Hermes","feeds":[],"policy":null,"status":"STALE_ORACLE_REFUSED","error":"Setup required: PYTH_HERMES_ACCESS_TOKEN (Hermes latest-price endpoint returned HTTP 401)","setupError":"Setup required: NEXT_PUBLIC_SOLANA_RPC_URL"}

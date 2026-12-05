@@ -10,9 +10,9 @@
  *                                                      # Gates 0–4, then `vercel deploy --prod`
  *
  * Gate 0  Integrity : no placeholder / skipped / focused tests; no fixtures imported by runtime code
- * Gate 1  Types     : tsc --noEmit
+ * Gate 1  Types     : tsc --noEmit for tsconfig.json (protocol) and tsconfig.web.json (terminal)
  * Gate 2  Tests     : vitest run (>0 tests, 0 failed/skipped) + anchor build + cargo test (LiteSVM/Mollusk)
- * Gate 3  Build     : next build
+ * Gate 3  Build     : next build apps/web
  * Gate 4  Approval  : committed governance/approvals/<milestone>.json for HEAD + interactive TTY confirmation
  */
 import { spawnSync } from "node:child_process";
@@ -28,7 +28,11 @@ const LOG_TAIL_LINES = 40;
 const SKIPPED_DIRECTORIES = new Set([
   ".git", "node_modules", "target", ".next", "dist", "build", "out", "coverage", ".gate", ".anchor", ".vercel",
 ]);
-const RUNTIME_DIRECTORIES = ["app", "src", "components", "lib", "pages"];
+const RUNTIME_DIRECTORIES = [
+  "app", "src", "components", "lib", "pages",
+  // unified monorepo runtime code (Tray 2 terminal + Tray 1 SDK)
+  join("apps", "web", "app"), join("apps", "web", "src"), join("packages", "sdk", "src"),
+];
 const MILESTONE_NAME_PATTERN = /^[A-Za-z0-9._-]+$/;
 const APPROVALS_DIRECTORY = "governance/approvals";
 
@@ -170,10 +174,16 @@ const runIntegrityGate = function () {
 const runTypesGate = function () {
   if (!existsSync(join(ROOT, "tsconfig.json"))) return { passed: false, details: "tsconfig.json not found" };
   if (!isPackageInstalled("typescript")) return { passed: false, details: "typescript not installed locally (run npm ci)" };
-  const result = runCommand("npx", ["--no-install", "tsc", "--noEmit"], { cwd: ROOT });
+  // Unified repo: tsconfig.json = Tray 1 protocol (NodeNext), tsconfig.web.json = Tray 2 terminal (bundler/JSX).
+  const projects = ["tsconfig.json", "tsconfig.web.json"].filter((project) => existsSync(join(ROOT, project)));
+  const failures = [];
+  for (const project of projects) {
+    const result = runCommand("npx", ["--no-install", "tsc", "--noEmit", "-p", project], { cwd: ROOT });
+    if (result.exitCode !== 0) failures.push(`[${project}]\n${getLogTail(result.stdout + result.stderr) || result.spawnError}`);
+  }
   return {
-    passed: result.exitCode === 0,
-    details: result.exitCode === 0 ? "tsc --noEmit: 0 errors" : getLogTail(result.stdout + result.stderr) || result.spawnError,
+    passed: failures.length === 0,
+    details: failures.length === 0 ? `tsc --noEmit: 0 errors (${projects.join(", ")})` : failures.join("\n"),
   };
 };
 
@@ -254,10 +264,12 @@ const runTestsGate = function () {
 
 const runBuildGate = function () {
   if (!isPackageInstalled("next")) return { passed: false, details: "next not installed locally (run npm ci)" };
-  const result = runCommand("npx", ["--no-install", "next", "build"], { cwd: ROOT, env: { NEXT_TELEMETRY_DISABLED: "1" } });
+  // The Next.js app lives in apps/web (npm workspace); fall back to the root for single-app layouts.
+  const appDirectory = existsSync(join(ROOT, "apps", "web", "next.config.ts")) ? join("apps", "web") : ".";
+  const result = runCommand("npx", ["--no-install", "next", "build", appDirectory], { cwd: ROOT, env: { NEXT_TELEMETRY_DISABLED: "1" } });
   return {
     passed: result.exitCode === 0,
-    details: result.exitCode === 0 ? "next build: success" : getLogTail(result.stdout + result.stderr) || result.spawnError,
+    details: result.exitCode === 0 ? `next build ${appDirectory}: success` : getLogTail(result.stdout + result.stderr) || result.spawnError,
   };
 };
 

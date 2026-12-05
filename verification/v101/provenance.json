@@ -1,0 +1,16 @@
+{
+  "generatedAtUtc": "2026-12-04T21:33:21.368365+00:00",
+  "protocolVersion": "1.0.1",
+  "upstreamArchiveSha256": "38b7c9c6023dba0dec47f9c099983ecbd5facec688a3bb8e5dee1d71dbbc319e",
+  "source": "Dropbox /Hackathon_Backup/aegis-protocol-v1.0.1.tar.gz",
+  "publicArtifactsSha256": {
+    "governance/api-contract.json": "27fef3138b03f2a790d9a3704ea43096ba88051bed350bcad1d68487f6293be8",
+    "apps/web/public/devnet-receipts.json": "5016835f4e96225f7b1de24ea72eac9f69c72bd542f71a3b9780af5a575f3050",
+    "protocol/idl/aegis_guard.json": "3c575eca43764db61e43068ab7305463bd02f8ff72b6857a6fce3c91e4d299e8",
+    "verification/program/aegis_guard.so": "99d90efbc37e41d31a2ac61f2b90f5769f1dc314ddc28709b1111cb99407fb6c"
+  },
+  "upstreamSentinelSha256": "fa10ead465f881efd57a4eece31763589c7b842008a92acce534be7addf9b6e3",
+  "devnetOracleCandidateProvenance": "independent Devnet receiver discovery captured in binary-oracle.json; runtime bounded revalidation captured in binary-oracle-bounded.json",
+  "noDeploymentKeypairsCopied": true,
+  "deployedProgramDataHashIndependentlyCompared": false
+}

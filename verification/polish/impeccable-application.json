@@ -1,0 +1,31 @@
+{
+  "requestedCommand": "npx -y skills add pbakaus/impeccable",
+  "initialResult": "Repository cloned; interactive agent selector exited with closed stdin, no completed install claimed",
+  "completedCommand": "npx -y skills add pbakaus/impeccable --yes --agent codex",
+  "installed": true,
+  "path": ".agents/skills/impeccable",
+  "skillVersion": "4.13.1",
+  "skillSha256": "7c06f7835f0aecb31f5a76e80d33db2703679c44e4a93fdf3af6d180f2b7465a",
+  "lock": {
+    "version": 1,
+    "skills": {
+      "impeccable": {
+        "source": "pbakaus/impeccable",
+        "sourceType": "github",
+        "skillPath": ".agents/skills/impeccable/SKILL.md",
+        "computedHash": "8e14beae9e34225e7c45c063495e86af8476248c12a39232ac4ac9133ed0ab23"
+      }
+    }
+  },
+  "referencesReviewed": [
+    "SKILL.md",
+    "reference/polish.md",
+    "reference/typeset.md",
+    "reference/craft-floor.md"
+  ],
+  "application": "Manual polish of existing operate-mode clay-glass console; user typography/radii/materials retained over conflicting third-party aesthetic preferences",
+  "bundledHelperExecutablesRun": false,
+  "automaticSkillDetectorRun": false,
+  "browserVerification": "Arena browser tool only",
+  "distribution": "Skill remains installed in workspace. Third-party skill scripts excluded from frontend release bundle; lock, install log and application evidence included."
+}

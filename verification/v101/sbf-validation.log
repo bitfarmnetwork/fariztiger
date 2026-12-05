@@ -1,0 +1,31 @@
+
+> aegis-terminal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> aegis-terminal@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user/aegis[39m
+
+ [32m✓[39m tests/terminal.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 753[2mms[22m[39m
+ [32m✓[39m tests/program-parity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 355[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+ [32m✓[39m tests/protection-chart.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m tests/receipts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m tests/pyth-accounts.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m tests/binary.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m69 passed[39m[22m[90m (69)[39m
+[2m   Start at [22m 21:24:35
+[2m   Duration [22m 7.18s[2m (environment 44%, import 26%, tests 23%, transform 7%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 10 times[39m[2m · 2.67s total, 44% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+

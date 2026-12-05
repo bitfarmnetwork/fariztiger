@@ -1,0 +1,60 @@
+{
+  "checkedAtUtc": "2026-12-04T22:43:11.357586+00:00",
+  "method": "Arena Chromium tool with local DevTools measurement; Control+0 reset; visualViewport.scale1; no alternate browser automation",
+  "currentStyles": "Readability correction; later opaque drawer background only does not change measured geometry/type",
+  "measurements": [
+    {
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "zoom": 1,
+      "minimumRenderedTextPx": 14,
+      "textBelow14": [],
+      "buttonsBelow44": 0,
+      "svgTextElements": 0
+    },
+    {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "zoom": 1,
+      "minimumRenderedTextPx": 14,
+      "textBelow14": [],
+      "buttonsBelow44": 0,
+      "svgTextElements": 0
+    },
+    {
+      "browserWindowViewport": 1280,
+      "innerWidthReported": 1281,
+      "scrollWidth": 1266,
+      "zoom": 1,
+      "minimumRenderedTextPx": 14,
+      "textBelow14": [],
+      "buttonsBelow44": 0,
+      "svgTextElements": 0
+    }
+  ],
+  "interactions": [
+    "Desktop collateral100 and\u221212%scenario: conditional LIQUIDATED/PROTECTED outcomes with readable caveats",
+    "375px funded SOL escrow form:16px labels/inputs,15px settlement and custody warnings",
+    "375px receipt drawer:26proof articles, readable15px signatures and provenance; replay verification pending at initial view",
+    "Mainnet reference/separateDevnet oracle banner visible on mobile rather than hidden",
+    "1440px real geometry chart, unscaled HTML level values; full labels retained in HTML key"
+  ],
+  "notClaimed": [
+    "No saved PNG export",
+    "No Playwright run",
+    "No signed-wallet E2E",
+    "No complete accessibility/security audit"
+  ],
+  "screenshotsFallback": "Existing user-authorized browser verification fallback",
+  "finalBuildRecheck": {
+    "width": 726,
+    "scrollWidth": 711,
+    "bodyPx": 16,
+    "footnotePx": 15,
+    "labelPx": 14,
+    "drawerBackground": "rgb(27,33,56), fully opaque",
+    "drawerBodyPx": 15,
+    "drawerRPCVerified": 26,
+    "productionReloadAfterFinalBuild": true
+  }
+}

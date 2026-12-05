@@ -1,0 +1,33 @@
+{
+  "method": "Manual Chromium via supplied browser tool; DevTools responsive emulation and console measurements",
+  "playwrightExecuted": false,
+  "screenshotsArchived": false,
+  "screenshotsUploaded": false,
+  "route": "/",
+  "checks": [
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "undersizedVisibleButtons": [],
+      "themesInspected": [
+        "twilight",
+        "studio"
+      ],
+      "receiptDrawerRPCVerifiedCountObserved": 19
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "undersizedVisibleButtons": [],
+      "receiptDrawerProofCount": 19
+    }
+  ],
+  "console": "No hydration mismatch observed; DevTools general issues not fully audited. This is not a full accessibility audit.",
+  "fixes": [
+    "Decorative ambient orb constrained to80vw to remove5px overflow at375",
+    "Reset legacy absolute SVG positioning",
+    "Mobile chart before ticket",
+    "44px drawer close control"
+  ]
+}

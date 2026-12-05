@@ -1,0 +1,108 @@
+/* User layout lock: readable normal-zoom type, populated assumptions, compact rail. */
+.terminal-shell { --ink: #e2e8f0; --muted: #cbd5e1; }
+.terminal-shell[data-theme="studio"] { --ink: #192640; --muted: #3c4e68; }
+.terminal-shell h2, .terminal-shell .ticket-top h2, .terminal-shell .panel-title h2,
+.terminal-shell .chart-heading h2 { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.terminal-shell .outcome-comparison h4 { font-size: 18px; font-weight: 700; }
+.terminal-shell .market-axis-labels > span, .terminal-shell .scenario-axis-labels b,
+.terminal-shell .scenario-axis-labels strong, .terminal-shell .chart-level-key > span,
+.terminal-shell .chart-level-key b { font-family: var(--mono); font-weight: 700; font-size: 14px; }
+.terminal-shell .ticket { align-self: start; }
+.terminal-shell .ticket-top { gap: 8px; }
+.terminal-shell .ticket-token-pair { margin-top: 10px; gap: 8px; }
+.terminal-shell .quote-token { margin-left: auto; }
+.terminal-shell .ticket .segmented { margin: 12px 0 8px; padding: 4px; }
+.terminal-shell .ticket .segmented button { min-height: 44px; padding: 8px; font-size: 14px; }
+.terminal-shell .ticket .ticket-boundary { font-size: 14px; line-height: 1.45; margin: 8px 0; }
+.terminal-shell .ticket .direction { margin: 10px 0 12px; gap: 8px; }
+.terminal-shell .ticket .direction button { min-height: 44px; padding: 8px; font-size: 14px; }
+.terminal-shell .ticket-input-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.terminal-shell .ticket .ticket-input-grid .field { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; min-width: 0; margin: 0; font-size: 14px; line-height: 1.4; }
+.terminal-shell .ticket .ticket-input-grid .field > span { display: inline; margin: 0; font-size: 14px; font-weight: 400; }
+.terminal-shell .ticket .ticket-input-grid input { margin-top: 0; min-height: 44px; height: 44px; padding: 8px 10px; font-size: 16px; }
+.terminal-shell .ticket .risk-disclosure { margin-top: 14px; padding: 12px 14px; border-color: #b6afd05c; }
+.terminal-shell .ticket .risk-disclosure .eyebrow { font-size: 14px; }
+.terminal-shell .ticket .max-loss { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 8px; margin-top: 6px; align-items: center; }
+.terminal-shell .ticket .max-loss > span { font-size: 14px; }
+.terminal-shell .ticket .max-loss strong { font-size: 26px; }
+.terminal-shell .ticket .max-loss small { grid-column: 1/-1; font-size: 14px; }
+.terminal-shell .summary-exclusion { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 6px; }
+.terminal-shell .ticket > .ack { font-size: 14px; line-height: 1.45; margin: 12px 0; }
+.terminal-shell .ticket > .submit { min-height: 46px; padding: 9px 12px; font-size: 14px; }
+.terminal-shell .ticket-reason { font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.terminal-shell .ticket-details { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; min-width: 0; }
+.terminal-shell .ticket-details > summary { font-size: 14px; font-weight: 600; cursor: pointer; min-height: 44px; padding-block: 10px; }
+.terminal-shell .ticket-details > summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+.terminal-shell .ticket-details-body { display: grid; gap: 16px; padding-block: 8px 16px; }
+.terminal-shell .ticket-details-body .field { margin-top: 12px; }
+.terminal-shell .ticket-details-body dl { margin: 0; }
+.terminal-shell .ticket-details-body dt { margin-top: 12px; }
+.terminal-shell .ticket-details-body dd { margin: 4px 0; overflow-wrap: anywhere; }
+.terminal-shell .simulation-anchor { font-size: 14px; color: var(--muted); margin: 8px 0 16px; }
+.terminal-shell .outcome-comparison .outcome-primary { font-size: clamp(24px,2.1vw,34px); font-weight: 700; margin: 16px 0 6px; }
+.terminal-shell .outcome-balance, .terminal-shell .outcome-saved-label { font-size: 15px; line-height: 1.5; color: #e2e8f0; }
+.terminal-shell .outcome-saved-label { color: #a4f6db; font-weight: 600; }
+.terminal-shell .scenario-validation { padding: 16px 0; font-size: 15px; color: var(--amber); }
+/* The rail starts next to the title/ticker, not hundreds of pixels below them. */
+@media(min-width:1151px) {
+  .terminal-shell main { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 0 20px; align-items: start; padding-top: 24px; }
+  .terminal-shell .console-title { grid-column: 1; grid-row: 1; margin: 0 0 20px; }
+  .terminal-shell .console-title h1 { font-size: 28px; }
+  .terminal-shell .console-title .replay { padding: 10px 12px; font-size: 14px; gap: 4px 10px; }
+  .terminal-shell .console-title .replay span { font-size: 14px; }
+  .terminal-shell .market-strip { grid-column: 1; grid-row: 2; margin-bottom: 20px; }
+  .terminal-shell .market-strip .market { padding: 12px; gap: 8px; }
+  .terminal-shell .market-price { font-size: 18px; }
+  .terminal-shell .workspace { display: contents; }
+  .terminal-shell .workspace > .left-column { grid-column: 1; grid-row: 3; }
+  .terminal-shell .workspace > .ticket { grid-column: 2; grid-row: 1 / span 3; padding: 20px; }
+  .terminal-shell .records, .terminal-shell .truth-note { grid-column: 1/-1; }
+}
+@media(min-width:1151px) and (max-width:1399px) {
+  .terminal-shell .topbar nav { display: none; }
+  .terminal-shell .market-strip .market { flex-direction: column; align-items: flex-start; }
+  .terminal-shell .market-price { margin-left: 0; text-align: left; }
+}
+@media(max-width:690px) {
+  .terminal-shell .ticket-input-grid { gap: 12px 10px; }
+  .terminal-shell .ticket .max-loss { grid-template-columns: minmax(0,1fr); }
+  .terminal-shell .ticket .max-loss small { grid-column: 1; }
+  .terminal-shell .outcome-comparison h4 { font-size: 16px; }
+  .terminal-shell .outcome-comparison .outcome-primary { font-size: 22px; }
+  .terminal-shell .outcome-balance, .terminal-shell .outcome-saved-label { font-size: 14px; }
+}
+.terminal-shell .simulator > .muted, .terminal-shell .chart-toolbar p, .terminal-shell .chart-value > span, .terminal-shell .ticket .ticket-notice { color: var(--muted); }
+@media(min-width:1151px) {
+  .terminal-shell .replay-banner { position: fixed; bottom: 16px; left: 24px; z-index: 50; max-width: calc(100vw - 48px); margin: 0; }
+}
+/* Above-fold action budget: remove repeated labels/oversized margins, not legibility. */
+.terminal-shell .ticket-token-pair { margin: 6px 0; }
+.terminal-shell .ticket .segmented { margin: 8px 0; padding: 3px; }
+.terminal-shell .ticket .ticket-boundary { margin: 6px 0; }
+.terminal-shell .ticket .direction { margin: 8px 0; }
+.terminal-shell .ticket .ticket-input-grid .field { display: block; }
+.terminal-shell .ticket .ticket-input-grid .field > span { display: inline; margin-left: 4px; white-space: nowrap; }
+.terminal-shell .ticket .ticket-input-grid input { display: block; margin-top: 5px; }
+.terminal-shell .ticket .max-loss { grid-template-columns: minmax(0,1fr); margin-top: 4px; gap: 2px; }
+.terminal-shell .ticket .max-loss > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.terminal-shell .ticket .max-loss strong { font-size: 26px; line-height: 1.25; }
+.terminal-shell .ticket .max-loss small { grid-column: 1; }
+.terminal-shell .ticket .risk-disclosure { padding: 10px 12px; margin-top: 10px; }
+.terminal-shell .summary-exclusion { margin-top: 4px; }
+.terminal-shell .ticket > .ack { margin: 10px 0; }
+@media(min-width:1151px) { .terminal-shell .workspace > .ticket { padding: 16px; } }
+.terminal-shell .ticket-top h2 { display: flex; align-items: center; gap: 8px; }
+.terminal-shell .ticket-perp .ticket-token-pair { display: none; }
+.terminal-shell .ticket-perp .ticket-top { margin-bottom: 10px; }
+.terminal-shell .ticket-input-grid .field .token-icon { vertical-align: -3px; margin-right: 2px; }
+@media(min-width:1151px) { .terminal-shell main { grid-template-columns: minmax(0,1fr) 420px; padding-top: 16px; } }
+.terminal-shell .market-axis-labels > span, .terminal-shell .scenario-axis-labels b,
+.terminal-shell .scenario-axis-labels strong, .terminal-shell .chart-level-key > span,
+.terminal-shell .chart-level-key b { font-variant-numeric: tabular-nums lining-nums; }
+.terminal-shell .outcome-comparison dl, .terminal-shell .outcome-comparison .sim-card > span,
+.terminal-shell .outcome-comparison .outcome-model-note { color: #cbd5e1; }
+/* Equal caption tracks keep both inputs in each row aligned even when units wrap. */
+.terminal-shell .ticket .ticket-input-grid .field > .field-caption { display: block; margin: 0; min-height: 40px; white-space: normal; color: var(--ink); font-family: var(--sans); }
+.terminal-shell .ticket-input-grid .field-caption small { font: 14px/1.4 var(--sans); color: var(--muted); }
+.terminal-shell .ticket .ticket-input-grid .field input { margin-top: 4px; }
+@media(min-width:1151px) { .terminal-shell .ticket .ticket-input-grid .field > .field-caption { min-height: 20px; } }
