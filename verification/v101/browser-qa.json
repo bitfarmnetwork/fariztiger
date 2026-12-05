@@ -1,0 +1,34 @@
+{
+  "generatedAtUtc": "2026-12-04T21:33:21.368365+00:00",
+  "method": "Arena browser tool + Chromium DevTools responsive emulation; live views and console DOM measurements",
+  "url": "http://localhost:3002/",
+  "responsiveChecks": [
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "overflow": false,
+      "undersizedVisibleButtons": [],
+      "receiptDrawerProofs": 26,
+      "receiptDrawerStatus": "VERIFIED_DEVNET_REPLAY"
+    },
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "overflow": false,
+      "undersizedVisibleButtons": [],
+      "disconnectedBuyDisabled": true,
+      "maximumStakeLossDisclosurePresent": true
+    }
+  ],
+  "fundedFormInspected": true,
+  "ownerCloseDisconnectedDisabled": true,
+  "replayReadOnly": true,
+  "finalBrowserConsoleUncaughtJavaScriptErrorsObserved": false,
+  "browserIssuesPanelHasNonfatalNotices": true,
+  "screenshotFallback": "clean browser verification permitted by user; live-view tool does not export persisted PNGs",
+  "playwrightExecuted": false,
+  "pngsArchived": false,
+  "pngsUploaded": false,
+  "walletSignedE2E": false,
+  "resolvedIssue": "Unbounded Devnet receiver scan exhausted preview memory. Replaced by max16 candidate getMultipleAccounts; final route returned FRESH and 26 receipt verification passed with server RSS about147MB. Earlier interrupted SSE/network requests occurred during server restart/failure; final browser reload had no displayed request errors."
+}

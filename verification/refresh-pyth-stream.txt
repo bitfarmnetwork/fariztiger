@@ -1,0 +1,2 @@
+data: {"feeds":[],"policy":null,"status":"STALE_ORACLE_REFUSED","error":"Hermes stream unreachable or unauthorized; trading refused","transport":"Hermes SSE disconnected"}
+

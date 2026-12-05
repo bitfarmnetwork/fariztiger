@@ -1,0 +1,9 @@
+apps/web/src/lib/receipts.ts 73ms
+apps/web/src/lib/hermes-server.ts 23ms
+apps/web/src/components/Terminal.tsx 306ms
+apps/web/app/api/receipts/route.ts 46ms
+apps/web/app/api/pyth/route.ts 8ms
+apps/web/app/api/pyth/stream/route.ts 26ms
+tests/receipts.test.ts 15ms
+tests/program-parity.test.ts 84ms
+tests/terminal.test.tsx 44ms

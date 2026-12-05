@@ -1,0 +1,93 @@
+{
+  "checkedAtUtc": "2026-12-04T23:13:34.720563+00:00",
+  "method": "Authorized Arena Chromium tool, local DevTools measurements; Control+0 normal zoom, no alternate browser automation",
+  "finalBuild": true,
+  "measurements": [
+    {
+      "physicalViewport": [
+        1280,
+        813
+      ],
+      "reportedInnerSize": [
+        1281,
+        814
+      ],
+      "scrollWidth": 1266,
+      "minimumRenderedTextPx": 14,
+      "ctaBottomPx": 790,
+      "ctaAboveFold": true,
+      "coreInputTopCoordinates": [
+        395,
+        395,
+        475,
+        475
+      ],
+      "legacyTermsVisible": false
+    },
+    {
+      "emulatedViewport": [
+        375,
+        900
+      ],
+      "scrollWidth": 375,
+      "minimumRenderedTextPx": 14,
+      "ctaAboveFirstPageFold": false,
+      "mobileLayout": "Stacked after chart/stress lab, not claimed above first-page fold",
+      "coreInputTopCoordinates": [
+        4065,
+        4065,
+        4165,
+        4165
+      ],
+      "legacyTermsVisible": false
+    }
+  ],
+  "earlierSameLayoutDesktopCheck": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "scrollWidth": 1440,
+    "minimumRenderedTextPx": 14,
+    "ctaBottomPx": 791,
+    "ctaAboveFold": true,
+    "noEmptyAnchorCard": true,
+    "note": "Preceded final caption-track alignment; final1280check repeated after it."
+  },
+  "badges": {
+    "fontPx": 14,
+    "fontWeight": "700",
+    "fontVariantNumeric": "lining-nums tabular-nums",
+    "rendering": "Unscaled HTML"
+  },
+  "defaults": {
+    "collateralQuoteModel": "1000 USDC, hypothetical, not deposited",
+    "leverage": 5,
+    "stopLossDistanceBps": 350,
+    "slippageBps": 50,
+    "feeBpsPerLeg": 5,
+    "shockBps": -700,
+    "fallbackScenarioAnchor": "100 USD explicit editable assumption, never a market feed",
+    "fallbackAutoHedgeTriggerBps": 750
+  },
+  "firstRenderResults": {
+    "maxLossQuoteModel": "1030.00",
+    "unprotectedPnl": "-350.00",
+    "unprotectedEquity": "650.00",
+    "protectedRecordEquity": "965.00",
+    "modeledLossAvoided": "315.00",
+    "hardCodedLiquidationOrSavings": false
+  },
+  "visualChecks": [
+    "Readable default comparison rendered without entering collateral",
+    "Two-column compact ticket with Max Loss Summary and action above desktop fold",
+    "Protected Floor Price / Auto-Hedge Trigger / Stop-to-Liquidation Buffer labels",
+    "No USDC deposit/perpetual execution claim; Mainnet reference never authorizes Devnet oracle actions",
+    "Detail disclosure retains full costs/assumptions below CTA; no risk warnings removed"
+  ],
+  "limitations": [
+    "No signed-wallet E2E",
+    "Not a full accessibility/security audit",
+    "No archived PNG export or Playwright execution claimed; authorized browser fallback retained"
+  ]
+}

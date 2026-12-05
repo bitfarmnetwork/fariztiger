@@ -1,0 +1,30 @@
+
+> aegis-terminal@0.1.0 sdk:build
+> tsc -p packages/sdk/tsconfig.build.json
+
+
+> aegis-terminal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> aegis-terminal@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user/aegis[39m
+
+ [32m✓[39m tests/program-parity.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 288[2mms[22m[39m
+ [32m✓[39m tests/terminal.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 606[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 128[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx [2m([22m[2m10 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m50 passed[39m[22m[90m (50)[39m
+[2m   Start at [22m 20:27:01
+[2m   Duration [22m 5.05s[2m (environment 42%, tests 26%, import 20%, transform 12%, worker 1%)[22m
+
+[2m    Isolate [22m [33m6 workers spawned[39m[2m · ~407ms startup each (spawn + environment, per file)[22m
+[2m            [22m [2mat least ~2.03s faster with [22m[33misolate: false[39m[2m — reuses workers across files instead of one per file[22m
+

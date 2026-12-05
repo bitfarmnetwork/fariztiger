@@ -1,0 +1,9 @@
+{
+  "BINARY_MAX_PRICE_AGE_SECONDS": 3600,
+  "BINARY_MAX_CONFIDENCE_BPS": 100,
+  "BINARY_MIN_TTL_SECONDS": 30,
+  "BINARY_MAX_TTL_SECONDS": 2592000,
+  "protocolVersion": "1.0.1",
+  "receiptCount": 26,
+  "binaryAccountSpace": 133
+}

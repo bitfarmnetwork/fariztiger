@@ -1,0 +1,27 @@
+apps/web/app/api/pyth/route.ts 75ms
+apps/web/app/api/receipts/route.ts 26ms
+apps/web/app/api/state/route.ts 4ms
+apps/web/app/globals.css 129ms
+apps/web/app/layout.tsx 18ms
+apps/web/app/page.tsx 2ms
+apps/web/app/providers.tsx 9ms
+apps/web/src/components/OracleBanner.tsx 12ms
+apps/web/src/components/ShockSimulatorPanel.tsx 34ms
+apps/web/src/components/Terminal.tsx 190ms
+apps/web/src/lib/errors.ts 13ms
+apps/web/src/lib/oracle.ts 4ms
+apps/web/src/lib/receipts.ts 6ms
+apps/web/src/lib/server.ts 7ms
+apps/web/src/lib/transactions.ts 29ms
+apps/web/src/risk/index.ts 17ms
+apps/web/next-env.d.ts 3ms (unchanged)
+apps/web/next.config.ts 2ms
+apps/web/postcss.config.mjs 25ms
+tests/oracle.test.tsx 11ms
+tests/risk.test.ts 34ms
+tests/scenario-inputs.ts 2ms
+tests/simulator.test.tsx 5ms
+tests/transactions.test.ts 8ms
+tsconfig.json 3ms
+vitest.config.ts 4ms
+package.json 11ms (unchanged)

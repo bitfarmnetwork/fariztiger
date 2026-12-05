@@ -1,0 +1,29 @@
+{
+  "method": "Manual Chromium via browser tool and DevTools device emulation; console measurements, not Playwright",
+  "route": "/",
+  "states": [
+    "terminal",
+    "read-only replay"
+  ],
+  "checks": [
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "undersizedVisibleButtons": [],
+      "replayProofs": 19,
+      "replayRPCVerifiedProofs": 19
+    },
+    {
+      "width": 1440,
+      "scrollWidth": 1440,
+      "undersizedVisibleButtons": [],
+      "replayProofs": 19,
+      "replayRPCVerifiedProofs": 19
+    }
+  ],
+  "screenshotsArchived": false,
+  "screenshotsUploaded": false,
+  "playwrightExecuted": false,
+  "fullContrastFocusReducedMotionAuditComplete": false,
+  "console": "Observed expected HTTP503 requests for fail-closed Hermes endpoint; no hydration mismatch observed in reviewed console."
+}

@@ -1,0 +1,48 @@
+{
+  "generatedAtUtc": "2026-12-04T20:55:05.248835+00:00",
+  "inputs": [
+    {
+      "path": "skills/SKILL_TERMINAL_UX.md",
+      "sha256": "d9be0fd36dd8b4367f94a2393058b3986333027cf95ef58e4df98d0555cde07a"
+    },
+    {
+      "path": "governance/api-contract.json",
+      "sha256": "02391fecea5078fc848fe65a714f764db96e1b7f88bf769ad903c0bed2cc6734"
+    },
+    {
+      "path": "apps/web/public/devnet-receipts.json",
+      "sha256": "650efb6357c5cf29e7706ea10e75b752dba805c15ddd783260c8af5fa6080a10"
+    },
+    {
+      "path": "protocol/idl/aegis_guard.json",
+      "sha256": "b46ee74a9126537b644eb32fb5fce98c550a4dc4a09cf400e77acdc1fa702141"
+    },
+    {
+      "path": "verification/program/aegis_guard.so",
+      "sha256": "5c707d3a020dafaca2766f563ddb9f93427d58d460909b8c6e4aa8a5a3e00d17"
+    }
+  ],
+  "dropboxSearch": {
+    "path": "/Hackathon_Backup/",
+    "recursive": true,
+    "allPagesRead": true,
+    "v1_0_1Found": false,
+    "upstreamFiles": [
+      "api-contract.json",
+      "aegis-protocol-backup-20261204.tar.gz",
+      "aegis-protocol-tray1-complete-20261204.tar.gz",
+      "devnet-receipts.json",
+      "tray1.complete.json"
+    ],
+    "completedArchiveContentHashUnchanged": "a16c15132b3ac85be9a6f62e78230bd84a1838c3ad39edbf4c730aa26be9ffbf"
+  },
+  "onchainPriceSource": {
+    "rpc": "https://api.mainnet-beta.solana.com",
+    "method": "getMultipleAccounts",
+    "fixtureSlot": 477511671,
+    "apiCapture": "pyth-response.json",
+    "separateFromDevnetExecution": true
+  },
+  "upstreamKeypairExcluded": true,
+  "deployedBinaryHashIndependentlyChecked": false
+}

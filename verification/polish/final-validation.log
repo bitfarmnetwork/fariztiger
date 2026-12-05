@@ -1,0 +1,86 @@
+
+> aegis-terminal@0.1.0 sdk:build
+> tsc -p packages/sdk/tsconfig.build.json
+
+
+> aegis-terminal@0.1.0 typecheck
+> tsc --noEmit
+
+
+> aegis-terminal@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/user/aegis[39m
+
+ [32m✓[39m tests/terminal.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 745[2mms[22m[39m
+ [32m✓[39m tests/program-parity.test.ts [2m([22m[2m14 tests[22m[2m)[22m[32m 299[2mms[22m[39m
+ [32m✓[39m tests/protocol-actions.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m tests/protection-chart.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[32m 135[2mms[22m[39m
+ [32m✓[39m tests/simulator.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[32m 162[2mms[22m[39m
+ [32m✓[39m tests/token-icons.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m tests/oracle.test.tsx [2m([22m[2m11 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m tests/transactions.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m tests/risk.test.ts [2m([22m[2m16 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m tests/receipts.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m tests/pyth-accounts.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m tests/binary.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m12 passed[39m[22m[90m (12)[39m
+[2m      Tests [22m [1m[32m79 passed[39m[22m[90m (79)[39m
+[2m   Start at [22m 21:57:00
+[2m   Duration [22m 6.73s[2m (environment 46%, tests 31%, import 18%, transform 4%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 12 times[39m[2m · 2.53s total, 46% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+> aegis-terminal@0.1.0 integrity
+> node scripts/integrity.mjs
+
+Local integrity scan passed: no disabled tests or runtime test-data imports. This is not Tray 3's unavailable vercel-gate.mjs.
+
+> aegis-terminal@0.1.0 prebuild
+> npm run sdk:build
+
+
+> aegis-terminal@0.1.0 sdk:build
+> tsc -p packages/sdk/tsconfig.build.json
+
+
+> aegis-terminal@0.1.0 build
+> next build apps/web
+
+▲ Next.js 16.5.0 (Turbopack)
+- Environments: .env.production
+✓ Running next.config.ts took 37ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 712ms
+  Running TypeScript ...
+  Finished TypeScript in 1809ms ...
+  Collecting page data using 2 workers ...
+  Generating static pages using 2 workers (0/4) ...
+  Generating static pages using 2 workers (1/4) 
+  Generating static pages using 2 workers (2/4) 
+  Generating static pages using 2 workers (3/4) 
+✓ Generating static pages using 2 workers (4/4) in 132ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/binary
+├ ƒ /api/pyth
+├ ƒ /api/pyth/stream
+├ ƒ /api/receipts
+├ ƒ /api/state
+└ ○ /icon.svg
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

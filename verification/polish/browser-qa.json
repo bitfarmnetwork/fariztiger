@@ -1,0 +1,37 @@
+{
+  "checkedAtUtc": "2026-12-04T21:58:55.806097+00:00",
+  "method": "Arena authorized Chromium browser tool; DevTools commands only on local app. No alternate browser automation.",
+  "productionUrl": "http://localhost:3002/",
+  "interactions": {
+    "1280": "Fresh production restart and reload; Candlestick clicked,44px button, subtitle explicitly 20s OHLC buckets; insufficient real same-bucket history honestly displays collecting state. Mainnet reference / separate Devnet escrow banner confirmed.",
+    "earlierRefresh": "375px view reached; amount100 with\u221212% produced LIQUIDATED / PROTECTED model verdicts and funded form inspected. These precede final tiny CSS line-height adjustment."
+  },
+  "measuredResponsiveChecks": [
+    {
+      "width": 400,
+      "documentScrollWidth": 400,
+      "buttonsBelow44": 0,
+      "spaceGroteskLoaded": true,
+      "jetBrainsMonoLoaded": true
+    },
+    {
+      "width": 726,
+      "documentScrollWidth": 711,
+      "buttonsBelow44": 0,
+      "spaceGroteskLoaded": true,
+      "jetBrainsMonoLoaded": true
+    }
+  ],
+  "historicalV101Widths": [
+    1440,
+    375
+  ],
+  "pngsArchived": false,
+  "playwrightRun": false,
+  "fallback": "User expressly allowed clean browser verification rather than PNG capture.",
+  "limitations": [
+    "Not a complete visual/a11y audit",
+    "No signed user-wallet E2E",
+    "Final375/1440 numeric metrics not reasserted; final measured widths400/726"
+  ]
+}

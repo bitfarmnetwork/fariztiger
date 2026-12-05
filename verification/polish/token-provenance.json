@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/spothq/cryptocurrency-icons",
+  "license": "CC0 1.0 Universal (included tokens/LICENSE.md)",
+  "storageChecks": {
+    "dropbox": "/Hackathon_Backup/tokens path not found",
+    "drive": "02_TRAY2_FRONTEND tokens search returned no files and no further page"
+  },
+  "sourceFiles": {
+    "sol": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/sol.svg",
+    "btc": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/btc.svg",
+    "eth": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/eth.svg",
+    "usdc": "https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/usdc.svg"
+  },
+  "localModifications": "Solana mark uses a black disc and brand multi-stop gradient. Icons are inline at runtime, with matching /tokens/*.svg assets. These reproduce token marks, not official endorsement or identity attestations.",
+  "sha256": {
+    "sol": "886708e71c92ae9a95712cbcf38180e279836bf447c09f038304d9e6261741c1",
+    "btc": "9b0ee2c062f5a20e0c01d3889c3ef8cf8406207a3448cba6707721807cf275f0",
+    "eth": "c4af1de291ba2684da1b46a028c90ef47ed59968e3fbfb76c814285c68ad1509",
+    "usdc": "612dc36242ca05de6b7e9cea4ae7037f47c5eeb6106863a6be9dd8f422c56958"
+  }
+}

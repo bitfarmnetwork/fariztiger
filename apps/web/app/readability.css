@@ -1,0 +1,176 @@
+/* Readability correction: design for 100% zoom, never shrink text to fit.
+   Price axes and scenario labels are HTML, not text scaled inside the SVG. */
+html { font-size: 16px; }
+body { font-size: 1rem; line-height: 1.6; }
+.terminal-shell { --muted: #c2c9e0; font-size: 1rem; line-height: 1.6; }
+.terminal-shell[data-theme="studio"] { --muted: #465471; }
+.terminal-shell main { width: 100%; max-width: 1720px; padding-inline: 32px; }
+.terminal-shell p { text-wrap: pretty; }
+.terminal-shell .eyebrow, .terminal-shell .badge { font-family: var(--sans); font-size: .875rem; line-height: 1.5; letter-spacing: .035em; }
+.terminal-shell h1 { font-size: 2rem; line-height: 1.25; }
+.terminal-shell h2, .terminal-shell .ticket-top h2, .terminal-shell .panel-title h2 { font-size: 1.5rem; line-height: 1.3; }
+.terminal-shell h3 { font-size: 1.125rem; }
+.terminal-shell button, .terminal-shell select { font-size: 1rem; line-height: 1.4; min-height: 48px; min-width: 44px; white-space: normal; }
+.terminal-shell button:disabled { opacity: 1; color: var(--muted); }
+.terminal-shell .submit:disabled { opacity: 1; background: #39364f !important; color: #d3d0e3 !important; }
+.terminal-shell .topbar { flex-wrap: wrap; gap: 20px; padding: 20px 32px; }
+.terminal-shell .brand { font-size: 1.125rem; letter-spacing: .04em; }
+.terminal-shell .brand-perp { font-size: 1rem; }
+.terminal-shell .brand small { font: .875rem/1.5 var(--sans); letter-spacing: .04em; }
+.terminal-shell .topbar nav { flex: 1 1 auto; align-self: center; }
+.terminal-shell .topbar nav a { min-height: 44px; font-size: 1rem; padding: 10px 14px; }
+.terminal-shell .top-actions { flex-wrap: wrap; gap: 10px; }
+.terminal-shell .top-actions button { font-size: .9375rem; }
+.terminal-shell .oracle-banner { font-size: .9375rem; line-height: 1.6; flex-wrap: wrap; gap: 8px 20px; padding: 14px 18px; }
+.terminal-shell .oracle-banner > span:last-child { font-size: .9375rem; opacity: 1; }
+.terminal-shell .console-title { margin-block: 28px 24px; flex-wrap: wrap; }
+.terminal-shell .console-title h1 { font-size: 2rem; margin-top: 8px; }
+.terminal-shell .console-title h1 span { font-size: 1rem; }
+.terminal-shell .console-title .replay { font: 1rem/1.5 var(--sans); flex-wrap: wrap; gap: 4px 16px; text-align: left; max-width: 100%; }
+.terminal-shell .replay span { font: .875rem/1.5 var(--sans); letter-spacing: 0; }
+.terminal-shell .market-strip { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.terminal-shell .market-strip .market { width: 100%; flex-wrap: wrap; align-content: center; padding: 16px; gap: 12px; }
+.terminal-shell .market b { font: 600 1rem/1.4 var(--sans); letter-spacing: 0; }
+.terminal-shell .market small { font: .875rem/1.5 var(--sans); }
+.terminal-shell .market-price { font-size: 1.25rem; white-space: normal; overflow-wrap: anywhere; }
+.terminal-shell .workspace { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 20px; }
+.terminal-shell .ticket, .terminal-shell .left-column { min-width: 0; width: 100%; }
+.terminal-shell .chart-panel, .terminal-shell .simulator, .terminal-shell .ticket { padding: 24px; }
+.terminal-shell .chart-heading { flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+.terminal-shell .chart-heading h2 { flex-wrap: wrap; margin-top: 12px; font-size: 1.5rem; gap: 10px; }
+.terminal-shell .chart-heading .eyebrow { font-size: .875rem; letter-spacing: .035em; }
+.terminal-shell .chart-heading .badge { font-size: .875rem; }
+.terminal-shell .chart-value { flex-wrap: wrap; gap: 8px 20px; margin: 20px 0 24px; }
+.terminal-shell .chart-value strong { font: 500 2.75rem/1.2 var(--mono); letter-spacing: -.04em; }
+.terminal-shell .chart-value > span { font: .9375rem/1.5 var(--mono); }
+.terminal-shell .chart { min-height: 0; }
+.terminal-shell .chart-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 0 0 20px; }
+.terminal-shell .chart-toolbar p { max-width: none; font: .9375rem/1.6 var(--sans); margin-top: 6px; }
+.terminal-shell .chart-view-toggle { max-width: 100%; flex-wrap: wrap; }
+.terminal-shell .chart-view-toggle button { font: .9375rem/1.4 var(--sans); padding: 10px 14px; }
+.terminal-shell .chart-pane-labels { grid-template-columns: 78% 22%; padding: 0 0 8px; font: .875rem/1.5 var(--sans); letter-spacing: .02em; gap: 0; }
+.terminal-shell .chart-pane-labels span:last-child { text-align: left; }
+.terminal-shell .chart-canvas { position: relative; height: 330px; margin-block: 4px; }
+.terminal-shell .chart .refined-chart .chart-canvas > svg { position: static; display: block; width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+.terminal-shell .market-axis-labels > span { position: absolute; left: 0; transform: translateY(-50%); font: .875rem/1.4 var(--mono); color: var(--muted); background: var(--panel); padding-right: 4px; pointer-events: none; }
+.terminal-shell .scenario-axis-labels > span { position: absolute; right: 0; transform: translateY(-50%); width: 15%; min-width: 116px; padding: 6px 8px; border: 1px solid; border-radius: 10px; background: var(--panel); pointer-events: none; }
+.terminal-shell .scenario-axis-labels b, .terminal-shell .scenario-axis-labels small { display: block; font: .875rem/1.35 var(--sans); }
+.terminal-shell .scenario-axis-labels strong { display: block; font: 500 .9375rem/1.5 var(--mono); }
+.terminal-shell .scenario-axis-labels small { color: var(--muted); }
+.terminal-shell .chart-collection-note { position: absolute; left: 14%; width: 50%; top: 42%; font-size: 1rem; line-height: 1.6; text-align: center; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.terminal-shell .observed-range { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; font: .875rem/1.6 var(--mono); color: var(--muted); margin: 8px 0 16px; }
+.terminal-shell .projection-summary { flex-wrap: wrap; gap: 8px 16px; padding: 14px 16px; font-size: 1rem; }
+.terminal-shell .projection-summary b, .terminal-shell .projection-summary > strong { font-size: 1.125rem; }
+.terminal-shell .chart-level-key { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.terminal-shell .chart-level-key > span { display: flex; flex-wrap: wrap; min-width: 0; gap: 6px 8px; padding: 12px; font: .875rem/1.5 var(--sans); }
+.terminal-shell .chart-level-key b { font-size: 1rem; }
+.terminal-shell .chart-level-key small { font: .875rem/1.5 var(--sans); color: var(--muted); }
+.terminal-shell .chart .chart-axis { font: .875rem/1.6 var(--sans); margin-block: 16px 8px; gap: 8px 20px; }
+.terminal-shell .chart-scale-note, .terminal-shell .chart-footer { font: .9375rem/1.6 var(--sans); }
+.terminal-shell .chart-footer { flex-wrap: wrap; gap: 8px 24px; margin-top: 16px; }
+.terminal-shell .chart-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+.terminal-shell .ticket-token-pair { flex-wrap: wrap; font-size: 1rem; gap: 12px; }
+.terminal-shell .quote-token { font-size: .875rem; }
+.terminal-shell .network-boundary, .terminal-shell .ticket-notice, .terminal-shell .ticket-reason, .terminal-shell .footnote, .terminal-shell .ticket .footnote, .terminal-shell .protocol-actions .footnote, .terminal-shell .ack, .terminal-shell .emergency p, .terminal-shell .truth-note p { font: .9375rem/1.65 var(--sans); }
+.terminal-shell .network-boundary { margin: 20px 0 12px; letter-spacing: 0; }
+.terminal-shell .network-boundary span { display: block; }
+.terminal-shell .segmented button { font-size: 1rem; padding: 12px; }
+.terminal-shell .direction button { font-size: 1rem; min-height: 52px; }
+.terminal-shell .field, .terminal-shell .protocol-actions label { font: 500 1rem/1.5 var(--sans); margin-top: 20px; }
+.terminal-shell .field > span { font-size: .875rem; float: none; margin-left: 10px; }
+.terminal-shell input:not([type="range"]):not([type="checkbox"]), .terminal-shell select { font-size: 1rem; min-height: 50px; padding: 12px; max-width: 100%; }
+.terminal-shell input::placeholder { font-size: 1rem; }
+.terminal-shell .text-button { font-size: .9375rem !important; white-space: normal; text-align: left; }
+.terminal-shell dl, .terminal-shell .sim-card dl { font-size: .9375rem; line-height: 1.6; gap: 12px; }
+.terminal-shell .risk-disclosure dl { display: block; }
+.terminal-shell .risk-disclosure dt { margin-top: 14px; }
+.terminal-shell .risk-disclosure dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.terminal-shell .max-loss > span, .terminal-shell .max-loss small { font-size: .9375rem; }
+.terminal-shell .max-loss strong { font-size: 2rem; }
+.terminal-shell .ack { align-items: flex-start; }
+.terminal-shell .submit { font-size: 1rem; min-height: 52px; }
+.terminal-shell .protocol-actions { gap: 16px; }
+.terminal-shell .protocol-actions label { margin-top: 0; }
+.terminal-shell .protocol-actions .ack { font-weight: 400; }
+.terminal-shell .protocol-actions select { background: var(--raised); }
+.terminal-shell .simulator > .muted { font-size: 1rem; }
+.terminal-shell .shock-control { font-size: 1rem; }
+.terminal-shell .range-labels, .terminal-shell .presets button { font-size: .9375rem; }
+.terminal-shell .presets { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.terminal-shell .presets button { padding: 10px 4px; }
+.terminal-shell .outcome-comparison { gap: 16px; }
+.terminal-shell .outcome-comparison .sim-card { padding: 20px; }
+.terminal-shell .outcome-comparison .outcome-kicker { font: .875rem/1.5 var(--sans); letter-spacing: .015em; min-height: 0; }
+.terminal-shell .outcome-comparison h4 { font-size: 1.125rem; line-height: 1.5; min-height: 54px; }
+.terminal-shell .outcome-comparison .sim-card h3 { font-size: 1.75rem; }
+.terminal-shell .outcome-comparison .outcome-verdict { font-size: 1.25rem; }
+.terminal-shell .outcome-comparison .sim-card > span, .terminal-shell .outcome-comparison .sim-card .muted, .terminal-shell .outcome-comparison .outcome-model-note { font: .9375rem/1.6 var(--sans); }
+.terminal-shell .sim-card dl { display: block; }
+.terminal-shell .sim-card dt { margin-top: 12px; }
+.terminal-shell .sim-card dd { margin: 4px 0 0; }
+.terminal-shell .records-head { flex-wrap: wrap; }
+.terminal-shell .tabs { flex-wrap: wrap; }
+.terminal-shell .tabs button, .terminal-shell .records-head > button { font-size: 1rem; }
+.terminal-shell .audit-content p, .terminal-shell .audit-content code, .terminal-shell .proof b, .terminal-shell .proof a, .terminal-shell .empty p, .terminal-shell .replay-banner, .terminal-shell footer { font-size: .9375rem; line-height: 1.65; }
+.terminal-shell .audit-content h3 { font-size: 1.125rem; overflow-wrap: anywhere; }
+.terminal-shell .audit-content code, .terminal-shell .proof b { overflow-wrap: anywhere; }
+.terminal-shell .receipt-drawer { width: min(900px,94vw); }
+.terminal-shell .receipt-drawer .records-head { align-items: flex-start; }
+.terminal-shell footer { flex-wrap: wrap; gap: 16px 24px; }
+@media (max-width: 1399px) {
+  .terminal-shell .workspace { grid-template-columns: minmax(0,1fr) 380px; }
+  .terminal-shell .scenario-axis-labels { display: none; }
+}
+@media (max-width: 1150px) {
+  .terminal-shell .workspace { grid-template-columns: minmax(0,1fr); }
+  .terminal-shell .topbar nav { display: none; }
+  .terminal-shell .market-strip .market { align-items: flex-start; }
+  .terminal-shell .market-price { flex-basis: 100%; margin-left: 0; text-align: left; }
+}
+@media (max-width: 690px) {
+  .terminal-shell main { padding-inline: 16px; }
+  .terminal-shell .topbar { padding: 20px 16px; gap: 20px; }
+  .terminal-shell .top-actions { flex: 1 1 100%; margin-left: 0; justify-content: flex-start; }
+  .terminal-shell .top-actions .connect { min-width: 150px; }
+  .terminal-shell .top-actions .danger-outline { position: static; min-width: 130px; }
+  .terminal-shell .top-actions .badge.devnet { display: inline-flex; }
+  .terminal-shell .oracle-banner { margin-inline: 16px; flex-direction: column; align-items: flex-start; }
+  .terminal-shell .oracle-banner.good span:last-child { display: block; margin-left: 0; }
+  .terminal-shell .console-title { display: block; }
+  .terminal-shell .console-title h1 { font-size: 1.75rem; }
+  .terminal-shell .console-title .replay { display: flex; margin-top: 16px; padding: 14px 16px; width: 100%; }
+  .terminal-shell .market-strip { grid-template-columns: minmax(0,1fr); gap: 8px; padding: 8px; }
+  .terminal-shell .market-strip .market { flex-direction: row; align-items: center; justify-content: flex-start; padding: 14px 10px; gap: 10px; }
+  .terminal-shell .market-price { flex: 1 1 110px; margin-left: auto; text-align: right; font-size: 1.125rem; }
+  .terminal-shell .market .token-icon { width: 28px !important; height: 28px !important; }
+  .terminal-shell .chart-panel, .terminal-shell .simulator, .terminal-shell .ticket { padding: 20px; }
+  .terminal-shell .chart-heading > .badge { white-space: normal; }
+  .terminal-shell .chart-value strong { font-size: 2.25rem; }
+  .terminal-shell .chart-value > span { font-size: .875rem; }
+  .terminal-shell .chart-toolbar { align-items: flex-start; }
+  .terminal-shell .chart-view-toggle { width: 100%; }
+  .terminal-shell .chart-view-toggle button { flex: 1; }
+  .terminal-shell .chart-pane-labels { grid-template-columns: 70% 30%; font-size: .875rem; }
+  .terminal-shell .chart-canvas { height: 260px; }
+  .terminal-shell .market-axis-labels { display: none; }
+  .terminal-shell .chart-collection-note { left: 3%; width: 62%; padding: 10px; font-size: .9375rem; }
+  .terminal-shell .observed-range { font-size: .875rem; }
+  .terminal-shell .chart-level-key { grid-template-columns: minmax(0,1fr); }
+  .terminal-shell .chart-footer { flex-direction: column; }
+  .terminal-shell .outcome-comparison { gap: 10px; }
+  .terminal-shell .outcome-comparison .sim-card { padding: 14px 10px; }
+  .terminal-shell .outcome-comparison h4 { font-size: 1rem; min-height: 72px; }
+  .terminal-shell .outcome-comparison .sim-card h3 { font-size: 1.375rem; }
+  .terminal-shell .outcome-comparison .outcome-verdict { font-size: 1rem; overflow-wrap: anywhere; }
+  .terminal-shell .outcome-comparison .sim-card > span, .terminal-shell .outcome-comparison .outcome-model-note, .terminal-shell .outcome-comparison .sim-card dl { font-size: .875rem; }
+  .terminal-shell .outcome-comparison .outcome-kicker { min-height: 42px; }
+  .terminal-shell .risk-disclosure { padding: 16px; }
+  .terminal-shell .receipt-drawer .tabs button { font-size: 1rem; padding: 10px; }
+  .terminal-shell footer { padding: 24px 16px; }
+}
+/* Reading surfaces must not let the underlying ticket show through body copy. */
+.terminal-shell .receipt-drawer { background: var(--panel); }
+.terminal-shell .audit-content h3 { margin-block: 12px; line-height: 1.5; }
+.terminal-shell .audit-content code { display: block; margin-block: 16px; }
+.terminal-shell .proof { margin-top: 20px; padding: 18px; }
+.terminal-shell .proof p { margin-top: 12px; }

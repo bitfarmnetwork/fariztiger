@@ -1,0 +1,11 @@
+apps/web/src/lib/pyth-accounts.ts 98ms
+apps/web/src/components/ProtectionChart.tsx 104ms
+apps/web/src/components/Terminal.tsx 299ms
+apps/web/src/components/ShockSimulatorPanel.tsx 27ms
+apps/web/app/clay.css 167ms
+apps/web/app/api/pyth/route.ts 12ms
+apps/web/app/api/pyth/stream/route.ts 18ms
+tests/protection-chart.test.tsx 9ms
+tests/pyth-accounts.test.ts 10ms
+tests/terminal.test.tsx 73ms
+tests/browser/terminal.spec.ts 9ms

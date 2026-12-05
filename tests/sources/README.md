@@ -1,0 +1,1 @@
+`pyth-sol-metadata.json` was saved from https://hermes.pyth.network/v2/price_feeds?query=SOL%2FUSD&asset_type=crypto during this build (2026-12-04 UTC). Oracle tests use its exact feed ID. Prices/timestamps/mandate limits in tests are explicitly mathematical test inputs, not claimed market snapshots. No runtime module imports this directory.
